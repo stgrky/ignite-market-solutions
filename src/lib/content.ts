@@ -335,32 +335,11 @@ const availableWebsites = [
     href: "https://icc-bloom-demo.vercel.app",
   },
   {
-    name: "Anchor",
-    shot: "/shop/anchor.jpg",
-    vibe: "Grounded & modern",
-    swatch: "#2f8f83",
-    href: "https://icc-anchor-demo.vercel.app",
-  },
-  {
-    name: "Willow",
-    shot: "/shop/willow.jpg",
-    vibe: "Gentle & resilient",
-    swatch: "#b97c68",
-    href: "https://icc-willow-demo.vercel.app",
-  },
-  {
     name: "Commons",
     shot: "/shop/commons.jpg",
     vibe: "Collective & grounded",
     swatch: "#7a4f63",
     href: "https://icc-commons-demo.vercel.app",
-  },
-  {
-    name: "Cove",
-    shot: "/shop/cove.jpg",
-    vibe: "Still & sheltered",
-    swatch: "#6f9c98",
-    href: "https://icc-cove-demo.vercel.app",
   },
   {
     // The only dark layout on the shelf, and the only one not built around a
