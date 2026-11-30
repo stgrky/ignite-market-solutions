@@ -353,6 +353,16 @@ const availableWebsites = [
     swatch: "#e0a35c",
     href: "https://icc-vesper-demo.vercel.app",
   },
+  {
+    // The showpiece: arches, gilt linework and engraved ornaments, with the
+    // most built-in features of any layout (fee estimator, grounding
+    // exercise, per-service pages, a dark reading mode).
+    name: "Atrium",
+    shot: "/shop/atrium.jpg",
+    vibe: "Ornate & gilded",
+    swatch: "#b08d4a",
+    href: "https://icc-atrium-demo.vercel.app",
+  },
 ];
 
 // Spelled-out numbers read better in a headline than digits do.
