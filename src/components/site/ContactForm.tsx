@@ -20,10 +20,8 @@ import { buildRouteOptions, templateOptions } from "@/lib/intake-steps";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-const inputClass =
-  "mt-1.5 w-full rounded-lg border border-[var(--color-subtle)] bg-[var(--color-background)] px-3.5 py-2.5 text-sm text-[var(--color-foreground)] outline-none transition-colors focus:border-[var(--color-accent)]";
-const labelClass =
-  "block text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-muted)]";
+const inputClass = "field";
+const labelClass = "field-label";
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -77,9 +75,9 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="mx-auto mt-10 w-full max-w-lg rounded-2xl bg-[var(--color-surface)] p-8 text-center shadow-[var(--shadow-card)]">
-        <p className="font-serif text-xl font-bold text-[var(--color-foreground)]">Message sent.</p>
-        <p className="mt-2 text-sm leading-relaxed text-[var(--color-muted)]">
+      <div className="w-full rounded-[1.35rem] bg-[var(--color-background)] p-8">
+        <p className="display-3">Message sent.</p>
+        <p className="mt-2 text-base leading-relaxed text-[var(--color-ink-soft)]">
           Thanks for reaching out &mdash; I&rsquo;ll get back to you within a day.
         </p>
       </div>
@@ -102,14 +100,14 @@ export function ContactForm() {
         event.preventDefault();
         if (status !== "sending") void handleSubmit();
       }}
-      className="mx-auto mt-10 w-full max-w-lg rounded-2xl bg-[var(--color-surface)] p-6 text-left shadow-[var(--shadow-card)] sm:p-8"
+      className="w-full rounded-[1.35rem] bg-[var(--color-background)] p-6 text-left sm:p-9"
     >
-      <p className="font-serif text-xl font-bold text-[var(--color-foreground)]">Ask me anything</p>
-      <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">
+      <p className="display-3">Ask me anything</p>
+      <p className="mt-1.5 text-base leading-relaxed text-[var(--color-ink-soft)]">
         A question, a maybe, or just curious — this reaches me directly.
       </p>
 
-      <div className="mt-6 space-y-4">
+      <div className="mt-6 space-y-5">
         <div>
           <label className={labelClass} htmlFor="contact-firstName">
             First name
@@ -197,12 +195,12 @@ export function ContactForm() {
         type="button"
         onClick={() => void handleSubmit()}
         disabled={status === "sending"}
-        className="mt-6 inline-flex w-full items-center justify-center rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)] disabled:opacity-60"
+        className="btn btn-primary mt-7 w-full disabled:opacity-60"
       >
         {status === "sending" ? "Sending…" : "Send"}
       </button>
 
-      <p className="mt-5 border-t border-[var(--color-subtle)] pt-5 text-sm leading-relaxed text-[var(--color-muted)]">
+      <p className="mt-5 rule border-t pt-5 text-base leading-relaxed text-[var(--color-ink-soft)]">
         Rather talk it through?{" "}
         <Link
           href="/book"

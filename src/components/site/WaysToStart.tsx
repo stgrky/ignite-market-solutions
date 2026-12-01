@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { Icon } from "@/components/site/Icon";
+
 /**
  * The three ways into a conversation, offered side by side.
  *
@@ -63,91 +65,75 @@ export function WaysToStart({
   const items = ways.filter((w) => w.id !== omit);
 
   return (
-    <div className="w-full">
-      <div className="text-center">
-        <h2
-          className={`font-serif ${compact ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"} ${
-            dark ? "text-white" : "text-[var(--color-foreground)]"
-          }`}
-        >
-          {heading}
-        </h2>
-        <p
-          className={`mt-2.5 ${compact ? "text-sm" : "text-[15px]"} ${
-            dark ? "text-white/60" : "text-[var(--color-muted)]"
-          }`}
-        >
-          {intro}
-        </p>
-      </div>
-
-      <ul
-        className={`mt-8 grid gap-4 ${
-          items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+    <div className={`w-full ${dark ? "on-navy" : ""}`}>
+      <h2
+        className={`${compact ? "display-4" : "display-3"} ${dark ? "text-white" : ""}`}
+      >
+        {heading}
+      </h2>
+      <p
+        className={`mt-2.5 text-base leading-relaxed ${
+          dark ? "text-white/75" : "text-[var(--color-ink-soft)]"
         }`}
       >
+        {intro}
+      </p>
+
+      <ul className={`mt-7 grid gap-3 ${dark ? "" : "md:grid-cols-2"}`}>
         {items.map((way) => {
           const featured = way.id === "ask";
           const card = [
-            "flex h-full flex-col rounded-2xl border p-6 text-left transition",
+            "group flex h-full flex-col rounded-[1.35rem] border p-6 text-left transition-colors duration-300",
             dark
               ? featured
-                ? "border-white/70 bg-white/10 hover:bg-white/15"
-                : "border-white/20 hover:border-white/50"
+                ? "border-white/45 bg-white/10 hover:bg-white/15"
+                : "border-white/25 hover:border-white/60 hover:bg-white/5"
               : featured
-                ? "border-[var(--color-accent)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] hover:border-[var(--color-accent-strong)]"
-                : "border-[var(--color-subtle)] bg-[var(--color-surface)] hover:border-[var(--color-accent)]",
+                ? "border-[var(--color-accent)] bg-[var(--color-surface)] hover:bg-[var(--color-accent-soft)]"
+                : "border-[var(--color-foreground)]/15 bg-[var(--color-surface)] hover:border-[var(--color-accent)]",
           ].join(" ");
-
-          const inner = (
-            <>
-              {way.time ? (
-                <span
-                  className={`text-[11px] font-semibold uppercase tracking-[0.18em] ${
-                    dark ? "text-white/50" : "text-[var(--color-accent-strong)]"
-                  }`}
-                >
-                  {way.time}
-                </span>
-              ) : (
-                // Holds the line the other cards' eyebrows sit on, so the
-                // titles still line up across the row.
-                <span aria-hidden className="text-[11px] tracking-[0.18em]">
-                  &nbsp;
-                </span>
-              )}
-              <span
-                className={`mt-2 font-serif text-xl ${
-                  dark ? "text-white" : "text-[var(--color-foreground)]"
-                }`}
-              >
-                {way.label}
-              </span>
-              <span
-                className={`mt-2.5 flex-1 text-[15px] leading-relaxed ${
-                  dark ? "text-white/65" : "text-[var(--color-muted)]"
-                }`}
-              >
-                {way.body}
-              </span>
-              <span
-                className={`mt-5 text-sm font-semibold ${
-                  dark ? "text-white" : "text-[var(--color-accent-strong)]"
-                }`}
-              >
-                {way.id === "book"
-                  ? "See available times →"
-                  : way.id === "ask"
-                    ? "Write to me →"
-                    : "Go →"}
-              </span>
-            </>
-          );
 
           return (
             <li key={way.id}>
               <Link href={way.href} className={card}>
-                {inner}
+                <span className="flex items-baseline justify-between gap-4">
+                  <span
+                    className={`display-4 ${dark ? "text-white" : ""}`}
+                  >
+                    {way.label}
+                  </span>
+                  {way.time ? (
+                    <span
+                      className={`whitespace-nowrap text-sm font-semibold ${
+                        dark ? "text-[#8ec5ff]" : "text-[var(--color-accent-strong)]"
+                      }`}
+                    >
+                      {way.time}
+                    </span>
+                  ) : null}
+                </span>
+                <span
+                  className={`mt-2.5 flex-1 text-base leading-relaxed ${
+                    dark ? "text-white/75" : "text-[var(--color-ink-soft)]"
+                  }`}
+                >
+                  {way.body}
+                </span>
+                <span
+                  className={`mt-5 inline-flex items-center gap-2 text-[0.9375rem] font-semibold ${
+                    dark ? "text-white" : "text-[var(--color-accent-strong)]"
+                  }`}
+                >
+                  {way.id === "book"
+                    ? "See available times"
+                    : way.id === "ask"
+                      ? "Write to me"
+                      : "Go"}
+                  <Icon
+                    name="right"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </span>
               </Link>
             </li>
           );

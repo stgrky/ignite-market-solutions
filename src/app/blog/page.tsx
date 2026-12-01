@@ -23,30 +23,22 @@ export default async function BlogIndex() {
   const posts = await safeFetch<Post[]>(allPostsQuery, {}, []);
 
   return (
-    <section className="bg-[var(--color-surface)] py-20 md:py-28">
+    <section className="pb-20 pt-12 md:pb-36 md:pt-20">
       <Container>
-        <div className="max-w-2xl">
-          <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-accent-strong)]">
-              Blog
-            </p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h1 className="mt-4 font-serif text-3xl font-bold leading-[1.15] text-[var(--color-foreground)] md:text-[2.6rem]">
-              Straight answers about websites for your practice.
-            </h1>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mt-5 text-lg leading-relaxed text-[var(--color-muted)]">
-              No jargon, no sales pitch. Just the things practitioners actually
-              ask before they build a website.
-            </p>
-          </Reveal>
+        <div className="max-w-5xl">
+          <p className="eyebrow">Blog</p>
+          <h1 className="display-1 mt-5">
+            Straight answers about websites for your practice.
+          </h1>
+          <p className="lede mt-7 max-w-2xl">
+            No jargon, no sales pitch. Just the things practitioners actually
+            ask before they build a website.
+          </p>
         </div>
 
         {posts.length === 0 ? (
           <Reveal delay={0.18}>
-            <p className="mt-14 rounded-2xl border border-dashed border-[var(--color-subtle)] p-10 text-center text-[15px] text-[var(--color-muted)]">
+            <p className="display-3 rule mt-14 border-t pt-10 md:mt-20">
               First post coming shortly.
             </p>
           </Reveal>
@@ -56,7 +48,7 @@ export default async function BlogIndex() {
               <Reveal key={post._id} delay={0.06 * (i % 4)} className="h-full">
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--color-subtle)] bg-[var(--color-background)] transition-all duration-500 hover:-translate-y-1 hover:border-[var(--color-accent)] hover:shadow-[var(--shadow-card)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-[var(--color-foreground)]/10 bg-[var(--color-surface)] transition-colors duration-300 hover:border-[var(--color-accent)]"
                 >
                   {post.coverImage ? (
                     <div className="relative aspect-[16/9] w-full overflow-hidden">
@@ -71,17 +63,17 @@ export default async function BlogIndex() {
                   ) : null}
                   <div className="flex flex-1 flex-col p-7">
                     {post.category ? (
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--color-accent-strong)]">
+                      <p className="eyebrow">
                         {CATEGORY_LABELS[post.category] ?? post.category}
                       </p>
                     ) : null}
-                    <h2 className="mt-3 font-serif text-xl font-bold leading-tight text-[var(--color-foreground)]">
+                    <h2 className="mt-3 display-3">
                       {post.title}
                     </h2>
-                    <p className="mt-3 flex-grow text-[15px] leading-relaxed text-[var(--color-muted)]">
+                    <p className="mt-3 flex-grow text-base leading-relaxed text-[var(--color-ink-soft)]">
                       {post.excerpt}
                     </p>
-                    <p className="mt-5 text-xs text-[var(--color-muted)]">
+                    <p className="mt-5 text-sm text-[var(--color-ink-soft)]">
                       {new Date(post.publishedAt).toLocaleDateString("en-US", {
                         year: "numeric",
                         month: "long",

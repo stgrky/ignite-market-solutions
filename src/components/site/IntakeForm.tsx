@@ -70,9 +70,8 @@ const clearDraft = () => {
   }
 };
 
-const inputClass =
-  "mt-1.5 w-full rounded-lg border border-[var(--color-subtle)] bg-[var(--color-background)] px-3.5 py-2.5 text-base text-[var(--color-foreground)] outline-none transition-colors focus:border-[var(--color-accent)]";
-const labelClass = "block text-sm font-semibold text-[var(--color-foreground)]";
+const inputClass = "field";
+const labelClass = "field-label";
 
 export function IntakeForm() {
   const [stepIndex, setStepIndex] = useState(0);
@@ -198,7 +197,7 @@ export function IntakeForm() {
           <p className="text-sm font-medium text-[var(--color-foreground)]">
             {step.title}
           </p>
-          <p className="text-sm text-[var(--color-muted)]">
+          <p className="text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
             Step {stepIndex + 1} of {intakeSteps.length}
           </p>
         </div>
@@ -224,11 +223,11 @@ export function IntakeForm() {
       ) : null}
 
       {step.intro ? (
-        <p className="mb-6 text-[var(--color-muted)]">{step.intro}</p>
+        <p className="mb-6 text-[var(--color-ink-soft)]">{step.intro}</p>
       ) : null}
 
       {step.caution ? (
-        <p className="mb-6 rounded-lg border border-[var(--color-subtle)] bg-[var(--color-background)] px-4 py-3 text-sm text-[var(--color-muted)]">
+        <p className="mb-6 rounded-lg border border-[var(--color-subtle)] bg-[var(--color-background)] px-4 py-3 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
           {step.caution}
         </p>
       ) : null}
@@ -274,7 +273,7 @@ export function IntakeForm() {
             <button
               type="button"
               onClick={() => setStepIndex((i) => i - 1)}
-              className="rounded-full border border-[var(--color-subtle)] px-5 py-2.5 text-sm font-medium text-[var(--color-foreground)] transition hover:border-[var(--color-accent)]"
+              className="btn btn-quiet"
             >
               Back
             </button>
@@ -287,7 +286,7 @@ export function IntakeForm() {
               else setStepIndex((i) => i + 1);
             }}
             disabled={missingRequired || status === "sending"}
-            className="rounded-full bg-[var(--color-accent)] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)] disabled:opacity-60"
+            className="btn btn-primary disabled:opacity-60"
           >
             {status === "sending"
               ? "Sending…"
@@ -311,7 +310,7 @@ export function IntakeForm() {
               type="button"
               disabled={missingRequired || status === "sending"}
               onClick={() => void submit(stepIndex + 1)}
-              className="rounded-full border border-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--color-accent-strong)] transition hover:bg-[var(--color-accent-soft)] disabled:opacity-60"
+              className="btn border border-[var(--color-accent)] text-[var(--color-accent-strong)] hover:bg-[var(--color-accent-soft)] disabled:opacity-60"
             >
               Submit this form now
             </button>
@@ -327,7 +326,7 @@ export function IntakeForm() {
                 sendGAEvent("event", `intake_skip_${stepIndex + 1}`);
                 setStepIndex((i) => i + 1);
               }}
-              className="text-sm text-[var(--color-muted)] underline decoration-[var(--color-subtle)] underline-offset-4 transition hover:text-[var(--color-foreground)]"
+              className="text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)] underline decoration-[var(--color-subtle)] underline-offset-4 transition hover:text-[var(--color-foreground)]"
             >
               Skip this step
             </button>
@@ -349,11 +348,11 @@ function FieldAction({ field }: { field: Field }) {
   if (!field.action) return null;
   const { label, href, newTab } = field.action;
   return (
-    <p className="mt-2.5 text-sm text-[var(--color-muted)]">
+    <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
       <Link
         href={href}
         {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="font-semibold text-[var(--color-accent-strong)] underline decoration-[var(--color-subtle)] underline-offset-4 transition hover:decoration-[var(--color-accent)]"
+        className="text-link"
       >
         {label}
       </Link>{" "}
@@ -379,7 +378,7 @@ function FieldInput({
         <label className={labelClass} htmlFor={id}>
           {field.label}
         </label>
-        {field.hint ? <p className="mt-1 text-sm text-[var(--color-muted)]">{field.hint}</p> : null}
+        {field.hint ? <p className="mt-1 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">{field.hint}</p> : null}
         <textarea
           id={id}
           rows={4}
@@ -420,12 +419,12 @@ function FieldInput({
     return (
       <fieldset>
         <legend className={labelClass}>{field.label}</legend>
-        {field.hint ? <p className="mt-1 text-sm text-[var(--color-muted)]">{field.hint}</p> : null}
-        <div className="mt-2.5 space-y-2">
+        {field.hint ? <p className="mt-1 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">{field.hint}</p> : null}
+        <div className="mt-2 space-y-0.5">
           {field.options?.map((option) => (
             <label
               key={option.value}
-              className="flex cursor-pointer items-center gap-2.5 text-[15px] text-[var(--color-foreground)]"
+              className="flex min-h-11 cursor-pointer items-center gap-3 text-base text-[var(--color-foreground)]"
             >
               <input
                 type="radio"
@@ -448,12 +447,12 @@ function FieldInput({
     return (
       <fieldset>
         <legend className={labelClass}>{field.label}</legend>
-        {field.hint ? <p className="mt-1 text-sm text-[var(--color-muted)]">{field.hint}</p> : null}
-        <div className="mt-2.5 space-y-2">
+        {field.hint ? <p className="mt-1 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">{field.hint}</p> : null}
+        <div className="mt-2 space-y-0.5">
           {field.options?.map((option) => (
             <label
               key={option.value}
-              className="flex cursor-pointer items-start gap-2.5 text-[15px] text-[var(--color-foreground)]"
+              className="flex min-h-11 cursor-pointer items-start gap-3 py-1.5 text-base text-[var(--color-foreground)]"
             >
               <input
                 type="checkbox"
@@ -482,7 +481,7 @@ function FieldInput({
     return (
       <fieldset>
         <legend className={labelClass}>{field.label}</legend>
-        {field.hint ? <p className="mt-1 text-sm text-[var(--color-muted)]">{field.hint}</p> : null}
+        {field.hint ? <p className="mt-1 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">{field.hint}</p> : null}
         <div className="mt-2.5 flex gap-3">
           {Array.from({ length: field.count ?? 4 }).map((_, i) => (
             <input
@@ -520,7 +519,7 @@ function FieldInput({
           onChange={(e) => onChange(field.name, Number(e.target.value))}
           className="mt-3 w-full accent-[var(--color-accent)]"
         />
-        <div className="mt-1 flex justify-between text-xs text-[var(--color-muted)]">
+        <div className="mt-1 flex justify-between text-xs text-[var(--color-ink-soft)]">
           <span>{field.ends?.[0]}</span>
           <span>{field.ends?.[1]}</span>
         </div>
@@ -535,9 +534,9 @@ function FieldInput({
     <div>
       <label className={labelClass} htmlFor={id}>
         {field.label}
-        {field.required ? <span aria-hidden className="text-[var(--color-muted)]"> *</span> : null}
+        {field.required ? <span aria-hidden className="text-[var(--color-ink-soft)]"> *</span> : null}
       </label>
-      {field.hint ? <p className="mt-1 text-sm text-[var(--color-muted)]">{field.hint}</p> : null}
+      {field.hint ? <p className="mt-1 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">{field.hint}</p> : null}
       <input
         id={id}
         type={inputType}
@@ -570,10 +569,10 @@ function ThankYou({ firstName }: { firstName: string }) {
 
   return (
     <div className="mx-auto w-full max-w-xl text-center">
-      <h2 className="font-serif text-3xl text-[var(--color-foreground)]">
+      <h2 className="display-3">
         Thanks{firstName ? `, ${firstName}` : ""} — that&rsquo;s everything I need.
       </h2>
-      <p className="mt-5 text-lg leading-relaxed text-[var(--color-muted)]">
+      <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">
         I&rsquo;ll read this before we talk, so our call can be short and about next steps
         rather than questions you&rsquo;ve already answered.
       </p>
@@ -586,17 +585,17 @@ function ThankYou({ firstName }: { firstName: string }) {
           // this click is invisible to our analytics. This is the last event
           // we can see, which makes it the end of the funnel we can measure.
           onClick={() => sendGAEvent("event", "booking_click")}
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)]"
+          className="btn btn-primary mt-8"
         >
           Book your 15 minutes
           <span aria-hidden>→</span>
         </a>
       ) : (
-        <p className="mt-8 text-[var(--color-muted)]">
+        <p className="mt-8 text-[var(--color-ink-soft)]">
           I&rsquo;ll be in touch within one business day to find a time.
         </p>
       )}
-      <p className="mt-8 text-sm text-[var(--color-muted)]">
+      <p className="mt-8 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
         <Link href="/" className="underline decoration-[var(--color-subtle)] underline-offset-4">
           Back to the homepage
         </Link>

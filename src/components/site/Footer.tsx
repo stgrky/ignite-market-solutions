@@ -1,75 +1,58 @@
-import Image from "next/image";
 import Link from "next/link";
 
 import { TrackedLink } from "@/components/site/TrackedLink";
 
 import { Container } from "@/components/Container";
+import { Logo } from "@/components/site/Logo";
 import { footerNav, nav, site } from "@/lib/content";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[var(--color-subtle)]/70 bg-[var(--color-surface)]">
-      <Container className="py-14">
+    <footer className="rule border-t bg-[var(--color-background)]">
+      <Container className="pb-24 pt-16 md:pb-10 md:pt-20">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
-            <div className="flex items-center gap-2.5">
-              <Image
-                src="/brand/flame.png"
-                alt=""
-                width={153}
-                height={281}
-                unoptimized
-                className="h-8 w-auto"
-              />
-              <span className="flex flex-col leading-none">
-                <span className="font-sans text-lg font-semibold tracking-tight text-[var(--color-foreground)]">
-                  Ignite
-                </span>
-                <span className="font-sans text-[9px] font-semibold uppercase tracking-[0.22em] text-[var(--color-muted)]">
-                  Creative Co.
-                </span>
-              </span>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--color-muted)]">
+            <Logo />
+            <p className="mt-5 text-base leading-relaxed text-[var(--color-ink-soft)]">
               {site.tagline}. Designed and built in {site.location}.
             </p>
           </div>
 
-          <div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
+          <div className="flex flex-col gap-8 sm:flex-row sm:gap-20">
             <nav className="flex flex-col gap-2.5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+              <p className="mb-1.5 font-serif text-lg font-semibold text-[var(--color-foreground)]">
                 Explore
               </p>
               {nav.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="text-sm text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent-strong)]"
+                  className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
                 >
                   {item.label}
                 </a>
               ))}
-                          {footerNav.map((item) => (
+              {footerNav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-sm text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent-strong)]"
+                  className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
             <div className="flex flex-col gap-2.5">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)]">
+              <p className="mb-1.5 font-serif text-lg font-semibold text-[var(--color-foreground)]">
                 Get in touch
               </p>
               <TrackedLink
                 href={`mailto:${site.email}`}
                 event="email_click"
                 params={{ location: "footer" }}
-                className="text-sm text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent-strong)]"
+                className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
               >
                 {site.email}
               </TrackedLink>
@@ -77,13 +60,13 @@ export function Footer() {
                 href={site.phoneHref}
                 event="phone_click"
                 params={{ location: "footer" }}
-                className="text-sm text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent-strong)]"
+                className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
               >
                 {site.phone}
               </TrackedLink>
               <Link
                 href="/#ask"
-                className="text-sm text-[var(--color-foreground)] transition-colors hover:text-[var(--color-accent-strong)]"
+                className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
               >
                 Get in touch
               </Link>
@@ -91,7 +74,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-[var(--color-subtle)]/70 pt-6 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 rule border-t pt-6 text-sm text-[var(--color-ink-soft)] sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {year} {site.name}. All rights reserved.
           </span>

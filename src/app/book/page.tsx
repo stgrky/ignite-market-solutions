@@ -27,31 +27,35 @@ export const metadata: Metadata = {
  */
 export default function BookPage() {
   return (
-    <section className="bg-[var(--color-background)] py-16 md:py-24">
+    <section className="pb-20 pt-12 md:pb-32 md:pt-20">
       <Container>
-        <div className="mx-auto max-w-3xl">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-accent-strong)]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-36 lg:self-start">
+          <p className="eyebrow">
             Book a call
           </p>
-          <h1 className="mt-4 font-serif text-4xl leading-[1.1] tracking-tight text-[var(--color-foreground)] md:text-[3rem]">
+          <h1 className="display-2 mt-5">
             Fifteen minutes, whenever suits you.
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-[var(--color-muted)]">
+          <p className="lede mt-6">
             Pick a time below. No pressure and no pitch. We talk about your practice, what
             you need the website to do, and whether I am the right person to build it.
           </p>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
+          <p className="rule mt-7 border-t pt-7 text-base leading-relaxed text-[var(--color-ink-soft)]">
             Want the call to be shorter and more useful?{" "}
             <Link
               href="/get-started"
-              className="font-semibold text-[var(--color-accent-strong)] underline decoration-[var(--color-subtle)] underline-offset-4 transition hover:decoration-[var(--color-accent)]"
+              className="text-link"
             >
               Fill out the Getting Started form first
             </Link>{" "}
             and I will have read it before we speak.
           </p>
 
-          <div className="mt-10 overflow-hidden rounded-2xl border border-[var(--color-subtle)] bg-[var(--color-surface)]">
+          </div>
+
+          <div>
+          <div className="overflow-hidden rounded-[1.35rem] border border-[var(--color-foreground)]/10 bg-[var(--color-surface)]">
             <iframe
               src={site.bookingEmbedUrl}
               title="Book a fifteen-minute call with Ignite Creative Co"
@@ -64,14 +68,14 @@ export default function BookPage() {
             />
           </div>
 
-          <p className="mt-6 text-sm leading-relaxed text-[var(--color-muted)]">
+          <p className="mt-5 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
             Calendar not loading? Some browsers and privacy extensions block embedded
             calendars.{" "}
             <a
               href={site.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[var(--color-accent-strong)] underline decoration-[var(--color-subtle)] underline-offset-4 transition hover:decoration-[var(--color-accent)]"
+              className="text-link"
             >
               Open it in a new tab instead
             </a>
@@ -80,12 +84,13 @@ export default function BookPage() {
               href={`mailto:${site.email}`}
               event="email_click"
               params={{ location: "book" }}
-              className="font-semibold text-[var(--color-accent-strong)] underline decoration-[var(--color-subtle)] underline-offset-4 transition hover:decoration-[var(--color-accent)]"
+              className="text-link"
             >
               {site.email}
             </TrackedLink>
             .
           </p>
+          </div>
         </div>
       </Container>
     </section>

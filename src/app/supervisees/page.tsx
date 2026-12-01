@@ -3,6 +3,8 @@ import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/motion/Reveal";
+import { Accented } from "@/components/site/Heading";
+import { Icon } from "@/components/site/Icon";
 import { PriceToggle } from "@/components/site/PriceToggle";
 import { WaysToStart } from "@/components/site/WaysToStart";
 import { pricing, supervisees } from "@/lib/content";
@@ -33,67 +35,49 @@ export default function SuperviseesPage() {
   return (
     <>
       {/* Hero: the number first. Everything else on this page is support. */}
-      <section className="bg-[var(--color-surface)] py-20 md:py-28">
-        <Container className="max-w-3xl text-center">
-          <Reveal>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-accent-strong)]">
-              {s.eyebrow}
-            </p>
-          </Reveal>
-          <Reveal delay={0.06}>
-            <h1 className="mt-4 font-serif text-4xl font-bold leading-[1.1] tracking-tight text-[var(--color-foreground)] md:text-[3.2rem]">
-              {s.heading}
-            </h1>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-[var(--color-muted)]">
-              {s.intro}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.18}>
-            <div className="mt-10">
+      <section className="pb-20 pt-12 md:pb-28 md:pt-20">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
+            <div>
+              <p className="eyebrow">{s.eyebrow}</p>
+              <h1 className="display-1 mt-5">
+                <Accented text={s.heading} phrase="supervision" />
+              </h1>
+              <p className="lede mt-7 max-w-xl">{s.intro}</p>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link href="/#ask" className="btn btn-primary">
+                  Get in touch
+                </Link>
+                <Link href="/book" className="btn btn-quiet">
+                  Book fifteen minutes
+                </Link>
+              </div>
+            </div>
+            <div className="on-navy rounded-[1.75rem] bg-[var(--color-navy)] p-7 md:p-11 lg:rounded-[2.25rem]">
               <PriceToggle />
             </div>
-          </Reveal>
-
-          <Reveal delay={0.24}>
-            <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Link
-                href="/#ask"
-                className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)]"
-              >
-                Get in touch
-              </Link>
-              <Link
-                href="/book"
-                className="rounded-full border border-[var(--color-subtle)] px-6 py-3 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-accent)]"
-              >
-                Book fifteen minutes
-              </Link>
-            </div>
-          </Reveal>
+          </div>
         </Container>
       </section>
 
       {/* Who qualifies. Broad on purpose: the failure mode is someone who */}
       {/* needs this deciding they are not quite the right kind of broke. */}
-      <section className="bg-[var(--color-background)] py-16 md:py-24">
-        <Container className="max-w-4xl">
+      <section className="rule border-t py-20 md:py-28">
+        <Container>
           <Reveal>
-            <h2 className="font-serif text-3xl leading-tight text-[var(--color-foreground)] md:text-[2.4rem]">
+            <h2 className="display-2">
               {s.whoHeading}
             </h2>
-            <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-[var(--color-muted)]">
+            <p className="lede mt-6 max-w-2xl">
               {s.whoIntro}
             </p>
           </Reveal>
-          <ul className="mt-10 grid gap-5 md:grid-cols-2">
+          <ul className="mt-10 grid gap-4 md:mt-14 md:grid-cols-2">
             {s.who.map((item, i) => (
               <Reveal key={item.title} delay={0.06 * i} className="h-full">
-                <li className="flex h-full flex-col rounded-2xl border border-[var(--color-subtle)] bg-[var(--color-surface)] px-7 py-7">
-                  <h3 className="font-serif text-xl text-[var(--color-foreground)]">{item.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-muted)]">
+                <li className="flex h-full flex-col rounded-[1.35rem] bg-[var(--color-surface)] p-7 md:p-9">
+                  <h3 className="display-3">{item.title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-soft)]">
                     {item.body}
                   </p>
                 </li>
@@ -104,56 +88,60 @@ export default function SuperviseesPage() {
       </section>
 
       {/* Objection one, answered before any further pricing. */}
-      <section className="bg-[var(--color-surface)] py-16 md:py-24">
-        <Container className="max-w-3xl">
-          <Reveal>
-            <h2 className="font-serif text-3xl leading-tight text-[var(--color-foreground)] md:text-[2.4rem]">
+      <section className="rule border-t py-20 md:py-28">
+        <Container className="lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-20">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="display-2">
               {s.sameHeading}
             </h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
+            <p className="lede mt-6">
               {s.sameIntro}
             </p>
           </Reveal>
-          <ul className="mt-8 grid gap-3">
+          <div>
+          <ul className="rule mt-10 border-t lg:mt-0">
             {s.same.map((line, i) => (
               <Reveal key={line} delay={0.04 * i}>
-                <li className="flex gap-3 rounded-xl bg-[var(--color-background)] px-5 py-4 text-[15px] leading-relaxed text-[var(--color-foreground)]">
-                  <span aria-hidden className="text-[var(--color-accent-strong)]">
-                    &#10003;
-                  </span>
+                <li className="rule flex gap-4 border-b py-5 text-lg leading-relaxed text-[var(--color-foreground)]">
+                  <Icon
+                    name="check"
+                    className="mt-1 h-5 w-5 text-[var(--color-accent)]"
+                  />
                   <span>{line}</span>
                 </li>
               </Reveal>
             ))}
           </ul>
           <Reveal delay={0.3}>
-            <p className="mt-8 text-[17px] leading-relaxed text-[var(--color-foreground)]">
+            <p className="display-4 mt-9 leading-snug [text-wrap:pretty]">
               {s.sameClose}
             </p>
           </Reveal>
+          </div>
         </Container>
       </section>
 
       {/* Add-on menu, halved from the real list rather than retyped. */}
-      <section className="bg-[var(--color-background)] py-16 md:py-24">
-        <Container className="max-w-3xl">
-          <Reveal>
-            <h2 className="font-serif text-3xl leading-tight text-[var(--color-foreground)] md:text-[2.4rem]">
+      <section className="rule border-t py-20 md:py-28">
+        <Container className="lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-20">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="display-2">
               {s.addOnsHeading}
             </h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
+            <p className="lede mt-6">
               {s.addOnsIntro}
             </p>
           </Reveal>
+          <div>
           <Reveal delay={0.08}>
-            <div className="mt-8 overflow-x-auto">
-              <table className="w-full border-collapse text-left text-[15px]">
+            <div className="mt-10 overflow-x-auto lg:mt-0">
+              <table className="w-full border-collapse text-left text-base">
                 <thead>
-                  <tr className="border-b border-[var(--color-subtle)]">
+                  <tr className="rule border-b">
                     <th className="py-3 pr-4 font-semibold text-[var(--color-foreground)]">
                       Add-on
                     </th>
-                    <th className="py-3 pr-4 text-right font-medium text-[var(--color-muted)]">
+                    <th className="py-3 pr-4 text-right font-medium text-[var(--color-ink-soft)]">
                       List price
                     </th>
                     <th className="py-3 text-right font-semibold text-[var(--color-accent-strong)]">
@@ -163,9 +151,9 @@ export default function SuperviseesPage() {
                 </thead>
                 <tbody className="[font-variant-numeric:tabular-nums]">
                   {pricing.addOns.map((addOn) => (
-                    <tr key={addOn.label} className="border-b border-[var(--color-subtle)]/40">
+                    <tr key={addOn.label} className="rule border-b">
                       <td className="py-3 pr-4 text-[var(--color-foreground)]">{addOn.label}</td>
-                      <td className="py-3 pr-4 text-right text-[var(--color-muted)] line-through">
+                      <td className="py-3 pr-4 text-right text-[var(--color-ink-soft)] line-through">
                         {addOn.price}
                       </td>
                       <td className="py-3 text-right font-semibold text-[var(--color-foreground)]">
@@ -178,56 +166,56 @@ export default function SuperviseesPage() {
             </div>
           </Reveal>
           <Reveal delay={0.12}>
-            <div className="mt-6 rounded-xl border border-[var(--color-subtle)] bg-[var(--color-surface)] px-6 py-5">
-              <h3 className="font-serif text-lg text-[var(--color-foreground)]">
+            <div className="mt-8 rounded-[1.35rem] bg-[var(--color-surface)] p-7">
+              <h3 className="display-4">
                 {s.hourlyHeading}
               </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-[var(--color-muted)]">
+              <p className="mt-2 text-base leading-relaxed text-[var(--color-ink-soft)]">
                 {s.hourlyBody}
               </p>
             </div>
           </Reveal>
           <Reveal delay={0.16}>
-            <p className="mt-4 rounded-xl border border-[var(--color-subtle)] bg-[var(--color-surface)] px-6 py-5 text-[15px] leading-relaxed text-[var(--color-muted)]">
+            <p className="mt-7 text-base leading-relaxed text-[var(--color-ink-soft)]">
               {s.addOnsNote}
             </p>
           </Reveal>
+          </div>
         </Container>
       </section>
 
       {/* The one price that does not move, explained rather than buried. */}
-      <section className="bg-[var(--color-surface)] py-16 md:py-24">
-        <Container className="max-w-3xl">
-          <Reveal>
-            <h2 className="font-serif text-3xl leading-tight text-[var(--color-foreground)] md:text-[2.4rem]">
+      <section className="rule border-t py-20 md:py-28">
+        <Container className="lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-20">
+          <h2 className="display-2">
               {s.hostingHeading}
-            </h2>
-            <p className="mt-5 text-[17px] leading-relaxed text-[var(--color-muted)]">
+          </h2>
+            <p className="lede mt-6 lg:mt-2">
               {s.hostingBody}
             </p>
-          </Reveal>
         </Container>
       </section>
 
       {/* Objection two: the fear that asking will be awkward. */}
-      <section className="bg-[var(--color-background)] py-16 md:py-24">
-        <Container className="max-w-3xl">
-          <Reveal>
-            <h2 className="font-serif text-3xl leading-tight text-[var(--color-foreground)] md:text-[2.4rem]">
+      <section className="rule border-t py-20 md:py-28">
+        <Container className="lg:grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-x-20">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <h2 className="display-2">
               {s.claimHeading}
             </h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-[var(--color-muted)]">
+            <p className="lede mt-6">
               {s.claimIntro}
             </p>
           </Reveal>
-          <ol className="mt-8 grid gap-4">
+          <div>
+          <ol className="rule mt-10 border-t lg:mt-0">
             {s.claimSteps.map((step, i) => (
               <Reveal key={step} delay={0.06 * i}>
-                <li className="flex gap-4 rounded-2xl border border-[var(--color-subtle)] bg-[var(--color-surface)] px-6 py-5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-xs font-semibold text-white">
+                <li className="rule flex gap-5 border-b py-6">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-soft)] font-serif text-lg font-semibold text-[var(--color-accent-strong)]">
                     {i + 1}
                   </span>
-                  <span className="text-[15px] leading-relaxed text-[var(--color-foreground)]">
+                  <span className="pt-1 text-lg leading-relaxed text-[var(--color-foreground)]">
                     {step}
                   </span>
                 </li>
@@ -235,7 +223,7 @@ export default function SuperviseesPage() {
             ))}
           </ol>
           <Reveal delay={0.2}>
-            <p className="mt-6 text-[15px] leading-relaxed text-[var(--color-muted)]">
+            <p className="mt-6 text-base leading-relaxed text-[var(--color-ink-soft)]">
               {s.claimNote}
             </p>
           </Reveal>
@@ -246,27 +234,28 @@ export default function SuperviseesPage() {
               scanning the page and finding nothing that describes them still
               catches it. */}
           <Reveal delay={0.26}>
-            <div className="mt-10 rounded-2xl border border-[var(--color-accent)] bg-[var(--color-surface)] px-7 py-7 shadow-[var(--shadow-card)]">
-              <h3 className="font-serif text-xl leading-tight text-[var(--color-foreground)]">
+            <div className="mt-10 rounded-[1.35rem] bg-[var(--color-accent-soft)] p-7 md:p-9">
+              <h3 className="display-3">
                 {s.otherHeading}
               </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-muted)]">
+              <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-soft)]">
                 {s.otherBody}
               </p>
               <Link
                 href={s.otherCta.href}
-                className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)]"
+                className="btn btn-primary mt-6"
               >
                 {s.otherCta.label}
-                <span aria-hidden>&rarr;</span>
+                <Icon name="right" className="h-4 w-4" />
               </Link>
             </div>
           </Reveal>
+          </div>
         </Container>
       </section>
 
-      <section className="bg-[var(--color-surface)] py-16 md:py-24">
-        <Container className="max-w-3xl">
+      <section className="rule border-t py-20 md:py-28">
+        <Container>
           <WaysToStart heading={s.ctaHeading} intro={s.ctaBody} />
         </Container>
       </section>

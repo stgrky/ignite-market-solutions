@@ -10,8 +10,10 @@
  */
 export function JourneyVisual({ kind }: { kind: string }) {
   const stroke = "var(--color-accent)";
-  const soft = "var(--color-accent-soft)";
-  const subtle = "var(--color-subtle)";
+  // Sits on an accent-soft panel, so the quiet tones are a step deeper than
+  // the panel itself.
+  const soft = "#cfe1ff";
+  const subtle = "#b4c8ea";
 
   const frame = (x: number, y: number, w: number, h: number, fill = "var(--color-surface)") => (
     <>
@@ -23,7 +25,7 @@ export function JourneyVisual({ kind }: { kind: string }) {
     </>
   );
 
-  const common = { viewBox: "0 0 160 120", "aria-hidden": true as const, className: "h-28 w-40" };
+  const common = { viewBox: "0 0 160 120", "aria-hidden": true as const, className: "h-auto w-full max-w-[12.5rem]" };
 
   switch (kind) {
     case "browsers":

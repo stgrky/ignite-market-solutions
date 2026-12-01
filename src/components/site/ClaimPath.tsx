@@ -3,6 +3,7 @@
 import { sendGAEvent } from "@next/third-parties/google";
 import Link from "next/link";
 
+import { Icon } from "@/components/site/Icon";
 import { claimPath } from "@/lib/content";
 
 /**
@@ -52,9 +53,9 @@ function StepLink({
 function StepNumber({ n, dark }: { n: string; dark?: boolean }) {
   return (
     <span
-      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-serif text-lg font-semibold ${
         dark
-          ? "bg-white/20 text-white"
+          ? "bg-white text-[var(--color-accent-strong)]"
           : "bg-[var(--color-accent-soft)] text-[var(--color-accent-strong)]"
       }`}
     >
@@ -67,57 +68,59 @@ export function ClaimPath() {
   const { lead, step1, step2 } = claimPath;
 
   return (
-    <div className="max-w-md">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-accent-strong)]">
-        {lead}
-      </p>
+    <div className="max-w-xl">
+      <p className="eyebrow">{lead}</p>
 
-      <div className="mt-4 flex flex-col gap-2.5">
+      <div className="mt-3.5 overflow-hidden rounded-[1.35rem] border border-[var(--color-foreground)]/15 bg-[var(--color-surface)]">
         <StepLink
           href={step1.href}
           event={step1.event}
-          className="group inline-flex items-center gap-3 rounded-2xl bg-[var(--color-accent)] px-5 py-3.5 text-white shadow-[0_14px_34px_-12px_var(--color-accent)] transition hover:bg-[var(--color-accent-strong)]"
+          className="group m-1.5 flex items-center gap-3 rounded-2xl bg-[var(--color-accent)] px-3.5 py-3.5 sm:gap-4 text-white transition-colors duration-300 hover:bg-[var(--color-accent-strong)] sm:px-5"
         >
           <StepNumber n={step1.n} dark />
-          <span className="flex flex-col text-left leading-tight">
-            <span className="text-sm font-semibold">{step1.label}</span>
-            <span className="text-[11px] text-white/75">{step1.hint}</span>
+          <span className="flex flex-col text-left leading-snug">
+            <span className="font-semibold sm:text-[1.0625rem]">{step1.label}</span>
+            <span className="text-sm text-white/90">{step1.hint}</span>
           </span>
-          <span
-            aria-hidden
-            className="ml-auto transition group-hover:translate-x-0.5"
-          >
-            →
-          </span>
+          <Icon
+            name="right"
+            className="ml-auto h-6 w-6 transition-transform duration-300 group-hover:translate-x-1"
+          />
         </StepLink>
 
-        <div className="rounded-2xl border-2 border-[var(--color-foreground)]/12 px-5 py-3.5">
-          <div className="flex items-center gap-3">
+        <div className="px-5 pb-1.5 pt-3.5 sm:px-6">
+          <div className="flex items-center gap-4">
             <StepNumber n={step2.n} />
-            <span className="text-sm font-semibold text-[var(--color-foreground)]">
+            <span className="text-[1.0625rem] font-semibold text-[var(--color-foreground)]">
               {step2.label}
             </span>
           </div>
+        </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {step2.options.map((option, i) => (
-              <span key={option.label} className="flex items-center gap-2">
+        {/* Alternatives, not a sequence: the "or" is what says so. */}
+        <div className="grid px-1.5 pb-1.5 sm:grid-cols-[1fr_1.5fr_0.9fr]">
+          {step2.options.map((option, i) => (
+            <StepLink
+              key={option.label}
+              href={option.href}
+              event={option.event}
+              className="group flex min-h-12 flex-wrap items-baseline justify-between gap-x-3 rounded-2xl px-4 py-2.5 transition-colors duration-300 hover:bg-[var(--color-accent-soft)] sm:flex-col sm:justify-start sm:px-[1.1rem]"
+            >
+              <span className="text-[0.9375rem] font-semibold leading-snug text-[var(--color-accent-strong)]">
                 {i > 0 ? (
-                  <span className="text-xs text-[var(--color-muted)]">or</span>
-                ) : null}
-                <StepLink
-                  href={option.href}
-                  event={option.event}
-                  className="inline-flex items-baseline gap-1.5 rounded-full bg-[var(--color-accent-soft)] px-4 py-2 text-sm font-semibold text-[var(--color-accent-strong)] transition hover:bg-[var(--color-accent)] hover:text-white"
-                >
-                  {option.label}
-                  <span className="text-[11px] font-normal opacity-70">
-                    {option.hint}
+                  <span className="font-normal text-[var(--color-ink-soft)]">
+                    or{" "}
                   </span>
-                </StepLink>
+                ) : null}
+                <span className="underline decoration-[var(--color-accent)]/35 underline-offset-4 group-hover:decoration-[var(--color-accent)]">
+                  {option.label}
+                </span>
               </span>
-            ))}
-          </div>
+              <span className="text-[0.8125rem] leading-snug text-[var(--color-ink-soft)] sm:mt-1">
+                {option.hint}
+              </span>
+            </StepLink>
+          ))}
         </div>
       </div>
     </div>

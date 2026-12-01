@@ -64,86 +64,70 @@ export default async function AboutPageRoute() {
     : null;
 
   return (
-    <section className="bg-[var(--color-surface)] py-20 md:py-28">
+    <section className="pb-20 pt-12 md:pb-36 md:pt-20">
       {personSchema ? (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
         />
       ) : null}
-      <Container className="max-w-3xl">
+      <Container>
         {hasContent ? (
           <>
-            <Reveal>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[var(--color-accent-strong)]">
-                About
-              </p>
-            </Reveal>
+            <div className="max-w-5xl">
+              <p className="eyebrow">About</p>
+              {about?.heading ? (
+                <h1 className="display-1 mt-5">{about.heading}</h1>
+              ) : null}
+            </div>
 
-            {about?.heading ? (
-              <Reveal delay={0.06}>
-                <h1 className="mt-4 font-serif text-3xl font-bold leading-[1.15] text-[var(--color-foreground)] md:text-[2.7rem]">
-                  {about.heading}
-                </h1>
-              </Reveal>
-            ) : null}
+            {/* The portrait keeps its own column and stays alongside the
+                writing. It used to float inside the text at 240px, so the one
+                person a client will be dealing with was the smallest thing on
+                the page. */}
+            <div className="mt-12 grid gap-12 md:mt-20 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+              {about?.portrait ? (
+                <figure className="lg:sticky lg:top-32 lg:self-start">
+                  <Image
+                    src={urlForImage(about.portrait).width(1200).fit("max").auto("format").url()}
+                    alt={about.portrait.alt ?? ""}
+                    width={portraitSize.width}
+                    height={portraitSize.height}
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 460px"
+                    className="h-auto w-full rounded-[1.75rem] lg:rounded-[2.25rem]"
+                  />
+                </figure>
+              ) : null}
 
-            {about?.intro ? (
-              <Reveal delay={0.12}>
-                <p className="mt-6 text-lg leading-relaxed text-[var(--color-muted)]">
-                  {about.intro}
-                </p>
-              </Reveal>
-            ) : null}
+              <div className={about?.portrait ? "" : "lg:col-start-2"}>
+                {about?.intro ? (
+                  <p className="display-3 font-normal leading-snug [text-wrap:pretty]">
+                    {about.intro}
+                  </p>
+                ) : null}
 
-            {about?.body?.length ? (
-              <Reveal delay={0.24}>
-                <div className="prose-icc mt-12">
-                  {/* The portrait lives inside the prose so the writing can wrap
-                      around it — a float only affects text in its own block
-                      formatting context, so this can't be a sibling of the
-                      body. No Reveal wrapper for the same reason: the extra
-                      div would be the thing that floats, not the figure.
-                      Floats only at lg and up: below that the remaining column
-                      is ~40 characters, which reads worse than stacking. */}
-                  {about.portrait ? (
-                    <figure className="mb-6 max-w-[300px] lg:float-left lg:mr-7 lg:mt-2 lg:mb-4 lg:max-w-[240px]">
-                      <Image
-                        src={urlForImage(about.portrait).width(760).fit("max").auto("format").url()}
-                        alt={about.portrait.alt ?? ""}
-                        width={portraitSize.width}
-                        height={portraitSize.height}
-                        priority
-                        sizes="(max-width: 1024px) 300px, 240px"
-                        className="h-auto w-full rounded-2xl border border-[var(--color-subtle)]"
-                      />
-                    </figure>
-                  ) : null}
-                  <PortableText value={about.body} />
-                </div>
-              </Reveal>
-            ) : null}
-
-            {/* clear-both so a portrait taller than the copy can't overlap this */}
-            <div className="clear-both mt-16 border-t border-[var(--color-subtle)] pt-10 text-center">
-              <p className="font-serif text-xl font-bold text-[var(--color-foreground)]">
-                Want to talk it through?
-              </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <Link
-                  href="/#shop"
-                  className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)]"
-                >
-                  See available websites
-                </Link>
-                <Link
-                  href="/#ask"
-                  className="rounded-full border border-[var(--color-subtle)] px-6 py-3 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-accent)]"
-                >
-                  Get in touch
-                </Link>
+                {about?.body?.length ? (
+                  <div className="prose-icc rule mt-10 max-w-2xl border-t">
+                    <PortableText value={about.body} />
+                  </div>
+                ) : null}
               </div>
             </div>
+
+            <Reveal className="mt-20 md:mt-28">
+              <div className="flex flex-col gap-7 rounded-[1.35rem] bg-[var(--color-accent-soft)] p-7 md:flex-row md:items-center md:justify-between md:p-11">
+                <p className="display-3">Want to talk it through?</p>
+                <div className="flex flex-wrap gap-3">
+                  <Link href="/#shop" className="btn btn-primary">
+                    See available websites
+                  </Link>
+                  <Link href="/#ask" className="btn btn-quiet">
+                    Get in touch
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
           </>
         ) : (
           // Nothing written yet. Deliberately blank rather than filled with
@@ -160,7 +144,7 @@ export default async function AboutPageRoute() {
               href="https://icc-company-site.sanity.studio/"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)]"
+              className="btn btn-primary mt-6"
             >
               Open the Studio →
             </a>

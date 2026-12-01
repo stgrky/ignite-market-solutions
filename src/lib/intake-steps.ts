@@ -75,12 +75,17 @@ export const templateOptions: Option[] = [
 ];
 
 /**
- * The two doors, and the undecided answer. Exported because the short contact
- * form asks the same question — one array, so the prices in it can never drift
- * between the two forms.
+ * The three doors, and the undecided answer. Exported because the short
+ * contact form asks the same question — one array, so the prices in it can
+ * never drift between the two forms.
+ *
+ * "tailored" added 2026-12-01. It is the route that was losing deals: a buyer
+ * who wanted real customization could only pick "finished website" (and feel
+ * boxed in) or "blank page" (and overpay for a brief they did not have).
  */
 export const buildRouteOptions: Option[] = [
   { value: "adapted", label: "From one of the finished websites — $330" },
+  { value: "tailored", label: "From a finished website, then built out further — $330 + a quote" },
   { value: "scratch", label: "From a blank page, designed around my practice — $650" },
   { value: "not_sure", label: "Not sure yet — talk me through it" },
 ];
@@ -251,7 +256,7 @@ export const intakeSteps: Step[] = [
         type: "radio",
         options: buildRouteOptions,
         hint:
-          "Starting from a finished website is faster and costs less, and it ends up just as much yours — we change the colors, fonts, photos and layout to fit your practice. Starting from a blank page means the design is drawn for you from the beginning. Either way you get the same five pages and the same login to edit them.",
+          "Starting from a finished website is faster and costs less, and it ends up just as much yours — we change the colors, fonts, photos and layout to fit your practice. Most people stop there. If you want more than that, the middle option keeps one of them as the foundation and builds it out as far as you like, scoped and quoted before anything starts. A blank page means the design is drawn for you from the beginning. Every route gets the same five pages and the same login to edit them.",
       },
       {
         name: "scratchBrief",
@@ -260,14 +265,14 @@ export const intakeSteps: Step[] = [
         hint:
           "Anything helps — a feeling you want someone to have when they land on it, a practice whose site you admire, something you've never been able to find in an existing design. Don't worry about getting it right; this is a starting point for the conversation, not a specification.",
         maxLength: 2000,
-        showWhen: { field: "buildRoute", equals: ["scratch"] },
+        showWhen: { field: "buildRoute", equals: ["scratch", "tailored"] },
       },
       {
         name: "template",
         label: "Which one stood out?",
         type: "select",
         options: templateOptions,
-        showWhen: { field: "buildRoute", equals: ["adapted", "not_sure", ""] },
+        showWhen: { field: "buildRoute", equals: ["adapted", "tailored", "not_sure", ""] },
         // The one question here that can't be answered from this page. Opens in
         // a new tab so the form is never navigated away from; the saved draft
         // covers the visitor who comes back in this one anyway.
@@ -289,21 +294,21 @@ export const intakeSteps: Step[] = [
           { value: "feel", label: "The overall feel" },
           { value: "other", label: "Something else" },
         ],
-        showWhen: { field: "buildRoute", equals: ["adapted", "not_sure", ""] },
+        showWhen: { field: "buildRoute", equals: ["adapted", "tailored", "not_sure", ""] },
       },
       {
         name: "keepAsIs",
         label: "Anything you'd keep exactly as it is?",
         type: "textarea",
         maxLength: 2000,
-        showWhen: { field: "buildRoute", equals: ["adapted", "not_sure", ""] },
+        showWhen: { field: "buildRoute", equals: ["adapted", "tailored", "not_sure", ""] },
       },
       {
         name: "changeOrSwap",
         label: "Anything you'd change or swap out?",
         type: "textarea",
         maxLength: 2000,
-        showWhen: { field: "buildRoute", equals: ["adapted", "not_sure", ""] },
+        showWhen: { field: "buildRoute", equals: ["adapted", "tailored", "not_sure", ""] },
       },
       {
         name: "pageSwaps",

@@ -208,7 +208,7 @@ export const hero = {
   // templates" — two sentences arguing with each other, which a skeptical
   // reader settles against us. Leading with the choice removes the argument.
   subhead:
-    "Websites built for therapists and private practices — yours to own, yours to edit, with no rising platform fees. Start from one of the finished sites below, or from a blank page, and you're live in about a week or two.",
+    "Websites built for therapists and private practices — yours to own, yours to edit, with no rising platform fees. Take one of the finished sites below as it stands, build on it until it is exactly what you pictured, or start from a blank page.",
   // The cheap ask leads. Sending the first thing a visitor sees to a six-step
   // form asks for ten minutes from someone who has read one headline.
   //
@@ -287,9 +287,9 @@ export const value = {
 
 export const system = {
   eyebrow: "We keep it fast & affordable",
-  heading: "Start from a real website, not a blank page",
+  heading: "Start from a real website, and take it as far as you want",
   intro:
-    "Every site in the collection is one we designed and built ourselves, and each one is only ever used once. Start from the one closest to your vision and we tailor it to your brand; once it's claimed we retire it and build something new to take its place. That's how a site arrives in about a week or two at a price a practice can justify. Prefer to start from nothing? That's the $650 route, and it's the same five pages designed around your brief.",
+    "Every site in the collection is one we designed and built ourselves, and each one is only ever used once. Start from the one closest to your vision and we tailor it to your brand; once it's claimed we retire it and build something new to take its place. That's how a site arrives in about a week or two at a price a practice can justify. Many practices launch on exactly that and change nothing else. If you want to go further, we keep building on it for as long as it takes — quoted as one agreed number first. And if you would rather start from nothing, that's the $650 route: the same five pages designed around your brief.",
   included: {
     title: "Customized to you",
     items: [
@@ -311,7 +311,7 @@ export const system = {
       "Ongoing content writing or copywriting",
     ],
   },
-  note: "Want something beyond the included scope? No problem. Extra work is simply quoted at $60/hour and agreed in writing before anything starts. No surprise invoices.",
+  note: "Want something beyond this? That is the second route below — we scope exactly what you want, quote it as one number, and you approve it before any of it is built. Nothing is ever invoiced that you did not agree to in writing first.",
 };
 
 /**
@@ -319,10 +319,33 @@ export const system = {
  * available" mention across the site updates itself — headline, eyebrow, and
  * the pricing blurb all count this array rather than hardcoding a number.
  */
-const availableWebsites = [
+export type Design = {
+  name: string;
+  vibe: string;
+  swatch: string;
+  /** 800x560 thumbnail. Always set this; it is the fallback everywhere. */
+  shot?: string;
+  href?: string;
+  /**
+   * Larger captures for the hero stage and the gallery, in public/shop/full:
+   * desktop 1920x1280, the top of the home page 1200 wide (and tall), and
+   * phone 640x1385. Optional: a site added with only `shot` still appears in
+   * both places, shown with its thumbnail and no phone.
+   */
+  full?: { desktop: string; page: string; phone: string };
+};
+
+const full = (slug: string): Design["full"] => ({
+  desktop: `/shop/full/${slug}-desktop.webp`,
+  page: `/shop/full/${slug}-page.webp`,
+  phone: `/shop/full/${slug}-phone.webp`,
+});
+
+const availableWebsites: Design[] = [
   {
     name: "Meridian",
     shot: "/shop/meridian.jpg",
+    full: full("meridian"),
     vibe: "Clean & clinical",
     swatch: "#1e4d6b",
     href: "https://icc-meridian-demo.vercel.app",
@@ -330,6 +353,7 @@ const availableWebsites = [
   {
     name: "Bloom",
     shot: "/shop/bloom.jpg",
+    full: full("bloom"),
     vibe: "Warm & editorial",
     swatch: "#c4623f",
     href: "https://icc-bloom-demo.vercel.app",
@@ -337,6 +361,7 @@ const availableWebsites = [
   {
     name: "Commons",
     shot: "/shop/commons.jpg",
+    full: full("commons"),
     vibe: "Collective & grounded",
     swatch: "#7a4f63",
     href: "https://icc-commons-demo.vercel.app",
@@ -349,6 +374,7 @@ const availableWebsites = [
     // different decision rather than a different hue.
     name: "Vesper",
     shot: "/shop/vesper.jpg",
+    full: full("vesper"),
     vibe: "Dark & candlelit",
     swatch: "#e0a35c",
     href: "https://icc-vesper-demo.vercel.app",
@@ -359,6 +385,7 @@ const availableWebsites = [
     // exercise, per-service pages, a dark reading mode).
     name: "Atrium",
     shot: "/shop/atrium.jpg",
+    full: full("atrium"),
     vibe: "Ornate & gilded",
     swatch: "#b08d4a",
     href: "https://icc-atrium-demo.vercel.app",
@@ -379,7 +406,7 @@ export const styleDirections = {
   eyebrow: `${countWord} available website${s}`,
   headingCount: countWord,
   headingRest: ` website${s} currently available, ready to become yours`,
-  intro: `${countWord} complete website${s}, built here and live right now — click any of them and you are on the real thing. Pick the one that already feels like your practice and we'll tailor it to your brand, with any reasonable finishing touches, until you're happy to put your name on it. Once a site is claimed it's retired for good and we build a new one to take its place — so what's available here changes regularly. If one feels like yours, reach out before someone else claims it.`,
+  intro: `${countWord} complete website${s}, built here and live right now — click any of them and you are on the real thing. Pick the one that already feels like your practice and we'll tailor it to your brand — your colors, your fonts, your photography, your words, and the order and sizing of every section — until you're happy to put your name on it. It is a finished website, not a starting point you are obliged to improve. Once a site is claimed it's retired for good and we build a new one to take its place — so what's available here changes regularly. If one feels like yours, reach out before someone else claims it.`,
   scopeLinkLabel: "See exact scope & pricing",
   designs: availableWebsites,
   note: "Every website above is real, live, and available right now. Feel free to click through and explore.",
@@ -387,7 +414,7 @@ export const styleDirections = {
   // liked none of them previously had nothing to do but leave, because the
   // only other thing the site said about a bespoke design was that it was
   // out of scope.
-  scratchNote: "None of them yours? They don't have to be the starting point — a site designed from scratch around your brief is $650.",
+  scratchNote: "None of them quite yours? One of these can be the foundation and we build it out until it is — scoped and quoted before anything starts. Or skip the shelf entirely: a site designed from scratch around your brief is $650.",
 };
 
 /**
@@ -490,7 +517,7 @@ export const pricing = {
   // people will still start from a finished site — it is faster and cheaper
   // — but it has to be their choice rather than our constraint.
   buildStepIntro:
-    "Two ways in. Start from one of the finished websites and we tailor it to your practice, or start from a blank page and we design yours around your brief. Either way the site is yours to own and yours to edit, and you know the full price before anything begins.",
+    "Three ways in. Take one of the finished websites and we tailor it to your practice. Keep going from there, and we build it out until it matches what you had in mind. Or start from a blank page and we design yours around your brief. Whichever you pick, the site is yours to own and yours to edit, and you know the full price before anything begins.",
   buildStepBackLink: {
     label: `Browse the ${countWord.toLowerCase()} available website${s}`,
     href: "#shop",
@@ -511,11 +538,45 @@ export const pricing = {
       "Your own secure login — manage every word, photo, and post",
     ],
     overageNote:
-      "Need more than the included revisions? Extra work is $60/hour — always quoted and agreed in writing before it happens.",
+      "This is a finished website, not a trial version. Plenty of practices launch on exactly this and change nothing else. If you want it to do more, that is the next card over — not an overage.",
   },
 
   /**
-   * The second door, added 2026-11-21.
+   * The middle door, added 2026-12-01.
+   *
+   * It existed before this only as an "overage note" at the bottom of the
+   * $330 card: extra work at $60/hour. That framing cost deals. It read as a
+   * penalty for wanting more rather than a way in, so a buyer who wanted a
+   * genuinely custom site saw a cheap template with a meter attached and went
+   * somewhere else. Grant, 2026-12-01: "some customers want a way more
+   * customized experience."
+   *
+   * Priced as a scoped fixed quote, never an exposed hourly rate. The $650
+   * door is flat for exactly this reason — an open meter makes a nervous
+   * buyer imagine the worst number — and putting one in the middle door would
+   * reintroduce the fear the flat price was created to remove. $60/hour is
+   * still how the quote is built internally; it is simply not what the buyer
+   * is asked to agree to.
+   */
+  buildTailored: {
+    label: "One-time · Start from a finished site, then keep going",
+    name: "Tailored Build",
+    price: "$330+",
+    blurb:
+      "One of the finished websites as your foundation, then built out until it matches what you actually had in mind. New sections, new pages, features built for how your practice works — as far as you want to take it.",
+    features: [
+      "Everything in the Initial Build",
+      "New sections, pages, and features designed around your practice",
+      "Layout and structure reworked as far as you want to take them",
+      "Scoped with you first, then quoted as one agreed number",
+      "No hourly meter — you approve the price before anything is built",
+    ],
+    overageNote:
+      "There is no ceiling on this one. If you can describe it, we will scope it and tell you what it costs before any of it exists. Say no to the number and you still keep the finished website at $330.",
+  },
+
+  /**
+   * The third door, added 2026-11-21.
    *
    * Before this, "a brand-new concept designed from scratch around your
    * specific brief" appeared only in the excluded list, under the heading

@@ -88,7 +88,7 @@ export default async function PostPage({
   }
 
   return (
-    <article className="bg-[var(--color-surface)] py-20 md:py-28">
+    <article className="pb-20 pt-12 md:pb-36 md:pt-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -96,22 +96,22 @@ export default async function PostPage({
       <Container className="max-w-3xl">
         <Link
           href="/blog"
-          className="text-sm font-semibold text-[var(--color-accent-strong)] hover:text-[var(--color-accent)]"
+          className="text-link text-[0.9375rem]"
         >
           ← All posts
         </Link>
 
         {post.category ? (
-          <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--color-accent-strong)]">
+          <p className="eyebrow mt-10">
             {CATEGORY_LABELS[post.category] ?? post.category}
           </p>
         ) : null}
 
-        <h1 className="mt-4 font-serif text-3xl font-bold leading-[1.15] text-[var(--color-foreground)] md:text-[2.7rem]">
+        <h1 className="display-2 mt-5">
           {post.title}
         </h1>
 
-        <p className="mt-5 text-sm text-[var(--color-muted)]">
+        <p className="mt-6 text-base text-[var(--color-ink-soft)]">
           {new Date(post.publishedAt).toLocaleDateString("en-US", {
             year: "numeric",
             month: "long",
@@ -120,11 +120,11 @@ export default async function PostPage({
         </p>
 
         {post.question && post.shortAnswer ? (
-          <div className="mt-10 rounded-2xl border border-[var(--color-subtle)] bg-[var(--color-accent-soft)]/60 p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-accent-strong)]">
+          <div className="mt-10 rounded-[1.35rem] bg-[var(--color-accent-soft)] p-7">
+            <p className="eyebrow">
               {post.question}
             </p>
-            <p className="mt-3 text-[15px] leading-relaxed text-[var(--color-foreground)]">
+            <p className="mt-3 text-lg leading-relaxed text-[var(--color-foreground)]">
               {post.shortAnswer}
             </p>
           </div>
@@ -147,24 +147,24 @@ export default async function PostPage({
           {post.body ? <PortableText value={post.body} /> : null}
         </div>
 
-        <div className="mt-16 rounded-2xl border border-[var(--color-subtle)] bg-[var(--color-background)] p-8 text-center">
-          <p className="font-serif text-xl font-bold text-[var(--color-foreground)]">
+        <div className="mt-16 rounded-[1.35rem] bg-[var(--color-accent-soft)] p-7 md:p-10">
+          <p className="display-3">
             Thinking about a website for your practice?
           </p>
-          <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-[var(--color-muted)]">
+          <p className="mt-3 max-w-lg text-base leading-relaxed text-[var(--color-ink-soft)]">
             Have a look at what&rsquo;s available right now, or send a message
             and I&rsquo;ll answer personally.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <Link
               href="/#shop"
-              className="rounded-full bg-[var(--color-accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)]"
+              className="btn btn-primary"
             >
               See available websites
             </Link>
             <Link
               href="/#ask"
-              className="rounded-full border border-[var(--color-subtle)] px-6 py-3 text-sm font-semibold text-[var(--color-foreground)] transition hover:border-[var(--color-accent)]"
+              className="btn btn-quiet"
             >
               Get in touch
             </Link>

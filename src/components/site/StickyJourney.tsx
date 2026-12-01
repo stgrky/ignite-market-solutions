@@ -2,6 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { Accented } from "./Heading";
+import { Icon } from "./Icon";
+
 /**
  * The sticky-column-and-panels layout, extracted so more than one section can
  * use it.
@@ -35,13 +38,21 @@ export type JourneyStep = {
 
 type Props = {
   heading: string;
+  /** A phrase from the heading to set in blue. */
+  accent?: string;
   intro?: string;
   steps: JourneyStep[];
-  /** Panels are wider than the rail by default; even splits suit short panels. */
-  ratio?: "rail" | "even";
+  /** Panels are wider than the rail; "narrow" gives them most of the width. */
+  ratio?: "rail" | "narrow";
 };
 
-export function StickyJourney({ heading, intro, steps, ratio = "rail" }: Props) {
+export function StickyJourney({
+  heading,
+  accent,
+  intro,
+  steps,
+  ratio = "rail",
+}: Props) {
   const [active, setActive] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -90,20 +101,20 @@ export function StickyJourney({ heading, intro, steps, ratio = "rail" }: Props) 
 
   const progress = ((active + 1) / steps.length) * 100;
   const columns =
-    ratio === "even"
-      ? "lg:grid-cols-2"
+    ratio === "narrow"
+      ? "lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.15fr)]"
       : "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]";
 
   return (
     <div ref={sectionRef}>
       <div className={`grid gap-12 ${columns} lg:gap-16`}>
         {/* Left: sticky title, progress, step list */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="font-serif text-3xl leading-[1.15] text-[var(--color-foreground)] md:text-[2.6rem]">
-            {heading}
+        <div className="lg:sticky lg:top-32 lg:self-start">
+          <h2 className={ratio === "narrow" ? "display-2 lg:text-[2.9rem]" : "display-2"}>
+            <Accented text={heading} phrase={accent} />
           </h2>
           {intro ? (
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-[var(--color-muted)]">
+            <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-[var(--color-ink-soft)]">
               {intro}
             </p>
           ) : null}
@@ -111,7 +122,7 @@ export function StickyJourney({ heading, intro, steps, ratio = "rail" }: Props) 
           <div className="mt-10 hidden lg:block">
             <div className="flex gap-5">
               <div
-                className="relative w-0.5 shrink-0 overflow-hidden rounded-full bg-[var(--color-subtle)]"
+                className="relative w-0.5 shrink-0 overflow-hidden rounded-full bg-[var(--color-foreground)]/12"
                 aria-hidden
               >
                 <div
@@ -119,20 +130,27 @@ export function StickyJourney({ heading, intro, steps, ratio = "rail" }: Props) 
                   style={{ height: `${progress}%`, background: "var(--ignite-gradient)" }}
                 />
               </div>
-              <ol className="space-y-3 text-sm">
+              <ol className="space-y-3 text-[0.9375rem]">
                 {steps.map((step, i) => (
                   <li
                     key={step.label}
-                    className={`transition-colors duration-300 ${
+                    className={`flex items-center gap-2.5 transition-colors duration-300 ${
                       i === active
                         ? "font-semibold text-[var(--color-foreground)]"
-                        : i < active
-                          ? "text-[var(--color-muted)]"
-                          : "text-[var(--color-muted)]/60"
+                        : "text-[var(--color-ink-soft)]"
                     }`}
                   >
-                    <span aria-hidden className="mr-2 text-[var(--color-accent-strong)]">
-                      {i < active ? "✓" : i === active ? "→" : "·"}
+                    <span className="flex h-4 w-4 shrink-0 items-center justify-center text-[var(--color-accent)]">
+                      {i === active ? (
+                        <Icon name="right" className="h-4 w-4" />
+                      ) : i < active ? (
+                        <Icon name="check" className="h-4 w-4" />
+                      ) : (
+                        <span
+                          aria-hidden
+                          className="h-1 w-1 rounded-full bg-current"
+                        />
+                      )}
                     </span>
                     {step.label}
                   </li>
@@ -143,7 +161,7 @@ export function StickyJourney({ heading, intro, steps, ratio = "rail" }: Props) 
         </div>
 
         {/* Right: the panels */}
-        <ol className="journey-panels relative space-y-6 border-l border-[var(--color-subtle)] pl-6 lg:space-y-10 lg:border-0 lg:pl-0">
+        <ol className="journey-panels relative space-y-6 border-l border-[var(--color-foreground)]/15 pl-6 lg:space-y-10 lg:border-0 lg:pl-0">
           {steps.map((step, i) => (
             <li
               key={step.label}
@@ -157,7 +175,10 @@ export function StickyJourney({ heading, intro, steps, ratio = "rail" }: Props) 
                 aria-hidden
                 className="absolute -left-[31px] top-7 h-2.5 w-2.5 rounded-full bg-[var(--color-accent)] lg:hidden"
               />
-              {step.content}
+              {/* Wrapped so the content is an only child. Passed as a sibling
+                  of the dot, elements handed over by a server component are
+                  treated as an unkeyed list and React warns about it. */}
+              <div>{step.content}</div>
             </li>
           ))}
         </ol>

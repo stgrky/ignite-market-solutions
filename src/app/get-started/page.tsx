@@ -15,24 +15,25 @@ export const metadata: Metadata = {
 
 export default function GetStartedPage() {
   return (
-    <section className="bg-[var(--color-background)] py-16 md:py-24">
+    <section className="pb-20 pt-12 md:pb-32 md:pt-20">
       <Container>
-        <div className="mx-auto max-w-2xl">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-accent-strong)]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-16">
+        <div className="lg:sticky lg:top-36 lg:self-start">
+          <p className="eyebrow">
             Get started
           </p>
-          <h1 className="mt-4 font-serif text-4xl leading-[1.1] tracking-tight text-[var(--color-foreground)] md:text-[3rem]">
+          <h1 className="display-2 mt-5">
             Tell me about your practice.
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-[var(--color-muted)]">
+          <p className="lede mt-6">
             This is the long way round, and it is worth it if you already know you want a
             website. Answer what you can and I will have read it before we speak.
           </p>
-          <p className="mt-5 text-sm text-[var(--color-muted)]">
+          <p className="rule mt-7 border-t pt-7 text-base leading-relaxed text-[var(--color-ink-soft)]">
             Haven&rsquo;t seen the websites yet?{" "}
             <Link
               href="/#shop"
-              className="font-semibold text-[var(--color-accent-strong)] underline decoration-[var(--color-subtle)] underline-offset-4"
+              className="text-link"
             >
               Browse them first
             </Link>{" "}
@@ -40,8 +41,9 @@ export default function GetStartedPage() {
           </p>
         </div>
 
-        <div className="mt-12">
+        <div className="rounded-[1.35rem] border border-[var(--color-foreground)]/10 bg-[var(--color-surface)] p-6 sm:p-9 md:p-11">
           <IntakeForm />
+        </div>
         </div>
 
         {/* Below the form, not above it. These are the ways out, and offering
@@ -49,7 +51,7 @@ export default function GetStartedPage() {
             they were leaving. Kept outside the form component either way: the
             intake is one thing, the contact form is another, and the calendar
             is a third. */}
-        <div className="mt-16 border-t border-[var(--color-subtle)] pt-12">
+        <div className="rule mt-16 border-t pt-12 md:mt-24">
           <WaysToStart
             compact
             heading="Rather not fill in a form?"
@@ -57,7 +59,7 @@ export default function GetStartedPage() {
           />
         </div>
 
-        <p className="mx-auto mt-12 max-w-2xl text-center text-xs leading-relaxed text-[var(--color-muted)]">
+        <p className="mt-12 max-w-2xl text-sm leading-relaxed text-[var(--color-ink-soft)]">
           Your answers go to {site.name} and nowhere else. Nothing is stored on this website —
           see the{" "}
           <Link href="/privacy" className="underline decoration-[var(--color-subtle)] underline-offset-4">

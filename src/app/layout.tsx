@@ -24,7 +24,10 @@ const inter = Inter({
 
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  // The variable file rather than four fixed weights, because only it carries
+  // the optical-size axis: without it every headline is drawn with the cut
+  // meant for small text.
+  axes: ["opsz"],
   style: ["normal", "italic"],
   variable: "--font-fraunces",
   display: "swap",

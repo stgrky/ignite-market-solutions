@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSyncExternalStore } from "react";
 
 import { Container } from "@/components/Container";
+import { Icon } from "@/components/site/Icon";
 import { announcement } from "@/lib/content";
 
 const DISMISS_KEY = "icc-announcement-dismissed";
@@ -59,7 +60,7 @@ export function AnnouncementBar() {
   if (dismissed) return null;
 
   return (
-    <div className="relative bg-[var(--color-accent-strong)] text-white">
+    <div className="on-navy relative bg-[var(--color-accent-strong)] text-white">
       {/* Stacks on a phone and sits on one line from `sm` up. The right
           padding clears the dismiss button at every width. */}
       <Container className="flex flex-col items-center justify-center gap-1 py-2 pr-9 text-center sm:flex-row sm:gap-3">
@@ -87,7 +88,7 @@ export function AnnouncementBar() {
           className="shrink-0 whitespace-nowrap text-[13px] font-semibold underline decoration-white/50 underline-offset-4 transition hover:decoration-white"
         >
           {announcement.cta.label}
-          <span aria-hidden> →</span>
+          <Icon name="right" className="ml-1.5 inline h-3.5 w-3.5" />
         </Link>
       </Container>
 
@@ -97,9 +98,7 @@ export function AnnouncementBar() {
         aria-label="Dismiss this announcement"
         className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-white"
       >
-        <span aria-hidden className="text-sm leading-none">
-          ✕
-        </span>
+        <Icon name="x" className="h-4 w-4" />
       </button>
     </div>
   );

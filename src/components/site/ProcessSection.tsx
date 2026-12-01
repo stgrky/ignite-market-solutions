@@ -48,6 +48,19 @@ type Props = {
   };
 };
 
+/** Stops a line breaking inside a hyphenated word ("15-" / "minute"). */
+function keepHyphenated(text: string) {
+  return text.split(/(\S+-\S+)/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function ProcessSection({ process }: Props) {
   // The layout, the observer and the progress rail live in StickyJourney now,
   // so the pricing section can use the same mechanism rather than a copy of it
@@ -56,53 +69,46 @@ export function ProcessSection({ process }: Props) {
   const steps = process.steps.map((step, i) => ({
     label: step.title,
     content: (
-                <article className="rounded-2xl border border-[var(--color-subtle)] bg-[var(--color-surface)] p-6 md:p-8">
-        <div className="flex items-start justify-between gap-6">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--color-accent-strong)]">
-              Step {i + 1}
-            </p>
-            <h3 className="mt-2 font-serif text-xl leading-snug text-[var(--color-foreground)] md:text-2xl">
-              {step.title}
-              {step.marker ? (
-                <sup className="ml-0.5 text-sm text-[var(--color-accent-strong)]">
-                  {step.marker}
-                </sup>
-              ) : null}
-            </h3>
+      <article className="grid overflow-hidden rounded-[1.35rem] bg-[var(--color-surface)] sm:grid-cols-[minmax(0,1fr)_13rem] md:grid-cols-[minmax(0,1fr)_15rem]">
+        <div className="p-6 md:p-9">
+          <p className="eyebrow">Step {i + 1}</p>
+          <h3 className="display-3 mt-2 md:text-[1.75rem]">
+            {keepHyphenated(step.title)}
+            {step.marker ? (
+              <sup className="ml-0.5 text-base text-[var(--color-accent-strong)]">
+                {step.marker}
+              </sup>
+            ) : null}
+          </h3>
+
+          <p className="mt-4 text-base leading-relaxed text-[var(--color-ink-soft)]">
+            {step.body}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {step.badge ? (
+              <span className="rounded-full bg-[var(--color-accent-soft)] px-3.5 py-1.5 text-sm font-medium text-[var(--color-accent-strong)]">
+                {step.badge}
+              </span>
+            ) : null}
+            {step.cta ? (
+              <Link href={step.cta.href} className="text-link text-[0.9375rem]">
+                {step.cta.label}
+              </Link>
+            ) : null}
           </div>
-          {step.visual ? (
-            <div className="hidden shrink-0 sm:block">
-              <JourneyVisual kind={step.visual} />
-            </div>
-          ) : null}
         </div>
-
-        <p className="mt-4 text-[15px] leading-relaxed text-[var(--color-muted)]">
-          {step.body}
-        </p>
-
-        <div className="mt-5 flex flex-wrap items-center gap-4">
-          {step.badge ? (
-            <span className="rounded-full bg-[var(--color-accent-soft)] px-3 py-1 text-xs font-medium text-[var(--color-accent-strong)]">
-              {step.badge}
-            </span>
-          ) : null}
-          {step.cta ? (
-            <Link
-              href={step.cta.href}
-              className="text-sm font-semibold text-[var(--color-accent-strong)] underline decoration-[var(--color-subtle)] underline-offset-4 transition hover:decoration-[var(--color-accent)]"
-            >
-              {step.cta.label}
-            </Link>
-          ) : null}
-        </div>
+        {step.visual ? (
+          <div className="hidden items-center justify-center bg-[var(--color-accent-soft)] p-5 sm:flex">
+            <JourneyVisual kind={step.visual} />
+          </div>
+        ) : null}
       </article>
     ),
   }));
 
   return (
-    <section id="process" className="bg-[var(--color-background)] py-20 md:py-28">
+    <section id="process" className="py-20 md:py-36">
       <Container>
         <StickyJourney heading={process.heading} intro={process.intro} steps={steps} />
 
@@ -111,7 +117,7 @@ export function ProcessSection({ process }: Props) {
           {process.primaryCta ? (
             <Link
               href={process.primaryCta.href}
-              className="inline-flex items-center rounded-full bg-[var(--color-accent)] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[var(--color-accent-strong)]"
+              className="btn btn-primary px-7"
             >
               {process.primaryCta.label}
             </Link>
@@ -119,7 +125,7 @@ export function ProcessSection({ process }: Props) {
           {process.secondaryCta ? (
             <Link
               href={process.secondaryCta.href}
-              className="text-sm font-semibold text-[var(--color-foreground)] underline decoration-[var(--color-subtle)] underline-offset-[6px] transition hover:decoration-[var(--color-accent)]"
+              className="text-link text-[0.9375rem]"
             >
               {process.secondaryCta.label}
             </Link>
@@ -128,9 +134,9 @@ export function ProcessSection({ process }: Props) {
 
         {/* Footnotes, as before */}
         {(process.notes ?? []).length > 0 ? (
-          <div className="mt-10 space-y-3 border-t border-[var(--color-subtle)] pt-6">
+          <div className="mt-10 space-y-3 rule border-t pt-6">
             {(process.notes ?? []).map((note) => (
-              <p key={note.marker} className="max-w-3xl text-sm leading-relaxed text-[var(--color-muted)]">
+              <p key={note.marker} className="max-w-3xl text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
                 <sup className="mr-1 text-[var(--color-accent-strong)]">{note.marker}</sup>
                 {note.note}
               </p>
