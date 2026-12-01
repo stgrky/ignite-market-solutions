@@ -73,7 +73,7 @@ function BuildCard({ build }: { build: Build }) {
         {build.label}
       </p>
       <h4 className="display-4 mt-1">{build.name}</h4>
-      <p className="price mt-7 text-[4.5rem] text-[var(--color-foreground)] md:text-[5.25rem]">
+      <p className="price mt-7 text-[3.5rem] text-[var(--color-foreground)] md:text-[4rem]">
         {build.price}
       </p>
       <p className="mt-7 text-base leading-relaxed text-[var(--color-ink-soft)]">
@@ -105,7 +105,7 @@ export function Pricing() {
           heading={pricing.heading}
           accent="transparent"
           intro={pricing.intro}
-          ratio="narrow"
+          ratio="cards"
           steps={[
             {
               label: pricing.buildHeading,

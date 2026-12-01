@@ -43,7 +43,7 @@ type Props = {
   intro?: string;
   steps: JourneyStep[];
   /** Panels are wider than the rail; "narrow" gives them most of the width. */
-  ratio?: "rail" | "narrow";
+  ratio?: "rail" | "narrow" | "cards";
 };
 
 export function StickyJourney({
@@ -100,17 +100,23 @@ export function StickyJourney({
   }, []);
 
   const progress = ((active + 1) / steps.length) * 100;
+  // "cards" gives the panel the most room of the three. Three priced cards
+  // side by side need roughly 320px each to stay readable; at the "narrow"
+  // split they came out at 257px, which wrapped the blurbs to three words a
+  // line and pushed "$330+" to within 10px of the card edge.
   const columns =
-    ratio === "narrow"
-      ? "lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.15fr)]"
-      : "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]";
+    ratio === "cards"
+      ? "lg:grid-cols-[minmax(0,0.38fr)_minmax(0,1.45fr)]"
+      : ratio === "narrow"
+        ? "lg:grid-cols-[minmax(0,0.5fr)_minmax(0,1.15fr)]"
+        : "lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]";
 
   return (
     <div ref={sectionRef}>
       <div className={`grid gap-12 ${columns} lg:gap-16`}>
         {/* Left: sticky title, progress, step list */}
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <h2 className={ratio === "narrow" ? "display-2 lg:text-[2.9rem]" : "display-2"}>
+          <h2 className={ratio === "narrow" || ratio === "cards" ? "display-2 lg:text-[2.9rem]" : "display-2"}>
             <Accented text={heading} phrase={accent} />
           </h2>
           {intro ? (
