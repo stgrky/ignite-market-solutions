@@ -65,7 +65,7 @@ type Build = {
   overageNote: string;
 };
 
-/** The two ways in share one card, so neither reads as the upsell. */
+/** The three ways in share one card, so none reads as the upsell. */
 function BuildCard({ build }: { build: Build }) {
   return (
     <div className="flex h-full flex-col rounded-[1.35rem] border border-[var(--color-foreground)]/10 bg-[var(--color-surface)] p-7 md:p-8">

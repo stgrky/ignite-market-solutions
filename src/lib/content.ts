@@ -105,11 +105,20 @@ export const announcement = {
  * is the friction the option exists to remove.
  */
 export const claimPath = {
-  lead: "Two ways to start",
+  // "Two steps", not "two ways". These numbers describe a sequence — pick
+  // something, then talk about it. They are not a count of the routes, and
+  // calling them "ways to start" sat two lines under a subhead offering
+  // three, which read as the page contradicting itself. (2026-12-06.)
+  lead: "Two steps to start",
   step1: {
     n: "1",
-    label: "Start from a finished site",
-    hint: "Browse what's available",
+    // Previously "Start from a finished site", which made the shelf the only
+    // entry and silently excluded the two buyers the Tailored and
+    // From-Scratch doors exist for — at the top of the highest-traffic page,
+    // which is the exact funnel narrowing those doors were added to fix. The
+    // link still goes to the shelf, where scratchNote offers the other two.
+    label: "Choose your starting point",
+    hint: "Browse the finished sites, or start from a blank page",
     href: "/#shop",
     event: "claim_browse",
   },

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Icon } from "@/components/site/Icon";
 
 /**
- * The three ways into a conversation, offered side by side.
+ * The ways into a conversation, offered side by side.
  *
  * Ranked by what they cost the visitor in time rather than by what they're
  * called. Nobody weighs "intake form" against "contact form" — those are our
@@ -54,8 +54,17 @@ const ways = [
   },
 ];
 
+/**
+ * The default heading counts the cards actually rendered rather than stating
+ * a number. A hardcoded count drifts: the home page's closing band shipped
+ * "Three ways to start" above these two cards on 2026-12-01 and ran that way
+ * until 2026-12-06. `omit` can drop one too, so the count is only knowable
+ * here. Callers that pass their own heading should not put a number in it.
+ */
+const COUNT_WORDS = ["No", "One", "Two", "Three", "Four"];
+
 export function WaysToStart({
-  heading = "Two ways to start",
+  heading,
   intro = "Whichever suits you. They all reach me.",
   tone = "light",
   omit,
@@ -63,13 +72,17 @@ export function WaysToStart({
 }: Props) {
   const dark = tone === "dark";
   const items = ways.filter((w) => w.id !== omit);
+  const countWord = COUNT_WORDS[items.length] ?? String(items.length);
+  const resolvedHeading =
+    heading ??
+    `${countWord} way${items.length === 1 ? "" : "s"} to start`;
 
   return (
     <div className={`w-full ${dark ? "on-navy" : ""}`}>
       <h2
         className={`${compact ? "display-4" : "display-3"} ${dark ? "text-white" : ""}`}
       >
-        {heading}
+        {resolvedHeading}
       </h2>
       <p
         className={`mt-2.5 text-base leading-relaxed ${

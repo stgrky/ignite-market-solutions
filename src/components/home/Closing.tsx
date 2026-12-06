@@ -95,9 +95,11 @@ export function Contact() {
               {finalCta.body}
             </p>
             <div className="mt-12">
+              {/* No heading: WaysToStart counts its own cards. This said
+                  "Three ways to start" above two cards from 2026-12-01 to
+                  2026-12-06. */}
               <WaysToStart
                 tone="dark"
-                heading="Three ways to start"
                 intro="Whichever suits you. They all reach me directly."
               />
             </div>
