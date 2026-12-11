@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "How Ignite Creative Co collects, uses, and protects information from visitors to this website.",
+  // Without its own, this page inherits the root canonical ("/") and tells
+  // Google it is a copy of the homepage.
+  alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
