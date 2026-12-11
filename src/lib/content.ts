@@ -18,7 +18,7 @@ export const site = {
   tagline: "Websites for therapists and private practices",
   /** The <title>. Kept separate from the tagline because it has to survive
    *  Google's ~60-character cut with the keyword still visible. 57 chars. */
-  seoTitle: "Websites for therapists & counselors | Ignite Creative Co",
+  seoTitle: "Website design for therapists | Ignite Creative Co",
   description:
     "Websites for therapists and counseling practices in Austin and beyond. Pick a finished design, we tailor it to your practice, and you edit it yourself.",
   url: "https://ignitecreativeco.world",
@@ -208,7 +208,7 @@ export const askWidget = {
 
 export const hero = {
   eyebrow: "Websites for therapists, counselors & private practices",
-  headlineLead: "Websites that give",
+  headlineLead: "Therapist websites that give",
   headlineAccent1: "personality",
   headlineMid: "to your",
   headlineAccent2: "practice.",
