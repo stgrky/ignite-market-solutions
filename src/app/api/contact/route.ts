@@ -63,7 +63,7 @@ async function sendConfirmationEmail(to: string, firstName: string) {
 }
 
 /** Grant's own copy of the intake, so a lead doesn't depend on opening HubSpot. */
-async function notifyGrant(summary: string, email: string) {
+async function notifyGrant(summary: string, email: string, followUp: boolean) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
   const to = process.env.CONTACT_NOTIFY_EMAIL ?? "grant@ignitecreativeco.world";
@@ -77,7 +77,7 @@ async function notifyGrant(summary: string, email: string) {
         from,
         to,
         reply_to: email,
-        subject: `New intake — ${email}`,
+        subject: followUp ? `More detail — ${email}` : `New intake — ${email}`,
         text: summary,
       }),
     });
@@ -92,6 +92,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
   const { intake } = parsed;
+  const followUp = intake.followUp === true;
 
   // Links the submission to the visitor's tracked session, so the CRM record
   // shows which pages they read before reaching out.
@@ -109,8 +110,9 @@ export async function POST(request: NextRequest) {
   // Awaited rather than fire-and-forget: a serverless function can be frozen
   // the moment it returns, which would silently drop an unawaited request.
   await Promise.all([
-    sendConfirmationEmail(String(intake.email), String(intake.firstName ?? "")),
-    notifyGrant(composeIntakeSummary(intake), String(intake.email)),
+    // Extra detail on a lead we already have does not need a second "thanks".
+    followUp ? undefined : sendConfirmationEmail(String(intake.email), String(intake.firstName ?? "")),
+    notifyGrant(composeIntakeSummary(intake), String(intake.email), followUp),
   ]);
 
   return NextResponse.json({ ok: true });

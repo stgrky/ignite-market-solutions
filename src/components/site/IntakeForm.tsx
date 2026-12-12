@@ -4,7 +4,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { site } from "@/lib/content";
+import { announcement, site } from "@/lib/content";
 import { buildRouteOptions, Field, intakeSteps, templateOptions } from "@/lib/intake-steps";
 
 /**
@@ -32,7 +32,12 @@ const DRAFT_KEY = "icc-intake-draft";
 
 type Values = Record<string, string | string[] | number>;
 
-type Draft = { values: Values; step: number };
+type Draft = {
+  values: Values;
+  step: number;
+  /** The lead has been sent, and this draft is the optional detail. */
+  captured?: boolean;
+};
 
 /**
  * Drafts used to be a bare map of answers, which meant someone who left from
@@ -46,7 +51,7 @@ const readDraft = (): Draft => {
     if (!raw) return { values: {}, step: 0 };
     const parsed = JSON.parse(raw) as Partial<Draft> & Values;
     if (parsed && typeof parsed === "object" && "values" in parsed) {
-      return { values: parsed.values ?? {}, step: Number(parsed.step) || 0 };
+      return { values: parsed.values ?? {}, step: Number(parsed.step) || 0, captured: parsed.captured === true };
     }
     return { values: parsed as Values, step: 0 };
   } catch {
@@ -54,9 +59,9 @@ const readDraft = (): Draft => {
   }
 };
 
-const writeDraft = (values: Values, step: number) => {
+const writeDraft = (values: Values, step: number, captured: boolean) => {
   try {
-    window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ values, step }));
+    window.localStorage.setItem(DRAFT_KEY, JSON.stringify({ values, step, captured }));
   } catch {
     /* private mode, or storage full — the form still works, just without a draft */
   }
@@ -79,6 +84,9 @@ export function IntakeForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
   const [restored, setRestored] = useState(false);
+  // Once the first screen is sent the lead is safe, and everything after it is extra.
+  const [captured, setCaptured] = useState(false);
+  const [detailSent, setDetailSent] = useState(false);
 
   /**
    * Funnel instrumentation. Distinct event names per step rather than one event
@@ -105,6 +113,7 @@ export function IntakeForm() {
     const query = new URLSearchParams(window.location.search);
     const design = query.get("design");
     const route = query.get("route");
+    const associate = query.get("status") === "associate";
     const prefill: Values = {};
     if (design && templateOptions.some((o) => o.value === design)) {
       prefill.template = design;
@@ -116,14 +125,17 @@ export function IntakeForm() {
       prefill.buildRoute = route;
     }
 
+    if (associate) prefill.licensureStatus = "associate";
+
     const merged = { ...draft.values, ...prefill };
     if (Object.keys(merged).length === 0) return;
     /* eslint-disable react-hooks/set-state-in-effect */
     setValues(merged);
     // Only a prefill: nothing was restored, so the banner must not say so.
-    if (!Object.keys(draft.values).some((k) => k !== "template" && k !== "buildRoute")) return;
+    if (!Object.keys(draft.values).some((k) => !["template", "buildRoute", "licensureStatus"].includes(k))) return;
     // Clamped: a draft written before a step was removed must not land out of range.
     setStepIndex(Math.min(Math.max(draft.step, 0), intakeSteps.length - 1));
+    setCaptured(draft.captured === true);
     setRestored(true);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
@@ -138,17 +150,17 @@ export function IntakeForm() {
       }
       setValues((prev) => {
         const next = { ...prev, [name]: value };
-        writeDraft(next, stepIndex);
+        writeDraft(next, stepIndex, captured);
         return next;
       });
     },
-    [stepIndex],
+    [stepIndex, captured],
   );
 
   // Moving between steps is itself worth saving: someone who fills step 3 and
   // then clicks through to step 4 before leaving should return to step 4.
   useEffect(() => {
-    if (Object.keys(values).length > 0) writeDraft(values, stepIndex);
+    if (Object.keys(values).length > 0) writeDraft(values, stepIndex, captured);
 
     // Hooked here rather than on the buttons because three different things
     // advance the step — Next, the Enter key, and Skip — and this catches all
@@ -162,9 +174,21 @@ export function IntakeForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIndex]);
 
+  // Each screen is a different height, so without this a phone is left looking
+  // at whatever slid up from below the form.
+  const firstScreen = useRef(true);
+  useEffect(() => {
+    if (firstScreen.current) {
+      firstScreen.current = false;
+      return;
+    }
+    const form = document.getElementById("intake");
+    if (form && (status === "sent" || status === "idle")) form.scrollIntoView({ block: "start" });
+  }, [stepIndex, status]);
+
   const step = intakeSteps[stepIndex];
   const isLast = stepIndex === intakeSteps.length - 1;
-  const progress = ((stepIndex + 1) / intakeSteps.length) * 100;
+  const progress = (stepIndex / (intakeSteps.length - 1)) * 100;
 
   const visibleFields = useMemo(
     () =>
@@ -187,7 +211,7 @@ export function IntakeForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, completedStep }),
+        body: JSON.stringify({ ...values, completedStep, followUp: captured }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -195,11 +219,13 @@ export function IntakeForm() {
         setStatus("error");
         return;
       }
-      sendGAEvent("event", "generate_lead", {
+      // One person is one lead: detail added afterwards has its own event.
+      sendGAEvent("event", captured ? "intake_details_sent" : "generate_lead", {
         form_name: "intake",
         completed_step: completedStep,
       });
       clearDraft();
+      setCaptured(true);
       setStatus("sent");
     } catch {
       setError("Something went wrong. Please try again, or email grant@ignitecreativeco.world.");
@@ -208,27 +234,41 @@ export function IntakeForm() {
   }
 
   if (status === "sent") {
-    return <ThankYou firstName={String(values.firstName ?? "")} />;
+    return (
+      <ThankYou
+        firstName={String(values.firstName ?? "")}
+        onAddDetail={
+          isLast || detailSent
+            ? undefined
+            : () => {
+                setDetailSent(true);
+                setStatus("idle");
+                setStepIndex((i) => i + 1);
+              }
+        }
+      />
+    );
   }
 
   return (
     <div className="mx-auto w-full max-w-2xl">
-      {/* Progress */}
-      <div className="mb-8">
+      {/* Progress. The first screen is a whole form in itself, so it does not
+          announce that it is one of six. */}
+      <div className={stepIndex === 0 ? "hidden" : "mb-8"}>
         <div className="flex items-baseline justify-between">
           <p className="text-sm font-medium text-[var(--color-foreground)]">
             {step.title}
           </p>
           <p className="text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
-            Step {stepIndex + 1} of {intakeSteps.length}
+            Step {stepIndex} of {intakeSteps.length - 1}
           </p>
         </div>
         <div
           className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-subtle)]"
           role="progressbar"
-          aria-valuenow={stepIndex + 1}
+          aria-valuenow={stepIndex}
           aria-valuemin={1}
-          aria-valuemax={intakeSteps.length}
+          aria-valuemax={intakeSteps.length - 1}
           aria-label="Intake progress"
         >
           <div
@@ -240,7 +280,7 @@ export function IntakeForm() {
 
       {restored && stepIndex === 0 ? (
         <p className="mb-6 rounded-lg bg-[var(--color-accent-soft)] px-4 py-3 text-sm text-[var(--color-accent-strong)]">
-          Picked up where you left off. Nothing has been sent yet.
+          Picked up where you left off. {captured ? "I already have your first message." : "Nothing has been sent yet."}
         </p>
       ) : null}
 
@@ -275,7 +315,7 @@ export function IntakeForm() {
           // Would otherwise be an implicit submission.
           event.preventDefault();
           if (missingRequired || status === "sending") return;
-          if (isLast) void submit(intakeSteps.length);
+          if (isLast || stepIndex === 0) void submit(stepIndex + 1);
           else setStepIndex((i) => i + 1);
         }}
         className="space-y-6"
@@ -291,7 +331,7 @@ export function IntakeForm() {
         ) : null}
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          {stepIndex > 0 ? (
+          {stepIndex > 1 || (stepIndex === 1 && !captured) ? (
             <button
               type="button"
               onClick={() => setStepIndex((i) => i - 1)}
@@ -304,18 +344,20 @@ export function IntakeForm() {
           <button
             type="button"
             onClick={() => {
-              if (isLast) void submit(intakeSteps.length);
+              if (isLast || stepIndex === 0) void submit(stepIndex + 1);
               else setStepIndex((i) => i + 1);
             }}
             disabled={missingRequired || status === "sending"}
-            className="btn btn-primary disabled:opacity-60"
+            className={`btn btn-primary disabled:opacity-60 ${stepIndex === 0 ? "w-full" : ""}`}
           >
             {status === "sending"
               ? "Sending…"
               : isLast
-                ? "Send my intake"
+                ? "Send my answers"
                 : stepIndex === 0
-                  ? "Continue your intake →"
+                  ? values.buildRoute === "scratch" || values.buildRoute === "tailored"
+                    ? "Send my request"
+                    : "Claim my free build"
                   : "Next"}
           </button>
 
@@ -327,14 +369,14 @@ export function IntakeForm() {
             a partial arrives readable as a partial. The last step already is
             this button, so it does not appear twice there.
           */}
-          {!isLast ? (
+          {!isLast && stepIndex > 0 ? (
             <button
               type="button"
               disabled={missingRequired || status === "sending"}
               onClick={() => void submit(stepIndex + 1)}
               className="btn border border-[var(--color-accent)] text-[var(--color-accent-strong)] hover:bg-[var(--color-accent-soft)] disabled:opacity-60"
             >
-              Submit this form now
+              Send what I have
             </button>
           ) : null}
 
@@ -355,7 +397,11 @@ export function IntakeForm() {
           ) : null}
         </div>
 
-
+        {stepIndex === 0 ? (
+          <p className="text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
+            {announcement.reassurance} I reply the same day.
+          </p>
+        ) : null}
       </form>
     </div>
   );
@@ -584,7 +630,7 @@ function FieldInput({
   );
 }
 
-function ThankYou({ firstName }: { firstName: string }) {
+function ThankYou({ firstName, onAddDetail }: { firstName: string; onAddDetail?: () => void }) {
   // Google Calendar appointment pages do not read name or email off the query
   // string, so there is nothing to prefill. The link goes as-is.
   const bookingUrl = site.bookingUrl;
@@ -592,11 +638,11 @@ function ThankYou({ firstName }: { firstName: string }) {
   return (
     <div className="mx-auto w-full max-w-xl text-center">
       <h2 className="display-3">
-        Thanks{firstName ? `, ${firstName}` : ""} — that&rsquo;s everything I need.
+        Thanks{firstName ? `, ${firstName}` : ""}. I&rsquo;ve got it.
       </h2>
       <p className="mt-5 text-lg leading-relaxed text-[var(--color-ink-soft)]">
-        I&rsquo;ll read this before we talk, so our call can be short and about next steps
-        rather than questions you&rsquo;ve already answered.
+        The next step is a 15-minute call. Pick a time now, or I&rsquo;ll email you today to
+        set one up.
       </p>
       {bookingUrl ? (
         <a
@@ -617,6 +663,16 @@ function ThankYou({ firstName }: { firstName: string }) {
           I&rsquo;ll be in touch within one business day to find a time.
         </p>
       )}
+      {onAddDetail ? (
+        <div className="rule mt-10 border-t pt-8">
+          <p className="mx-auto max-w-md text-base leading-relaxed text-[var(--color-ink-soft)]">
+            Want a shorter call? Tell me more about your practice. Every question is optional.
+          </p>
+          <button type="button" onClick={onAddDetail} className="btn btn-quiet mt-5">
+            Add a few details
+          </button>
+        </div>
+      ) : null}
       <p className="mt-8 text-[0.9375rem] leading-relaxed text-[var(--color-ink-soft)]">
         <Link href="/" className="underline decoration-[var(--color-subtle)] underline-offset-4">
           Back to the homepage

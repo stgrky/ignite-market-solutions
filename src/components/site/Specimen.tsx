@@ -5,6 +5,7 @@ import Link from "next/link";
 
 import { BrowserFrame, PhoneFrame } from "@/components/site/DeviceFrames";
 import { Icon } from "@/components/site/Icon";
+import { PageScroll } from "@/components/site/PageScroll";
 import { TrackedLink } from "@/components/site/TrackedLink";
 import type { Design } from "@/lib/content";
 
@@ -35,14 +36,13 @@ export function Specimen({
           <BrowserFrame>
             <div className="page-frame relative aspect-[3/2] overflow-hidden">
               {design.full ? (
-                <Image
+                <PageScroll
                   src={design.full.page}
                   alt={`${design.name}, a website design for ${design.bestFor.toLowerCase()}`}
                   width={1200}
                   height={4333}
                   sizes={sizes}
                   priority={priority}
-                  className="page-scroll absolute inset-x-0 top-0 h-auto w-full max-w-none"
                 />
               ) : design.shot ? (
                 <Image

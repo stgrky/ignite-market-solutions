@@ -3,7 +3,8 @@
 import { sendGAEvent } from "@next/third-parties/google";
 import { useRef, useState } from "react";
 
-import { buildRouteOptions, templateOptions } from "@/lib/intake-steps";
+import { TrackedLink } from "@/components/site/TrackedLink";
+import { contact } from "@/lib/content";
 
 /**
  * The short form on the home page: name, email, message.
@@ -11,6 +12,9 @@ import { buildRouteOptions, templateOptions } from "@/lib/intake-steps";
  * The long version of this used to live here — the branching intake with
  * templates, goals and existing-site questions. It moved to /get-started,
  * where it has room to be one question per screen instead of a wall.
+ *
+ * It asked five things until 2026-12-12. The two dropdowns (how to start, which
+ * design) went, because /get-started asks them and a question should be easy.
  *
  * What's left is for someone who just wants to ask something. Anyone ready to
  * start is pointed at the full intake, which is the path that makes the call
@@ -26,9 +30,6 @@ export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
-  // Which door the visitor wants. Drives whether the template question is
-  // worth asking: on the scratch route there is no template to have seen.
-  const [buildRoute, setBuildRoute] = useState("");
 
   async function handleSubmit() {
     const form = formRef.current;
@@ -47,13 +48,6 @@ export function ContactForm() {
         body: JSON.stringify({
           firstName: data.get("firstName"),
           email: data.get("email"),
-          buildRoute: data.get("buildRoute") || undefined,
-          // Empty string would fail the select's enum check; undefined is how
-          // every other optional answer is absent. Never sent on the scratch
-          // route: a template picked before switching must not be filed
-          // against someone who then asked for a design from a blank page.
-          template:
-            (buildRoute === "scratch" ? undefined : data.get("template")) || undefined,
           anythingElse: data.get("message"),
           completedStep: 1,
         }),
@@ -75,10 +69,13 @@ export function ContactForm() {
   if (status === "sent") {
     return (
       <div className="w-full rounded-[1.35rem] bg-[var(--color-background)] p-8">
-        <p className="display-3">Message sent.</p>
+        <p className="display-3">{contact.sentHeading}</p>
         <p className="mt-2 text-base leading-relaxed text-[var(--color-ink-soft)]">
-          Thanks for reaching out &mdash; I&rsquo;ll get back to you within a day.
+          {contact.sentBody}
         </p>
+        <TrackedLink href={contact.sentCta.href} event={contact.sentCta.event} params={{ location: "contact_form" }} className="btn btn-primary mt-6">
+          {contact.sentCta.label}
+        </TrackedLink>
       </div>
     );
   }
@@ -101,9 +98,9 @@ export function ContactForm() {
       }}
       className="w-full rounded-[1.35rem] bg-[var(--color-background)] p-6 text-left sm:p-9"
     >
-      <p className="display-3">Ask me anything</p>
+      <p className="display-3">{contact.formHeading}</p>
       <p className="mt-1.5 text-base leading-relaxed text-[var(--color-ink-soft)]">
-        A question, a maybe, or just curious — this reaches me directly.
+        {contact.formNote}
       </p>
 
       <div className="mt-6 space-y-5">
@@ -135,50 +132,8 @@ export function ContactForm() {
           />
         </div>
         <div>
-          <label className={labelClass} htmlFor="contact-build-route">
-            How would you like to start?
-          </label>
-          {/* Same three options as the full intake, from the same array, so the
-              prices can never drift between the two forms. */}
-          <select
-            id="contact-build-route"
-            name="buildRoute"
-            className={inputClass}
-            value={buildRoute}
-            onChange={(event) => setBuildRoute(event.target.value)}
-          >
-            <option value="">Choose one…</option>
-            {buildRouteOptions.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-        </div>
-        {/* Hidden on the scratch route, where there is no existing design to
-            have liked. Unanswered still shows it — skipping the question above
-            must never take a question away. */}
-        {buildRoute !== "scratch" ? (
-          <div>
-            <label className={labelClass} htmlFor="contact-template">
-              Seen one you like?
-            </label>
-            {/* Same list the intake asks from, so a site that gets claimed and
-                retired disappears from both at once. Optional: plenty of people
-                write in before they have looked. */}
-            <select id="contact-template" name="template" className={inputClass} defaultValue="">
-              <option value="">Choose one…</option>
-              {templateOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        ) : null}
-        <div>
           <label className={labelClass} htmlFor="contact-message">
-            What&rsquo;s on your mind?
+            What would you like to ask?
           </label>
           <textarea id="contact-message" name="message" rows={4} maxLength={5000} className={inputClass} />
         </div>
@@ -196,7 +151,7 @@ export function ContactForm() {
         disabled={status === "sending"}
         className="btn btn-primary mt-7 w-full disabled:opacity-60"
       >
-        {status === "sending" ? "Sending…" : "Send"}
+        {status === "sending" ? "Sending…" : "Send message"}
       </button>
     </form>
   );

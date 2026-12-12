@@ -84,7 +84,7 @@ export const templateOptions: Option[] = [
  * boxed in) or "blank page" (and overpay for a brief they did not have).
  */
 export const buildRouteOptions: Option[] = [
-  { value: "adapted", label: "From one of the finished websites — $330" },
+  { value: "adapted", label: "From one of the finished websites — free right now, normally $330" },
   { value: "tailored", label: "From a finished website, then built out further — $330 + a quote" },
   { value: "scratch", label: "From a blank page, designed around my practice — $650" },
   { value: "not_sure", label: "Not sure yet — talk me through it" },
@@ -93,35 +93,42 @@ export const buildRouteOptions: Option[] = [
 const NO_CLIENT_INFO =
   "Please don't include any information about your clients — this form isn't a secure channel for it, and nothing here needs it.";
 
+/**
+ * Step one is the whole ask: a name, an email and the design they like. Sending
+ * it is what makes someone a lead. Steps two to six are optional detail, offered
+ * afterwards. Last name, phone and contact preference moved to the last step on
+ * 2026-12-12, because in a month of data three people reached this form.
+ */
 export const intakeSteps: Step[] = [
   {
     id: "you",
     title: "You",
-    intro: "Just your name and email are required. Everything else is optional.",
-    // Said once, here, rather than on each step that has a free-text box: by
-    // the time someone is typing about their practice it is already too late,
-    // and repeating it every screen makes a soft form read like a waiver.
-    caution: NO_CLIENT_INFO,
     fields: [
       { name: "firstName", label: "First name", type: "text", required: true, maxLength: 100 },
-      { name: "lastName", label: "Last name", type: "text", maxLength: 100 },
       { name: "email", label: "Email", type: "email", required: true, maxLength: 200 },
-      { name: "phone", label: "Phone", type: "tel", maxLength: 60 },
       {
-        name: "preferredContact",
-        label: "How should I reach you?",
-        type: "radio",
-        options: [
-          { value: "text", label: "Text" },
-          { value: "email", label: "Email" },
-          { value: "call", label: "Call" },
-        ],
+        name: "template",
+        label: "Which design do you like?",
+        type: "select",
+        options: templateOptions,
+        showWhen: { field: "buildRoute", equals: ["adapted", "tailored", "not_sure", ""] },
+        // The one question here that can't be answered from this page. Opens in
+        // a new tab so the form is never navigated away from; the saved draft
+        // covers the visitor who comes back in this one anyway.
+        action: {
+          label: "Haven't looked yet? Browse the websites →",
+          href: "/examples",
+          newTab: true,
+        },
       },
     ],
   },
   {
     id: "practice",
     title: "Your practice",
+    // Said once, on the first screen with room to type freely. Repeating it on
+    // every screen makes a soft form read like a waiver.
+    caution: NO_CLIENT_INFO,
     fields: [
       { name: "practiceName", label: "Practice name", type: "text", maxLength: 200 },
       {
@@ -266,21 +273,6 @@ export const intakeSteps: Step[] = [
           "Anything helps — a feeling you want someone to have when they land on it, a practice whose site you admire, something you've never been able to find in an existing design. Don't worry about getting it right; this is a starting point for the conversation, not a specification.",
         maxLength: 2000,
         showWhen: { field: "buildRoute", equals: ["scratch", "tailored"] },
-      },
-      {
-        name: "template",
-        label: "Which one stood out?",
-        type: "select",
-        options: templateOptions,
-        showWhen: { field: "buildRoute", equals: ["adapted", "tailored", "not_sure", ""] },
-        // The one question here that can't be answered from this page. Opens in
-        // a new tab so the form is never navigated away from; the saved draft
-        // covers the visitor who comes back in this one anyway.
-        action: {
-          label: "Haven't looked yet? Browse the websites →",
-          href: "/examples",
-          newTab: true,
-        },
       },
       {
         name: "drewYouIn",
@@ -481,6 +473,18 @@ export const intakeSteps: Step[] = [
     id: "timing",
     title: "Timing & next step",
     fields: [
+      { name: "lastName", label: "Last name", type: "text", maxLength: 100 },
+      { name: "phone", label: "Phone", type: "tel", maxLength: 60 },
+      {
+        name: "preferredContact",
+        label: "How should I reach you?",
+        type: "radio",
+        options: [
+          { value: "text", label: "Text" },
+          { value: "email", label: "Email" },
+          { value: "call", label: "Call" },
+        ],
+      },
       {
         name: "timeline",
         label: "When would you like to be live?",

@@ -8,7 +8,8 @@ import { AnnouncementBar } from "@/components/site/AnnouncementBar";
 import { Container } from "@/components/Container";
 import { Icon } from "@/components/site/Icon";
 import { Logo } from "@/components/site/Logo";
-import { nav } from "@/lib/content";
+import { TrackedLink } from "@/components/site/TrackedLink";
+import { claimCta, nav } from "@/lib/content";
 
 export function Header() {
   const pathname = usePathname();
@@ -64,23 +65,35 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/contact"
+          <TrackedLink
+            href={claimCta.href}
+            event="header_claim"
+            params={{ location: "desktop" }}
             className="btn btn-primary min-h-11 whitespace-nowrap px-5 py-2"
           >
-            Get in touch
-          </Link>
+            {claimCta.label}
+          </TrackedLink>
         </nav>
 
+        <div className="flex items-center gap-2 lg:hidden">
+        <TrackedLink
+          href={claimCta.href}
+          event="header_claim"
+          params={{ location: "phone" }}
+          className="btn btn-primary min-h-11 whitespace-nowrap px-4 py-2 text-[0.9375rem]"
+        >
+          {claimCta.short}
+        </TrackedLink>
         <button
           type="button"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-foreground)] lg:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-foreground)]"
         >
           <Icon name={open ? "x" : "menu"} className="h-6 w-6" />
         </button>
+        </div>
       </Container>
 
       {open ? (
@@ -100,7 +113,7 @@ export function Header() {
             <Link
               href="/contact"
               onClick={() => setOpen(false)}
-              className="btn btn-primary mt-6"
+              className="btn btn-quiet mt-6"
             >
               Get in touch
             </Link>

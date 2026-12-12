@@ -39,11 +39,26 @@ export default function PricingPage() {
                 className="rule flex flex-col border-b p-7 last:border-b-0 md:p-9 lg:border-b-0 lg:border-r lg:last:border-r-0"
               >
                 <h2 className="display-4">{build.name}</h2>
-                <p className="price mt-5 text-[3.5rem] md:text-[4rem]">{build.price}</p>
+                {"founding" in build ? (
+                  <>
+                    <p className="price mt-5 text-[3.5rem] md:text-[4rem]">
+                      <s className="mr-4 text-[0.5em] font-normal text-[var(--color-ink-soft)] decoration-1">
+                        <span className="sr-only">Normally </span>
+                        {build.price}
+                      </s>
+                      {announcement.price}
+                    </p>
+                    <p className="mt-1 text-[0.9375rem] font-semibold text-[var(--color-accent-strong)]">For founding clients</p>
+                  </>
+                ) : (
+                  <p className="price mt-5 text-[3.5rem] md:text-[4rem]">{build.price}</p>
+                )}
                 <p className="mt-5 text-base leading-relaxed">{build.blurb}</p>
                 <CheckList items={build.points} className="mt-6 flex-1 space-y-3" />
-                <p className="rule mt-7 border-t pt-4 text-[0.9375rem] text-[var(--color-ink-soft)]">{build.firstYear}</p>
-                <Link href={build.cta.href} className="btn btn-quiet mt-5">
+                <p className="rule mt-7 border-t pt-4 text-[0.9375rem] text-[var(--color-ink-soft)]">
+                  {"founding" in build ? announcement.payment : build.firstYear}
+                </p>
+                <Link href={build.cta.href} className={`btn mt-5 ${"founding" in build ? "btn-primary" : "btn-quiet"}`}>
                   {build.cta.label}
                 </Link>
               </div>

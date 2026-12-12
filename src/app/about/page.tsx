@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { PortableText } from "next-sanity";
 import Image from "next/image";
-import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/motion/Reveal";
+import { TrackedLink } from "@/components/site/TrackedLink";
 import { site } from "@/lib/content";
 import { safeFetch } from "@/sanity/client";
 import { urlForImage } from "@/sanity/image";
@@ -119,12 +119,12 @@ export default async function AboutPageRoute() {
               <div className="flex flex-col gap-7 rounded-[1.35rem] bg-[var(--color-accent-soft)] p-7 md:flex-row md:items-center md:justify-between md:p-11">
                 <p className="display-3">Want to talk it through?</p>
                 <div className="flex flex-wrap gap-3">
-                  <Link href="/examples" className="btn btn-primary">
-                    See available websites
-                  </Link>
-                  <Link href="/contact" className="btn btn-quiet">
-                    Get in touch
-                  </Link>
+                  <TrackedLink href="/book" event="about_book" className="btn btn-primary">
+                    Book a 15-minute call
+                  </TrackedLink>
+                  <TrackedLink href="/examples" event="about_examples" className="btn btn-quiet">
+                    See the websites
+                  </TrackedLink>
                 </div>
               </div>
             </Reveal>

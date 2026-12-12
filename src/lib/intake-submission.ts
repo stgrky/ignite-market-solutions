@@ -43,6 +43,9 @@ shape.email = z
 /** Which step the visitor reached, so a partial submission is readable as such. */
 shape.completedStep = z.coerce.number().int().min(1).max(intakeSteps.length).optional();
 
+/** True when this adds detail to a lead that has already been sent. */
+shape.followUp = z.boolean().optional();
+
 export const intakeSchema = z.object(shape).strip();
 export type Intake = z.infer<typeof intakeSchema> & Record<string, unknown>;
 

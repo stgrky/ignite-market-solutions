@@ -62,7 +62,7 @@ export const footerNav = [
   // which only someone already committed to booking ever sees. Demoting it
   // from a card on the homepage was deliberate; making it findable only
   // after the decision it is supposed to inform was not.
-  { label: "Getting Started form", href: "/get-started" },
+  { label: "Claim a free build", href: "/get-started" },
 ];
 
 /**
@@ -79,11 +79,21 @@ export const footerNav = [
  * rather than for it. Set `spotsLeft` to a number once the cap is settled and
  * it is genuinely low; the bar picks it up with no other edit.
  */
+/** The one ask, worded the same way everywhere it appears. */
+export const claimCta = { label: "Claim a free build", short: "Free build", href: "/get-started" };
+
 export const announcement = {
   badge: "Founding offer",
   headline: "Your website build is free.",
   detail: "Normally $330 \u2014 you pay hosting only, $120/year.",
   cta: { label: "See the websites", href: "/examples" },
+  /** The same offer wherever a price is shown. CSA section 3.9: the five-page
+   *  build is $0, and the first year of hosting is paid in two halves. */
+  price: "$0",
+  was: "$330",
+  priceNote: "Free for founding clients, normally $330.",
+  payment: "$120 for the first year of hosting: $60 to start, $60 when you go live.",
+  reassurance: "Nothing to pay until we\u2019ve talked and you\u2019ve signed off on the plan.",
   /** e.g. 6 \u2192 renders "only 6 spots left". null hides it entirely. */
   spotsLeft: null as number | null,
 };
@@ -151,7 +161,7 @@ export const hero = {
    */
   primaryCta: { label: "See the websites", href: "/examples", event: "claim_browse" },
   secondaryCta: {
-    label: "Start the 5-minute form",
+    label: "Claim a free build",
     href: "/get-started",
     event: "claim_intake",
   },
@@ -171,7 +181,7 @@ export const hero = {
 
 /** The four numbers people look for first, directly under the hero. */
 export const facts = [
-  { value: "$330", label: "for a finished design, tailored to you" },
+  { value: announcement.price, was: announcement.was, label: "to build your site, for founding clients" },
   { value: "$120", label: "a year for hosting and care" },
   { value: "1\u20132 weeks", label: "from deposit to your finished site" },
   { value: "All yours", label: "the site, the domain and the content" },
@@ -231,16 +241,19 @@ export type Design = {
   /**
    * Larger captures for the hero stage and the gallery, in public/shop/full:
    * desktop 1920x1280, the top of the home page 1200 wide (and tall), and
-   * phone 640x1385. Optional: a site added with only `shot` still appears in
-   * both places, shown with its thumbnail and no phone.
+   * phone 640x1385. `phoneLong` (640x5580) and `desktopLong` (1440x5200) are
+   * the same pages carried on down, for the pictures that scroll. Optional: a
+   * site added with only `shot` still appears everywhere, with its thumbnail.
    */
-  full?: { desktop: string; page: string; phone: string };
+  full?: { desktop: string; page: string; phone: string; phoneLong: string; desktopLong: string };
 };
 
 const full = (slug: string): Design["full"] => ({
   desktop: `/shop/full/${slug}-desktop.webp`,
   page: `/shop/full/${slug}-page.webp`,
   phone: `/shop/full/${slug}-phone.webp`,
+  phoneLong: `/shop/full/${slug}-phone-long.webp`,
+  desktopLong: `/shop/full/${slug}-desktop-long.webp`,
 });
 
 const availableWebsites: Design[] = [
@@ -431,7 +444,7 @@ export const examples = {
     features: "What’s built in",
     look: "The look",
     included:
-      "The build is $330 and includes five pages: Home, About, Services, Blog and Contact. Extra pages are $50 each. The people and practices shown in the demo are fictional.",
+      "Every build includes five pages: Home, About, Services, Blog and Contact. Extra pages are $50 each. The people and practices shown in the demo are fictional.",
     more: "More designs",
   },
 };
@@ -456,7 +469,7 @@ export const process = {
         { title: "Browse the designs", body: "Every one is a live website you can click through." },
         {
           title: "Fill out the form",
-          body: "Tell me which design you like, what you’d change, and how you want it to feel. Skip anything you’re unsure about.",
+          body: "Your name, your email and the design you like. You can add more detail if you want to.",
         },
         { title: "Have a 15-minute call", body: "I’ll have read your form. We confirm the scope, any add-ons and the timing." },
       ],
@@ -468,7 +481,7 @@ export const process = {
       steps: [
         {
           title: "Sign and pay the deposit",
-          body: "You get a written summary and a simple agreement. A 25% deposit starts the work.",
+          body: "You get a written summary and a simple agreement. Founding clients pay $60 to start, plus 25% of any add-ons.",
         },
         {
           title: "I build your site",
@@ -541,7 +554,7 @@ export const process = {
 export const pricing = {
   heading: "What a therapist website costs",
   intro:
-    "A finished design tailored to your practice is $330. One designed from scratch is $650. Hosting is $120 a year either way.",
+    "A finished design tailored to your practice is normally $330, and free for founding clients right now. One designed from scratch is $650. Hosting is $120 a year either way.",
   /**
    * The three ways in. The names match the agreements, so do not rename them.
    *
@@ -553,6 +566,7 @@ export const pricing = {
     {
       name: "Initial Build",
       price: "$330",
+      founding: true,
       blurb: "One of my finished designs, tailored to your practice.",
       points: [
         "Your colors, fonts, photos and layout",
@@ -712,7 +726,7 @@ export const pricing = {
     items: [
       {
         title: "Pay in two parts",
-        body: "25% to start. The balance is due two weeks after I hand you the finished site, so you see it before you pay for it. Hosting starts the day you go live.",
+        body: "25% to start. The balance is due two weeks after I hand you the finished site, so you see it before you pay for it. Founding clients pay $60 to start and $60 at launch instead.",
       },
       {
         title: "If it isn’t right",
@@ -903,6 +917,9 @@ export const supervisees = {
     "The same promise applies. If full price isn’t realistic right now and you’d still like a decent site, book some time and tell me what’s going on. We can usually work something out, and I’d much rather hear it than have you quietly decide this isn’t for you.",
   otherCta: { label: "Book fifteen minutes", href: "/book" },
 
+  /** BUSINESS_PLAN: the founding offer covers supervisees too. */
+  foundingNote: "Right now the build is free for founding clients, and that includes you. Add-ons are still half price.",
+
   ctaHeading: "Want to talk it through first?",
   ctaBody:
     "Fifteen minutes, no pitch. Bring your questions about money, timing, or whether you even need a site yet. I’ll tell you if the answer is no.",
@@ -926,8 +943,12 @@ export const work = {
 export const faqs = {
   pricing: [
     {
+      q: "Why is the build free right now?",
+      a: "I\u2019m building up my first group of clients, so I\u2019m waiving the $330 build fee for them. You still pay for hosting, which is $60 to start and $60 when you go live, and for any extras you choose. It\u2019s the same website either way. The offer ends once the founding group is full.",
+    },
+    {
       q: "What does it cost to keep running?",
-      a: "$330 once, then $120/year for hosting, maintenance, and support — or $12/month if you’d rather. Plus your domain, about $15/year, which you own. No surprise platform fees, ever."
+      a: "$120/year for hosting, maintenance, and support — or $12/month if you’d rather. Plus your domain, about $15/year, which you own. No surprise platform fees, ever."
     },
     {
       q: "What if I want changes after the included revisions?",
@@ -935,7 +956,7 @@ export const faqs = {
     },
     {
       q: "What if I change my mind?",
-      a: "No problem at all — the 25% deposit is the only thing you’re committed to. You see your finished site on a private link first, and you get two weeks with it. If you decide it isn’t right, tell me and the balance is never invoiced; the deposit covers the consultation and scoping already done, and the site stays with me. If you say nothing, the balance is due at the end of those two weeks. It’s written into the agreement, not buried in fine print.",
+      a: "No problem at all — the deposit is the only thing you’re committed to. You see your finished site on a private link first, and you get two weeks with it. If you decide it isn’t right, tell me and the balance is never invoiced; the deposit covers the consultation and scoping already done, and the site stays with me. If you say nothing, the balance is due at the end of those two weeks. It’s written into the agreement, not buried in fine print.",
     },
     {
       q: "Do I need to buy anything else?",
@@ -974,10 +995,15 @@ export const faqs = {
 export const contact = {
   heading: "Tell me about your practice",
   body: "Send a message and I’ll reply the same day. I read every one myself.",
+  formHeading: "Ask me anything",
+  formNote: "It takes a minute, and there\u2019s nothing to commit to.",
+  sentHeading: "Message sent",
+  sentBody: "I\u2019ll reply the same day. If you\u2019d rather not wait, pick a time to talk now.",
+  sentCta: { label: "Book a 15-minute call", href: "/book", event: "sent_book_click" },
   routesHeading: "Other ways to reach me",
   routes: {
     book: { label: "Book a 15-minute call", note: "Pick a time that suits you", href: "/book" },
-    intake: { label: "Fill out the full form", note: "Best if you already know what you want", href: "/get-started" },
+    intake: { label: "Claim a free build", note: "Best if you\u2019ve seen a design you like", href: "/get-started" },
     text: { label: "Text me", note: site.phone },
     email: { label: "Email me", note: site.email },
   },
@@ -987,8 +1013,8 @@ export const contact = {
 export const nextSteps = {
   examples: {
     heading: "Seen one you like?",
-    body: "Tell me which one and what your practice does. It takes about five minutes.",
-    primary: { label: "Start the form", href: "/get-started", event: "shop_intake_click" },
+    body: "Tell me which one. It takes about a minute, and I reply the same day.",
+    primary: { label: "Claim a free build", href: "/get-started", event: "shop_intake_click" },
     secondary: { label: "Book a call", href: "/book", event: "next_step_book" },
   },
   pricing: {
@@ -1022,6 +1048,7 @@ export const home = {
   },
   pricing: {
     heading: "Three prices, all published",
+    offer: "The Initial Build is free for founding clients right now.",
     link: { label: "See everything that’s included", href: "/pricing" },
   },
   founder: {

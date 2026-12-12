@@ -5,9 +5,10 @@ import { Container } from "@/components/Container";
 import { WordReveal } from "@/components/motion/WordReveal";
 import { Icon } from "@/components/site/Icon";
 import { MoreLink } from "@/components/site/MoreLink";
+import { PageScroll } from "@/components/site/PageScroll";
 import { SiteStage } from "@/components/site/SiteStage";
 import { TrackedLink } from "@/components/site/TrackedLink";
-import { facts, hero, home, pricing, problems, styleDirections } from "@/lib/content";
+import { announcement, facts, hero, home, pricing, problems, styleDirections } from "@/lib/content";
 import { urlForImage } from "@/sanity/image";
 import type { AboutPage } from "@/sanity/types";
 
@@ -59,7 +60,11 @@ export function Hero() {
               </TrackedLink>
             </div>
 
-            <p className="mt-6 text-base leading-relaxed text-[var(--color-ink-soft)]">
+            <p className="mt-5 text-base leading-relaxed">
+              <strong className="font-semibold">{announcement.priceNote}</strong> {announcement.payment}
+            </p>
+
+            <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-soft)]">
               {hero.talk.lead}{" "}
               <TrackedLink href={hero.talk.book.href} event={hero.talk.book.event} className={inline}>
                 {hero.talk.book.label}
@@ -92,7 +97,15 @@ export function Facts() {
               <dt className="order-2 mt-2 max-w-[15rem] text-[0.9375rem] leading-snug text-[var(--color-ink-soft)]">
                 {fact.label}
               </dt>
-              <dd className="display-3 whitespace-nowrap">{fact.value}</dd>
+              <dd className="display-3 whitespace-nowrap">
+                {"was" in fact ? (
+                  <s className="mr-2 font-normal text-[var(--color-ink-soft)] decoration-1">
+                    <span className="sr-only">Normally </span>
+                    {fact.was}
+                  </s>
+                ) : null}
+                {fact.value}
+              </dd>
             </div>
           ))}
         </dl>
@@ -116,15 +129,25 @@ export function DesignRow() {
         <ul className="design-row -mx-6 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0">
           {styleDirections.designs.map((design) => (
             <li key={design.slug} className="w-[68vw] max-w-[17rem] shrink-0 snap-center lg:w-auto lg:max-w-none">
-              <Link href={`/examples/${design.slug}`} className="group block">
-                <span className="relative block aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--color-foreground)]/10 bg-[var(--color-surface)]">
-                  <Image
-                    src={design.full?.phone ?? design.shot ?? ""}
-                    alt={`${design.name}, a website design for ${design.bestFor.toLowerCase()}`}
-                    fill
-                    sizes="(max-width: 1024px) 68vw, 230px"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
+              <Link href={`/examples/${design.slug}`} className="specimen group block">
+                <span className="page-frame relative block aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--color-foreground)]/10 bg-[var(--color-surface)]">
+                  {design.full ? (
+                    <PageScroll
+                      src={design.full.phoneLong}
+                      alt={`${design.name}, a website design for ${design.bestFor.toLowerCase()}`}
+                      width={640}
+                      height={5580}
+                      sizes="(max-width: 1024px) 68vw, 230px"
+                    />
+                  ) : (
+                    <Image
+                      src={design.shot ?? ""}
+                      alt={`${design.name}, a website design for ${design.bestFor.toLowerCase()}`}
+                      fill
+                      sizes="(max-width: 1024px) 68vw, 230px"
+                      className="object-cover object-top"
+                    />
+                  )}
                 </span>
                 <span className="mt-4 block font-serif text-xl font-semibold tracking-tight group-hover:text-[var(--color-accent-strong)]">
                   {design.name}
@@ -211,7 +234,7 @@ export function PricingTeaser() {
           <div>
             <h2 className="display-2">{home.pricing.heading}</h2>
             <p className="lede mt-5 max-w-md">
-              Hosting and care is {pricing.hosting.price} {pricing.hosting.cadence}, {pricing.hosting.alt}.
+              {home.pricing.offer} Hosting and care is {pricing.hosting.price} {pricing.hosting.cadence}, {pricing.hosting.alt}.
             </p>
             <MoreLink href={home.pricing.link.href} className="mt-4">
               {home.pricing.link.label}
@@ -224,7 +247,19 @@ export function PricingTeaser() {
                 className="rule grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1.5 border-b py-6 md:py-8"
               >
                 <h3 className="display-3">{build.name}</h3>
-                <p className="price text-[2rem] md:text-[2.75rem]">{build.price}</p>
+                <p className="price text-[2rem] md:text-[2.75rem]">
+                  {"founding" in build ? (
+                    <>
+                      <s className="mr-3 text-[0.6em] font-normal text-[var(--color-ink-soft)] decoration-1">
+                        <span className="sr-only">Normally </span>
+                        {build.price}
+                      </s>
+                      {announcement.price}
+                    </>
+                  ) : (
+                    build.price
+                  )}
+                </p>
                 <p className="col-span-2 max-w-md text-base leading-relaxed text-[var(--color-ink-soft)]">
                   {build.blurb}
                 </p>

@@ -1,9 +1,14 @@
 "use client";
 
 import { sendGAEvent } from "@next/third-parties/google";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-import { askWidget } from "@/lib/content";
+import { TrackedLink } from "@/components/site/TrackedLink";
+import { askWidget, contact } from "@/lib/content";
+
+/** Pages whose whole job is already a form or a calendar. */
+const QUIET_PAGES = ["/contact", "/get-started", "/book"];
 
 /** Where the hero stops being the thing on screen. */
 const SHOW_AFTER_PX = 520;
@@ -87,6 +92,7 @@ function CopyIcon({ done }: { done: boolean }) {
  * working a full-time job is worse than not offering it.
  */
 export function AskWidget() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
@@ -189,10 +195,15 @@ export function AskWidget() {
     }
   }
 
+  if (QUIET_PAGES.includes(pathname)) return null;
+
+  // A design page has its own bar along the bottom of a phone.
+  const onDesign = pathname.startsWith("/examples/");
+
   return (
     <div
       ref={rootRef}
-      className={`fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 transition-all duration-300 ${
+      className={`fixed bottom-5 right-5 z-40 ${onDesign ? "hidden md:flex" : "flex"} flex-col items-end gap-3 transition-all duration-300 ${
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
@@ -211,6 +222,14 @@ export function AskWidget() {
               <p className="mt-1 text-xs leading-relaxed text-[var(--color-muted)]">
                 {askWidget.form.sentNote}
               </p>
+              <TrackedLink
+                href={contact.sentCta.href}
+                event={contact.sentCta.event}
+                params={{ location: "ask_widget" }}
+                className="btn btn-primary mt-4 w-full"
+              >
+                {contact.sentCta.label}
+              </TrackedLink>
             </>
           ) : (
             <>

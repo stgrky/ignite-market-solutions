@@ -7,8 +7,9 @@ import { Container } from "@/components/Container";
 import { NextStep } from "@/components/sections/NextStep";
 import { BrowserFrame, PhoneFrame } from "@/components/site/DeviceFrames";
 import { Icon } from "@/components/site/Icon";
+import { PageScroll } from "@/components/site/PageScroll";
 import { TrackedLink } from "@/components/site/TrackedLink";
-import { examples, nextSteps, site, styleDirections } from "@/lib/content";
+import { announcement, examples, nextSteps, site, styleDirections } from "@/lib/content";
 import { pageMeta } from "@/lib/page-meta";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -96,6 +97,9 @@ export default async function DesignPage({ params }: Props) {
                   </TrackedLink>
                 ) : null}
               </div>
+              <p className="mt-5 max-w-xl text-base leading-relaxed">
+                <strong className="font-semibold">{announcement.priceNote}</strong> {announcement.payment}
+              </p>
             </div>
           </div>
         </Container>
@@ -104,30 +108,33 @@ export default async function DesignPage({ params }: Props) {
       {design.full ? (
         <div className="px-3 sm:px-5 lg:px-3">
           <div
-            className="overflow-hidden rounded-[1.75rem] py-10 md:py-16 lg:rounded-[2.25rem]"
+            className="specimen overflow-hidden rounded-[1.75rem] py-10 md:py-16 lg:rounded-[2.25rem]"
             style={{ backgroundColor: design.swatch }}
           >
             <Container>
               <div className="relative mx-auto max-w-5xl pb-6 pr-[6%] md:pb-10">
                 <BrowserFrame>
-                  <Image
-                    src={design.full.desktop}
-                    alt={`The ${design.name} home page on a desktop screen`}
-                    width={1920}
-                    height={1280}
-                    priority
-                    sizes="(max-width: 1024px) 86vw, 960px"
-                    className="h-auto w-full"
-                  />
+                  <div className="page-frame relative aspect-[3/2] overflow-hidden">
+                    <PageScroll
+                      src={design.full.desktopLong}
+                      alt={`The ${design.name} home page on a desktop screen`}
+                      width={1440}
+                      height={5200}
+                      priority
+                      sizes="(max-width: 1024px) 86vw, 960px"
+                    />
+                  </div>
                 </BrowserFrame>
                 <PhoneFrame className="absolute bottom-0 right-0 w-[23%] max-w-[220px]">
-                  <Image
-                    src={design.full.phone}
-                    alt={`The ${design.name} home page on a phone`}
-                    fill
-                    sizes="(max-width: 1024px) 22vw, 220px"
-                    className="object-cover object-top"
-                  />
+                  <div className="page-frame absolute inset-0 overflow-hidden">
+                    <PageScroll
+                      src={design.full.phoneLong}
+                      alt={`The ${design.name} home page on a phone`}
+                      width={640}
+                      height={5580}
+                      sizes="(max-width: 1024px) 22vw, 220px"
+                    />
+                  </div>
                 </PhoneFrame>
               </div>
             </Container>
@@ -182,15 +189,25 @@ export default async function DesignPage({ params }: Props) {
           <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
             {others.map((other) => (
               <li key={other.slug}>
-                <Link href={`/examples/${other.slug}`} className="group block">
-                  <span className="relative block aspect-[10/7] overflow-hidden rounded-xl border border-[var(--color-foreground)]/10">
-                    <Image
-                      src={other.full?.desktop ?? other.shot ?? ""}
-                      alt=""
-                      fill
-                      sizes="(max-width: 1024px) 45vw, 290px"
-                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    />
+                <Link href={`/examples/${other.slug}`} className="specimen group block">
+                  <span className="page-frame relative block aspect-[10/7] overflow-hidden rounded-xl border border-[var(--color-foreground)]/10">
+                    {other.full ? (
+                      <PageScroll
+                        src={other.full.page}
+                        alt=""
+                        width={1200}
+                        height={4333}
+                        sizes="(max-width: 1024px) 45vw, 290px"
+                      />
+                    ) : (
+                      <Image
+                        src={other.shot ?? ""}
+                        alt=""
+                        fill
+                        sizes="(max-width: 1024px) 45vw, 290px"
+                        className="object-cover object-top"
+                      />
+                    )}
                   </span>
                   <span className="mt-3 block font-serif text-lg font-semibold tracking-tight group-hover:text-[var(--color-accent-strong)]">
                     {other.name}
@@ -206,9 +223,28 @@ export default async function DesignPage({ params }: Props) {
       <NextStep
         {...nextSteps.examples}
         heading={`Want ${design.name} for your practice?`}
-        body="Tell me what your practice does and what you’d change. It takes about five minutes."
-        primary={{ ...nextSteps.examples.primary, href: `/get-started?design=${design.slug}` }}
+        body="Tell me what your practice does and what you’d change. It takes about a minute, and I reply the same day."
+        primary={{ ...nextSteps.examples.primary, label: examples.detail.claim, href: `/get-started?design=${design.slug}` }}
       />
+
+      {/* Phones only: the choice stays in reach while the page is read. */}
+      <div className="sticky bottom-0 z-30 border-t border-[var(--color-foreground)]/10 bg-[var(--color-background)] px-6 py-3 md:hidden">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-[0.9375rem] leading-tight">
+            <span className="block font-serif text-lg font-semibold">{design.name}</span>
+            <s className="text-[var(--color-ink-soft)]">{announcement.was}</s>{" "}
+            <strong className="font-semibold">{announcement.price}</strong>
+          </p>
+          <TrackedLink
+            href={`/get-started?design=${design.slug}`}
+            event="design_claim"
+            params={{ design: design.slug, location: "sticky_bar" }}
+            className="btn btn-primary min-h-11 whitespace-nowrap px-5 py-2"
+          >
+            {examples.detail.claim}
+          </TrackedLink>
+        </div>
+      </div>
     </>
   );
 }

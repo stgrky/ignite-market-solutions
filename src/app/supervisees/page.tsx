@@ -6,8 +6,9 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Accented } from "@/components/site/Heading";
 import { Icon } from "@/components/site/Icon";
 import { PriceToggle } from "@/components/site/PriceToggle";
+import { TrackedLink } from "@/components/site/TrackedLink";
 import { WaysToStart } from "@/components/site/WaysToStart";
-import { pricing, supervisees } from "@/lib/content";
+import { announcement, claimCta, pricing, supervisees } from "@/lib/content";
 import { halfPrice } from "@/lib/half-price";
 
 export const metadata: Metadata = {
@@ -44,13 +45,16 @@ export default function SuperviseesPage() {
                 <Accented text={s.heading} phrase="supervision" />
               </h1>
               <p className="lede mt-7 max-w-xl">{s.intro}</p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn btn-primary">
-                  Get in touch
-                </Link>
-                <Link href="/book" className="btn btn-quiet">
-                  Book fifteen minutes
-                </Link>
+              <p className="mt-6 max-w-xl rounded-2xl bg-[var(--color-accent-soft)] px-5 py-4 text-base leading-relaxed">
+                <strong className="font-semibold">{announcement.badge}.</strong> {s.foundingNote}
+              </p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <TrackedLink href="/get-started?status=associate" event="supervisee_claim" className="btn btn-primary">
+                  {claimCta.label}
+                </TrackedLink>
+                <TrackedLink href="/book" event="supervisee_book" className="btn btn-quiet">
+                  Book a 15-minute call
+                </TrackedLink>
               </div>
             </div>
             <div className="on-navy rounded-[1.75rem] bg-[var(--color-navy)] p-7 md:p-11 lg:rounded-[2.25rem]">
