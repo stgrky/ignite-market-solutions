@@ -45,7 +45,7 @@ export function Hero() {
               <TrackedLink
                 href={hero.primaryCta.href}
                 event={hero.primaryCta.event}
-                className="btn btn-primary px-7"
+                className="btn btn-primary whitespace-nowrap lg:px-5 xl:px-7"
               >
                 {hero.primaryCta.label}
                 <Icon name="right" className="h-4 w-4" />
@@ -53,7 +53,7 @@ export function Hero() {
               <TrackedLink
                 href={hero.secondaryCta.href}
                 event={hero.secondaryCta.event}
-                className="btn btn-quiet px-7"
+                className="btn btn-quiet whitespace-nowrap lg:px-5 xl:px-7"
               >
                 {hero.secondaryCta.label}
               </TrackedLink>

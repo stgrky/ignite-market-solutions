@@ -26,7 +26,7 @@ export default function GetStartedPage() {
             Tell me about your practice.
           </h1>
           <p className="lede mt-6">
-            This is the long way round, and it is worth it if you already know you want a
+            This is the longer form, and it is worth it if you already know you want a
             website. Answer what you can and I will have read it before we speak.
           </p>
           <p className="rule mt-7 border-t pt-7 text-base leading-relaxed text-[var(--color-ink-soft)]">
