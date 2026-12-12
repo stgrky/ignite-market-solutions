@@ -163,7 +163,7 @@ export default async function PostPage({
               See available websites
             </Link>
             <Link
-              href="/#ask"
+              href="/contact"
               className="btn btn-quiet"
             >
               Get in touch

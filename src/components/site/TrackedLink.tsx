@@ -8,6 +8,8 @@ type Props = {
   event: string;
   params?: Record<string, string>;
   className?: string;
+  /** For live demos, so the visitor keeps this site open behind it. */
+  newTab?: boolean;
   children: React.ReactNode;
 };
 
@@ -25,13 +27,18 @@ type Props = {
  * use a plain anchor; everything internal goes through next/link so the
  * route is still prefetched.
  */
-export function TrackedLink({ href, event, params, className, children }: Props) {
+export function TrackedLink({ href, event, params, className, newTab, children }: Props) {
   const track = () => sendGAEvent("event", event, params ?? {});
   const external = /^(tel:|mailto:|sms:|https?:)/.test(href);
 
   if (external) {
     return (
-      <a href={href} onClick={track} className={className}>
+      <a
+        href={href}
+        onClick={track}
+        className={className}
+        {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
         {children}
       </a>
     );

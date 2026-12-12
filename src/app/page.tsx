@@ -1,21 +1,35 @@
-import { Contact } from "@/components/home/Closing";
-import { Hero, Problems } from "@/components/home/Opening";
-import { ExamplesTeaser, PricingTeaser } from "@/components/home/Teasers";
-import { Marquee } from "@/components/site/Marquee";
-import { marquee } from "@/lib/content";
+import { Contact } from "@/components/sections/Contact";
+import {
+  BeforeAfter,
+  DesignRow,
+  Facts,
+  Founder,
+  Hero,
+  PricingTeaser,
+  StepsTeaser,
+} from "@/components/sections/Home";
+import { safeFetch } from "@/sanity/client";
+import { aboutPageQuery } from "@/sanity/queries";
+import type { AboutPage } from "@/sanity/types";
+
+export const revalidate = 3600;
 
 /**
  * The home page introduces and routes. Depth lives on /examples, /pricing and
  * /how-it-works. All copy lives in content.ts.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const about = await safeFetch<AboutPage | null>(aboutPageQuery, {}, null);
+
   return (
     <>
       <Hero />
-      <Marquee items={marquee} />
-      <Problems />
-      <ExamplesTeaser />
+      <Facts />
+      <DesignRow />
+      <BeforeAfter />
+      <StepsTeaser />
       <PricingTeaser />
+      <Founder portrait={about?.portrait} />
       <Contact />
     </>
   );

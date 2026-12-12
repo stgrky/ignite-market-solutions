@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 import { AnnouncementBar } from "@/components/site/AnnouncementBar";
@@ -10,6 +11,9 @@ import { Logo } from "@/components/site/Logo";
 import { nav } from "@/lib/content";
 
 export function Header() {
+  const pathname = usePathname();
+  const isCurrent = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -49,18 +53,19 @@ export function Header() {
           <Logo priority />
         </Link>
 
-        <nav className="hidden items-center gap-6 md:flex lg:gap-9">
+        <nav className="hidden items-center gap-6 lg:flex lg:gap-8 xl:gap-9">
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap bg-[linear-gradient(var(--color-accent),var(--color-accent))] bg-[length:0_1.5px] bg-[position:0_100%] bg-no-repeat py-1.5 text-[0.9375rem] font-medium text-[var(--color-foreground)] transition-[background-size] duration-300 hover:bg-[length:100%_1.5px]"
+              aria-current={isCurrent(item.href) ? "page" : undefined}
+              className="whitespace-nowrap aria-[current=page]:bg-[length:100%_1.5px] bg-[linear-gradient(var(--color-accent),var(--color-accent))] bg-[length:0_1.5px] bg-[position:0_100%] bg-no-repeat py-1.5 text-[0.9375rem] font-medium text-[var(--color-foreground)] transition-[background-size] duration-300 hover:bg-[length:100%_1.5px]"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <Link
-            href="/#ask"
+            href="/contact"
             className="btn btn-primary min-h-11 whitespace-nowrap px-5 py-2"
           >
             Get in touch
@@ -72,27 +77,28 @@ export function Header() {
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-foreground)] md:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-foreground)] lg:hidden"
         >
           <Icon name={open ? "x" : "menu"} className="h-6 w-6" />
         </button>
       </Container>
 
       {open ? (
-        <div className="border-t border-[var(--color-foreground)]/10 bg-[var(--color-background)] md:hidden">
+        <div className="border-t border-[var(--color-foreground)]/10 bg-[var(--color-background)] lg:hidden">
           <Container className="flex flex-col py-5">
             {nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isCurrent(item.href) ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="rule border-b py-3.5 font-serif text-2xl font-semibold tracking-tight text-[var(--color-foreground)]"
+                className="rule border-b py-3.5 font-serif text-2xl font-semibold tracking-tight text-[var(--color-foreground)] aria-[current=page]:text-[var(--color-accent-strong)]"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <Link
-              href="/#ask"
+              href="/contact"
               onClick={() => setOpen(false)}
               className="btn btn-primary mt-6"
             >

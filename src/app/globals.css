@@ -307,19 +307,6 @@ body {
   animation: stage-progress 6s linear both;
 }
 
-/* Practice-type ribbon. */
-@keyframes ribbon {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ribbon {
-  animation: ribbon 60s linear infinite;
-}
-.ribbon-wrap:hover .ribbon {
-  animation-play-state: paused;
-}
-
 /* Gallery: resting on a website scrolls through its whole home page.
    The frame is a size container, so 100cqh is the frame's own height and the
    travel is exact whatever the length of the capture. */
@@ -346,34 +333,10 @@ body {
   background: var(--swatch);
 }
 
-/* Statement: words take on ink as the line crosses the screen. Browsers
-   without scroll timelines simply show the finished sentence. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes ink-in {
-      from {
-        opacity: 0.22;
-      }
-      to {
-        opacity: 1;
-      }
-    }
-    .ink-line {
-      view-timeline: --ink block;
-    }
-    .ink-word {
-      animation: ink-in linear both;
-      animation-timeline: --ink;
-      animation-range: cover calc(18% + var(--i) * 2.4%) cover calc(26% + var(--i) * 2.4%);
-    }
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .word-rise,
   .stage-in,
-  .stage-progress,
-  .ribbon {
+  .stage-progress {
     animation: none;
   }
   .page-scroll,
@@ -459,35 +422,10 @@ body {
   }
 }
 
-/* Journey panels — the fade-and-lift as each step reaches the middle of the
- * viewport, and the dimming of the ones that have passed.
- *
- * Keyed off `.journey-ready`, which the section only carries once it has
- * mounted: with JavaScript off every panel is simply visible and the whole
- * journey reads as a plain list. Reduced motion gets the same thing. */
-.journey-ready .journey-panel {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+/* The home page's sideways row on a phone. The cut-off card says it scrolls. */
+.design-row {
+  scrollbar-width: none;
 }
-
-.journey-ready .journey-panel.journey-shown {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .journey-ready .journey-panel,
-  .journey-ready .journey-panel.journey-shown {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* The first section under a page headline sits close to it, with no divider. */
-.page-intro + section {
-  border-top-width: 0;
-  padding-top: 3rem;
+.design-row::-webkit-scrollbar {
+  display: none;
 }

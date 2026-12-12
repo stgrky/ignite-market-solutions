@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { site } from "@/lib/content";
+import { site, styleDirections } from "@/lib/content";
 import { sanityClient } from "@/sanity/client";
 import { postSlugsQuery } from "@/sanity/queries";
 
@@ -24,6 +24,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
+    ...styleDirections.designs.map((design) => ({
+      url: `${site.url}/examples/${design.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${site.url}/contact`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    },
     {
       url: `${site.url}/about`,
       lastModified: new Date(),

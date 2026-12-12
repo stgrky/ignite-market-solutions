@@ -1,7 +1,6 @@
 "use client";
 
 import { sendGAEvent } from "@next/third-parties/google";
-import Link from "next/link";
 import { useRef, useState } from "react";
 
 import { buildRouteOptions, templateOptions } from "@/lib/intake-steps";
@@ -199,17 +198,6 @@ export function ContactForm() {
       >
         {status === "sending" ? "Sending…" : "Send"}
       </button>
-
-      <p className="mt-5 rule border-t pt-5 text-base leading-relaxed text-[var(--color-ink-soft)]">
-        Rather talk it through?{" "}
-        <Link
-          href="/book"
-          className="font-semibold text-[var(--color-accent-strong)] underline decoration-[var(--color-subtle)] underline-offset-4 transition hover:decoration-[var(--color-accent)]"
-        >
-          Book a call →
-        </Link>{" "}
-        Fifteen minutes, whenever suits you.
-      </p>
     </form>
   );
 }

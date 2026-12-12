@@ -122,7 +122,7 @@ export default async function AboutPageRoute() {
                   <Link href="/examples" className="btn btn-primary">
                     See available websites
                   </Link>
-                  <Link href="/#ask" className="btn btn-quiet">
+                  <Link href="/contact" className="btn btn-quiet">
                     Get in touch
                   </Link>
                 </div>

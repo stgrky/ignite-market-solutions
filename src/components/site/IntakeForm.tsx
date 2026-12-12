@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { site } from "@/lib/content";
-import { Field, intakeSteps } from "@/lib/intake-steps";
+import { buildRouteOptions, Field, intakeSteps, templateOptions } from "@/lib/intake-steps";
 
 /**
  * The guided intake. One step per screen, everything after the first skippable.
@@ -97,9 +97,31 @@ export function IntakeForm() {
   // case the rule exists to catch, and the one place it's the right thing.
   useEffect(() => {
     const draft = readDraft();
-    if (Object.keys(draft.values).length === 0) return;
+
+    // Someone arriving from a design's page or a price has already answered
+    // one of these questions. The link wins over an older draft, because it is
+    // the more recent choice. Values are checked against the real options, so
+    // a mistyped or out-of-date link does nothing.
+    const query = new URLSearchParams(window.location.search);
+    const design = query.get("design");
+    const route = query.get("route");
+    const prefill: Values = {};
+    if (design && templateOptions.some((o) => o.value === design)) {
+      prefill.template = design;
+      prefill.buildRoute = draft.values.buildRoute || "adapted";
+      // "From a blank page" hides the design question, so it cannot stand.
+      if (prefill.buildRoute === "scratch") prefill.buildRoute = "adapted";
+    }
+    if (route && buildRouteOptions.some((o) => o.value === route)) {
+      prefill.buildRoute = route;
+    }
+
+    const merged = { ...draft.values, ...prefill };
+    if (Object.keys(merged).length === 0) return;
     /* eslint-disable react-hooks/set-state-in-effect */
-    setValues(draft.values);
+    setValues(merged);
+    // Only a prefill: nothing was restored, so the banner must not say so.
+    if (!Object.keys(draft.values).some((k) => k !== "template" && k !== "buildRoute")) return;
     // Clamped: a draft written before a step was removed must not land out of range.
     setStepIndex(Math.min(Math.max(draft.step, 0), intakeSteps.length - 1));
     setRestored(true);

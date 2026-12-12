@@ -4,7 +4,7 @@ import { TrackedLink } from "@/components/site/TrackedLink";
 
 import { Container } from "@/components/Container";
 import { Logo } from "@/components/site/Logo";
-import { footerNav, nav, site } from "@/lib/content";
+import { footerNav, nav, site, styleDirections } from "@/lib/content";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -20,19 +20,33 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-8 sm:flex-row sm:gap-20">
-            <nav className="flex flex-col gap-2.5">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:flex sm:gap-16 lg:gap-20">
+            <nav aria-label="Designs" className="flex flex-col gap-2.5">
+              <p className="mb-1.5 font-serif text-lg font-semibold text-[var(--color-foreground)]">
+                Designs
+              </p>
+              {styleDirections.designs.map((design) => (
+                <Link
+                  key={design.slug}
+                  href={`/examples/${design.slug}`}
+                  className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
+                >
+                  {design.name}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label="Explore" className="flex flex-col gap-2.5">
               <p className="mb-1.5 font-serif text-lg font-semibold text-[var(--color-foreground)]">
                 Explore
               </p>
               {nav.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
               {footerNav.map((item) => (
                 <Link
@@ -44,7 +58,7 @@ export function Footer() {
                 </Link>
               ))}
             </nav>
-            <div className="flex flex-col gap-2.5">
+            <div className="col-span-2 flex flex-col gap-2.5">
               <p className="mb-1.5 font-serif text-lg font-semibold text-[var(--color-foreground)]">
                 Get in touch
               </p>
@@ -65,7 +79,7 @@ export function Footer() {
                 {site.phone}
               </TrackedLink>
               <Link
-                href="/#ask"
+                href="/contact"
                 className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
               >
                 Get in touch

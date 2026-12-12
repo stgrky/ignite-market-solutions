@@ -45,7 +45,7 @@ export default function SuperviseesPage() {
               </h1>
               <p className="lede mt-7 max-w-xl">{s.intro}</p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/#ask" className="btn btn-primary">
+                <Link href="/contact" className="btn btn-primary">
                   Get in touch
                 </Link>
                 <Link href="/book" className="btn btn-quiet">

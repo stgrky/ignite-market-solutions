@@ -41,7 +41,7 @@ const ways = [
     label: "Send me a message",
     time: "1 minute",
     body: "Your name, your email, and a sentence about what you need. I read every one myself and reply the same day.",
-    href: "/#ask",
+    href: "/contact",
   },
   {
     id: "book",

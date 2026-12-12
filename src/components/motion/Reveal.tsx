@@ -54,7 +54,7 @@ function getObserver() {
         }
       }
     },
-    { rootMargin: "-80px" },
+    { rootMargin: "0px 0px 10% 0px" },
   );
   return observer;
 }
@@ -62,8 +62,8 @@ function getObserver() {
 export function Reveal({
   children,
   delay = 0,
-  distance = 24,
-  duration = 0.9,
+  distance = 14,
+  duration = 0.6,
   once = true,
   className,
   as = "div",
