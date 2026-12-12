@@ -485,3 +485,9 @@ body {
     transition: none;
   }
 }
+
+/* The first section under a page headline sits close to it, with no divider. */
+.page-intro + section {
+  border-top-width: 0;
+  padding-top: 3rem;
+}
