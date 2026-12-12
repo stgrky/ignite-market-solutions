@@ -32,7 +32,7 @@ export default function GetStartedPage() {
           <p className="rule mt-7 border-t pt-7 text-base leading-relaxed text-[var(--color-ink-soft)]">
             Haven&rsquo;t seen the websites yet?{" "}
             <Link
-              href="/#shop"
+              href="/examples"
               className="text-link"
             >
               Browse them first

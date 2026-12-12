@@ -157,7 +157,7 @@ export default async function PostPage({
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/#shop"
+              href="/examples"
               className="btn btn-primary"
             >
               See available websites

@@ -38,14 +38,11 @@ export const site = {
     "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3Rerir1l5TbeRfobVMZe6SM1P4JqZd0giMb5r6nqo7MlazyW_E5jQx0qmSUSMzkyGdHvbXqesT?gv=true",
 };
 
-// Order matches the order the sections appear on the page — a jump link that
-// goes backwards is disorienting, so this list has to be re-sorted whenever the
-// home page is.
+// Each of these is its own page, so each can rank for its own search.
 export const nav = [
-  { label: "Shop", href: "/#shop" },
-  { label: "What you get", href: "/#value" },
-  { label: "Process", href: "/#process" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Examples", href: "/examples" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "How it works", href: "/how-it-works" },
   { label: "About", href: "/about" },
 ];
 
@@ -85,7 +82,7 @@ export const announcement = {
   badge: "Founding offer",
   headline: "Your website build is free.",
   detail: "Normally $330 \u2014 you pay hosting only, $120/year.",
-  cta: { label: "See the websites", href: "/#shop" },
+  cta: { label: "See the websites", href: "/examples" },
   /** e.g. 6 \u2192 renders "only 6 spots left". null hides it entirely. */
   spotsLeft: null as number | null,
 };
@@ -119,7 +116,7 @@ export const claimPath = {
     // link still goes to the shelf, where scratchNote offers the other two.
     label: "Choose your starting point",
     hint: "Browse the finished sites, or start from a blank page",
-    href: "/#shop",
+    href: "/examples",
     event: "claim_browse",
   },
   step2: {
@@ -226,7 +223,7 @@ export const hero = {
   // stranger to start a conversation before they have seen a single thing we
   // made. The first paid traffic averaged 8 seconds on this page, so the
   // opening ask has to be the one with no cost attached.
-  primaryCta: { label: "See the websites", href: "/#shop" },
+  primaryCta: { label: "See the websites", href: "/examples" },
   secondaryCta: { label: "Get in touch", href: "/#ask" },
   trustLine:
     "Yours to own, and yours to take with you. No monthly platform ransom. No code degree required to update it. No surprise billing or shady sales tactics.",
@@ -511,7 +508,7 @@ export const process = {
     },
   ],
   primaryCta: { label: "Book a call →", href: "/book" },
-  secondaryCta: { label: "Browse the websites ↑", href: "/#shop" },
+  secondaryCta: { label: "Browse the websites ↑", href: "/examples" },
 };
 
 export const pricing = {
@@ -529,7 +526,7 @@ export const pricing = {
     "Three ways in. Take one of the finished websites and we tailor it to your practice. Keep going from there, and we build it out until it matches what you had in mind. Or start from a blank page and we design yours around your brief. Whichever you pick, the site is yours to own and yours to edit, and you know the full price before anything begins.",
   buildStepBackLink: {
     label: `Browse the ${countWord.toLowerCase()} available website${s}`,
-    href: "#shop",
+    href: "/examples",
   },
   build: {
     label: "One-time · Start from a finished site",
@@ -1111,4 +1108,38 @@ export const privacy = {
       ],
     },
   ],
+};
+
+/**
+ * The opening of each inner page. One per search the page is meant to answer,
+ * so the h1 says what the page is in the words someone would type.
+ */
+export const pageIntros = {
+  examples: {
+    heading: "Therapist website examples",
+    intro:
+      "Finished websites I designed and built for therapy and wellness practices. Click any of them to see the real thing, then make one yours.",
+  },
+  pricing: {
+    heading: "What a therapist website costs",
+    intro:
+      "Every price is published here: the build, the hosting and the add-ons.",
+  },
+  howItWorks: {
+    heading: "How I build your therapy website",
+    intro:
+      "What happens from your first message to a live site, and what you get at the end.",
+  },
+};
+
+export const homeTeasers = {
+  examples: {
+    heading: "See the websites",
+    link: "View all therapist website examples",
+  },
+  pricing: {
+    heading: "Clear pricing",
+    link: "See full pricing and add-ons",
+    processLink: "How it works",
+  },
 };

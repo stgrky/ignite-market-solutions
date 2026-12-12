@@ -11,7 +11,7 @@ import { pricing, supervisees } from "@/lib/content";
 import { halfPrice } from "@/lib/half-price";
 
 export const metadata: Metadata = {
-  title: "Supervisee pricing",
+  title: "Websites for LPC Associates and pre-licensed therapists",
   description:
     "Associates and pre-licensure clinicians pay half for the website build and half for every add-on. The same site, not a cut-down version.",
   alternates: { canonical: "/supervisees" },

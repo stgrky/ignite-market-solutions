@@ -1,16 +1,12 @@
-import { Contact, Faq, Referral } from "@/components/home/Closing";
-import { Shop, System } from "@/components/home/Collection";
-import { Hero, Manifesto, Problems } from "@/components/home/Opening";
-import { Pricing } from "@/components/home/Pricing";
-import { Value } from "@/components/home/Value";
+import { Contact } from "@/components/home/Closing";
+import { Hero, Problems } from "@/components/home/Opening";
+import { ExamplesTeaser, PricingTeaser } from "@/components/home/Teasers";
 import { Marquee } from "@/components/site/Marquee";
-import { ProcessSection } from "@/components/site/ProcessSection";
-import { marquee, process } from "@/lib/content";
+import { marquee } from "@/lib/content";
 
 /**
- * The order here is the order of `nav` in content.ts. Move a section and that
- * list has to be re-sorted to match. All copy lives in content.ts; each
- * section's layout lives in components/home.
+ * The home page introduces and routes. Depth lives on /examples, /pricing and
+ * /how-it-works. All copy lives in content.ts.
  */
 export default function HomePage() {
   return (
@@ -18,14 +14,8 @@ export default function HomePage() {
       <Hero />
       <Marquee items={marquee} />
       <Problems />
-      <Manifesto />
-      <System />
-      <Shop />
-      <Value />
-      <ProcessSection process={process} />
-      <Pricing />
-      <Faq />
-      <Referral />
+      <ExamplesTeaser />
+      <PricingTeaser />
       <Contact />
     </>
   );

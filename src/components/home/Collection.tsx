@@ -261,7 +261,7 @@ export function Shop() {
             </Reveal>
             <Reveal delay={0.16}>
               <a
-                href="#pricing"
+                href="/pricing"
                 className="mt-4 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-[var(--color-accent-strong)] hover:text-[var(--color-accent)]"
               >
                 {styleDirections.scopeLinkLabel}

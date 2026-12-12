@@ -278,7 +278,7 @@ export const intakeSteps: Step[] = [
         // covers the visitor who comes back in this one anyway.
         action: {
           label: "Haven't looked yet? Browse the websites →",
-          href: "/#shop",
+          href: "/examples",
           newTab: true,
         },
       },

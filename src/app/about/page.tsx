@@ -119,7 +119,7 @@ export default async function AboutPageRoute() {
               <div className="flex flex-col gap-7 rounded-[1.35rem] bg-[var(--color-accent-soft)] p-7 md:flex-row md:items-center md:justify-between md:p-11">
                 <p className="display-3">Want to talk it through?</p>
                 <div className="flex flex-wrap gap-3">
-                  <Link href="/#shop" className="btn btn-primary">
+                  <Link href="/examples" className="btn btn-primary">
                     See available websites
                   </Link>
                   <Link href="/#ask" className="btn btn-quiet">
