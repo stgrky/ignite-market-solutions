@@ -40,6 +40,7 @@ export const site = {
 
 // Each of these is its own page, so each can rank for its own search.
 export const nav = [
+  { label: "Home", href: "/" },
   { label: "Examples", href: "/examples" },
   { label: "Pricing", href: "/pricing" },
   { label: "How it works", href: "/how-it-works" },

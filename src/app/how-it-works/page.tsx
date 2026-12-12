@@ -18,7 +18,7 @@ export default function HowItWorksPage() {
   return (
     <>
       <PageIntro {...pageIntros.howItWorks} />
-      <ProcessSection process={process} />
+      <ProcessSection process={process} bare />
       <Value />
       <Manifesto />
       <Contact />

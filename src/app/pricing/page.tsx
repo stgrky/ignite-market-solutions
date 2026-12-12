@@ -16,7 +16,7 @@ export default function PricingPage() {
   return (
     <>
       <PageIntro {...pageIntros.pricing} />
-      <Pricing />
+      <Pricing bare />
       <Faq />
       <Referral />
       <Contact />

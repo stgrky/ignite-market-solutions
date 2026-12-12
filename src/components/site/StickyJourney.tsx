@@ -37,7 +37,8 @@ export type JourneyStep = {
 };
 
 type Props = {
-  heading: string;
+  /** Left out on a page whose h1 already says what this is. */
+  heading?: string;
   /** A phrase from the heading to set in blue. */
   accent?: string;
   intro?: string;
@@ -115,17 +116,21 @@ export function StickyJourney({
     <div ref={sectionRef}>
       <div className={`grid gap-12 ${columns} lg:gap-16`}>
         {/* Left: sticky title, progress, step list */}
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <h2 className={ratio === "narrow" || ratio === "cards" ? "display-2 lg:text-[2.9rem]" : "display-2"}>
-            <Accented text={heading} phrase={accent} />
-          </h2>
-          {intro ? (
-            <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-[var(--color-ink-soft)]">
-              {intro}
-            </p>
+        <div className={`lg:sticky lg:top-32 lg:self-start ${heading ? "" : "hidden lg:block"}`}>
+          {heading ? (
+            <>
+              <h2 className={ratio === "narrow" || ratio === "cards" ? "display-2 lg:text-[2.9rem]" : "display-2"}>
+                <Accented text={heading} phrase={accent} />
+              </h2>
+              {intro ? (
+                <p className="mt-6 max-w-md text-[1.0625rem] leading-relaxed text-[var(--color-ink-soft)]">
+                  {intro}
+                </p>
+              ) : null}
+            </>
           ) : null}
 
-          <div className="mt-10 hidden lg:block">
+          <div className={`hidden lg:block ${heading ? "mt-10" : ""}`}>
             <div className="flex gap-5">
               <div
                 className="relative w-0.5 shrink-0 overflow-hidden rounded-full bg-[var(--color-foreground)]/12"

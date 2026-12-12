@@ -61,7 +61,7 @@ function keepHyphenated(text: string) {
   );
 }
 
-export function ProcessSection({ process }: Props) {
+export function ProcessSection({ process, bare = false }: Props & { bare?: boolean }) {
   // The layout, the observer and the progress rail live in StickyJourney now,
   // so the pricing section can use the same mechanism rather than a copy of it
   // that quietly drifts. What stays here is what is particular to this
@@ -110,7 +110,7 @@ export function ProcessSection({ process }: Props) {
   return (
     <section id="process" className="py-20 md:py-36">
       <Container>
-        <StickyJourney heading={process.heading} intro={process.intro} steps={steps} />
+        <StickyJourney heading={bare ? undefined : process.heading} intro={process.intro} steps={steps} />
 
         {/* Closing actions */}
         <div className="mt-14 flex flex-wrap items-center gap-5 lg:mt-16">

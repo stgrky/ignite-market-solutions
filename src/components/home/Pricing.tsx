@@ -90,7 +90,7 @@ function BuildCard({ build }: { build: Build }) {
   );
 }
 
-export function Pricing() {
+export function Pricing({ bare = false }: { bare?: boolean }) {
   return (
     <section id="pricing" className="rule border-t py-20 md:py-36">
       <Container>
@@ -102,7 +102,7 @@ export function Pricing() {
             even split the builds had to stack, and half the screen sat
             empty beside them. Three cards need it more than two did. */}
         <StickyJourney
-          heading={pricing.heading}
+          heading={bare ? undefined : pricing.heading}
           accent="transparent"
           intro={pricing.intro}
           ratio="cards"

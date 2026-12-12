@@ -241,18 +241,20 @@ function Specimen({ design, span }: { design: Design; span: 2 | 3 | 6 }) {
   );
 }
 
-export function Shop() {
+export function Shop({ bare = false }: { bare?: boolean }) {
   const { designs } = styleDirections;
 
   return (
     <section id="shop" className="rule border-t py-20 md:py-36">
       <Container>
-        <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+        <div className={bare ? "max-w-3xl" : "grid gap-x-16 gap-y-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end"}>
+          {bare ? null : (
           <SectionHeading
             eyebrow={styleDirections.eyebrow}
             heading={`${styleDirections.headingCount}${styleDirections.headingRest}`}
             accent={styleDirections.headingCount}
           />
+          )}
           <div>
             <Reveal delay={0.12}>
               <p className="text-base leading-relaxed text-[var(--color-ink-soft)] md:text-[1.0625rem]">

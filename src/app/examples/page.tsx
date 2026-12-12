@@ -16,7 +16,7 @@ export default function ExamplesPage() {
   return (
     <>
       <PageIntro {...pageIntros.examples} />
-      <Shop />
+      <Shop bare />
       <System />
       <Contact />
     </>
