@@ -49,15 +49,8 @@ export const nav = [
 
 /**
  * Footer-only links.
- *
- * Deliberately not in `nav`: the header is read by every visitor, and putting
- * "Supervisee pricing" there tells someone about to pay $330 that a cheaper
- * door exists. The footer gives the page a site-wide internal link that
- * search engines follow and that an associate can find on purpose, without
- * advertising the discount to people who aren't eligible for it.
  */
 export const footerNav = [
-  { label: "Supervisee pricing", href: "/supervisees" },
   // The intake had exactly one visible link on the whole site, on /book —
   // which only someone already committed to booking ever sees. Demoting it
   // from a card on the homepage was deliberate; making it findable only
@@ -707,20 +700,6 @@ export const pricing = {
    * situation rather than the discount, so it reads as understanding a stage of
    * a career rather than as a sale.
    */
-  /**
-   * Was "Sliding scale", a vague offer to "bring the cost down considerably".
-   * Replaced 2026-10-09 with a published number, because a named discount is
-   * something a supervisee can act on and a vague one is something they have
-   * to ask for. Asking is the step people skip when money is the problem.
-   *
-   * Still covers the old sliding-scale ground through "unique situations", so
-   * nobody outside the supervisee case reads this and assumes the door is shut.
-   */
-  slidingScale: {
-    heading: "Under supervision? It’s half price.",
-    body: "Associates and pre-licensed clinicians pay half for the build and half for every add-on. It’s the same site. If you’re not an associate but the money doesn’t work right now, tell me.",
-    cta: { label: "See supervisee pricing", href: "/supervisees" },
-  },
   terms: {
     heading: "The terms, in plain English",
     items: [
@@ -757,174 +736,6 @@ export const pricing = {
  * Restore the section on the homepage once there are enough projects that the
  * heading is telling the truth (Steven's bar: ~10 clients).
  */
-/**
- * The supervisee offer, 2026-10-09.
- *
- * Steven's reasoning: an associate cannot afford $330 today but will be
- * licensed in two years and needs a site the whole time. Half price now buys a
- * client who stays, and the hosting (which is where the recurring revenue
- * lives) is never discounted, so the economics hold.
- *
- * Deliberately a published number rather than "ask me". The people this is for
- * are the least likely to negotiate, so a discount they have to request is a
- * discount most of them never get.
- *
- * Add-on figures are NOT written here. The page halves `pricing.addOns` at
- * render time via `halfPrice()`, so this cannot fall out of step with the real
- * menu. See src/lib/half-price.ts.
- */
-export const supervisees = {
-  eyebrow: "For associates and supervisees",
-  heading: "Half price while you’re under supervision",
-  intro:
-    "The same website a fully licensed therapist gets. Built by hand, yours to edit, no student tier and nothing stripped out. Half the build price and half off every add-on, for as long as you’re working toward licensure.",
-  /**
-   * Two payment routes behind a toggle, yearly first.
-   *
-   * These were stacked blocks until 2026-10-09. Steven on seeing it: "this is
-   * very wordy". He was right. The monthly route needed four sentences of
-   * explanation sitting under the headline price, which buried the number
-   * this page exists to show. A toggle gives each route the same two cards
-   * and one line, and nobody reads the half they are not choosing.
-   *
-   * Yearly is the default because it is the cheaper route, and defaulting to
-   * the dearer one to make the monthly figure look small is the kind of thing
-   * this page is otherwise arguing against.
-   *
-   * The $309-vs-$285 gap stays on the monthly side, cut from a paragraph to a
-   * clause. Hosting is $12 monthly but $120 yearly, so the two routes really
-   * do cost different amounts, and a therapist who finds that out later has
-   * been misled by us.
-   */
-  plans: {
-    yearly: {
-      id: "yearly",
-      label: "Pay yearly",
-      cards: [
-        // `extra` is the hosting line, set in the same serif as the price so
-        // the two read as one figure rather than a price and a footnote.
-        // `under` sits outside the card: the comparison is context, and
-        // inside the box it competed with the number it was comparing.
-        {
-          label: "The build",
-          amount: "$165",
-          extra: "+ $120/yr hosting",
-          under: "$330 for everyone else",
-        },
-        { label: "Your first year, all in", amount: "$285", featured: true },
-      ],
-      note: "Build plus your first year of hosting. The hosting half doesn’t change, and the next section says why.",
-    },
-    monthly: {
-      id: "monthly",
-      label: "Pay monthly",
-      cards: [
-        { label: "To start", amount: "$41.25", sub: "The same 25% deposit everyone pays" },
-        { label: "Then", amount: "$22.31", unit: "/mo", sub: "$10.31 build, $12 hosting", featured: true },
-      ],
-      note: "The build clears after twelve payments and you drop to $12 a month. Monthly comes to around $309 for the year, against $285 paid up front.",
-    },
-  },
-
-  whoHeading: "Who this is for",
-  whoIntro:
-    "If you recognize yourself in any of these, you qualify. There’s no category you have to argue your way into.",
-  who: [
-    {
-      title: "Working toward licensure",
-      body: "LPC Associate, LMSW, AMFT, APCC, pre-licensure under any other initials. If a supervisor signs off on your hours, this is you.",
-    },
-    {
-      title: "Paying for your own supervision",
-      body: "Supervision is expensive and it comes out of the same money a website would. I’d rather not be the thing you choose against.",
-    },
-    {
-      title: "Just opened and it’s quiet",
-      body: "A practice with no caseload yet is a practice with no income yet. The site is supposed to fix that, so pricing it out of reach is backwards.",
-    },
-    {
-      title: "Something else entirely",
-      // Steven's own words, 2026-10-09, tidied rather than rewritten. The
-      // list of examples this replaced ("leaving an agency, coming back
-      // after a break") named situations instead of naming the feeling, and
-      // anyone whose situation wasn't on the list read it as a closed set.
-      body: "Want a site but you have other financial obligations that make this decision tough? I get it. I promise I’ll work with you to the best of my ability to get you a site that doesn’t break your bank or mine.",
-    },
-  ],
-
-  sameHeading: "What you don’t give up",
-  sameIntro:
-    "Half price is a discount on my time, not on your website. Everything below is identical to what a fully licensed client gets.",
-  same: [
-    "The same templates. You pick from the same collection, not a smaller one.",
-    "The same five pages, written and built the same way.",
-    "The same editor, so you change your hours, rates, and photos yourself without calling me.",
-    "The same hand-built site. Nothing is generated and then handed over.",
-    "The same agreement, the same deposit, and the same cancellation terms.",
-    "The same support once you’re live.",
-  ],
-  /**
-   * Steven's words, 2026-10-09, lightly copy-edited at his invitation. Closes
-   * the section by naming what the discount actually costs him, which is the
-   * only answer to the suspicion the whole section exists to address: if it's
-   * identical, what's the catch? Saying "less profit margin for me" is the
-   * catch, stated plainly, and it reads as generous rather than defensive.
-   */
-  sameClose:
-    "Literally the same website, hosting, and customer service as if you were paying full price. Just less profit margin for me, because I’d rather see your business have a website you love.",
-
-  addOnsHeading: "Add-ons, also half",
-  addOnsIntro:
-    "Everything on the add-on menu is half price too. These are optional, and most people start with none of them.",
-  addOnsNote:
-    "The half-price build is locked in whenever you buy it, and it’s a one-time thing, so licensure doesn’t claw it back. Add-ons stay half price for as long as you’re under supervision. After you’re licensed they return to list price, and your hosting never moves either way.",
-
-  /**
-   * Stated outright because the page was silent on it, and silence is what
-   * turns into an argument at invoice time. Steven's call 2026-10-09, when
-   * asked whether to cap the hourly discount: "it should stay half rate.
-   * There is virtually no supervisee that will have some wildly elaborate
-   * site." The exposure is theoretical, the goodwill is not.
-   */
-  hourlyHeading: "Hourly work is half too",
-  hourlyBody:
-    "Anything outside your included scope is normally $60 an hour. For supervisees it’s $30, and that covers complicated domain moves, content work, and anything custom you ask for later. Same rule as everything else here: it’s still scoped and agreed in writing before any of it happens, so you never get a bill you didn’t see coming.",
-
-  hostingHeading: "Hosting stays $120 a year, and here’s the honest reason",
-  hostingBody:
-    "The build price is my time, so I can halve it. Hosting isn’t. It pays for the servers your site runs on, the editor you log into, security updates, and someone (me) noticing when something breaks at 2am. Those are real invoices from other companies, and I can’t discount someone else’s bill. $120 a year, or $12 a month if that’s easier. It’s the same price everyone pays.",
-
-  claimHeading: "How to claim it",
-  claimIntro: "There is no application and no means test.",
-  claimSteps: [
-    "Tell me you’re under supervision, in a message or on the call. A sentence is plenty.",
-    "I quote you at the supervisee rate in writing before anything starts.",
-    "You approve the quote, pay the 25% deposit, and we build.",
-  ],
-  claimNote:
-    "I’m not going to ask for your supervision agreement or a pay stub. If you say you’re an associate, you’re an associate.",
-
-  /**
-   * The other door, added 2026-10-09 at Steven's request. The three steps
-   * above describe one specific person, and anyone who doesn't match them
-   * reads a page full of discounts that visibly aren't theirs. This is where
-   * the old sliding scale actually lands: no published number, because the
-   * situations vary, but an explicit invitation so nobody has to work out
-   * whether asking is allowed.
-   */
-  otherHeading: "Not a supervisee, but your situation is unique?",
-  otherBody:
-    "The same promise applies. If full price isn’t realistic right now and you’d still like a decent site, book some time and tell me what’s going on. We can usually work something out, and I’d much rather hear it than have you quietly decide this isn’t for you.",
-  otherCta: { label: "Book fifteen minutes", href: "/book" },
-
-  /** BUSINESS_PLAN: the founding offer covers supervisees too. */
-  foundingNote: "Right now the build is free for founding clients, and that includes you. Add-ons are still half price.",
-
-  ctaHeading: "Want to talk it through first?",
-  ctaBody:
-    "Fifteen minutes, no pitch. Bring your questions about money, timing, or whether you even need a site yet. I’ll tell you if the answer is no.",
-};
-
 export const work = {
   heading: "Recent work",
   intro: "Real sites, built to be owned and run by the people who use them.",

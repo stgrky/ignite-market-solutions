@@ -135,21 +135,6 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <section className="bg-[var(--color-accent-soft)] py-14 md:py-20">
-        <Container>
-          <div className="grid gap-x-16 gap-y-6 lg:grid-cols-2 lg:items-center">
-            <h2 className="display-2">{pricing.slidingScale.heading}</h2>
-            <div>
-              <p className="text-[1.0625rem] leading-relaxed">{pricing.slidingScale.body}</p>
-              <Link href={pricing.slidingScale.cta.href} className="btn btn-primary mt-6">
-                {pricing.slidingScale.cta.label}
-                <Icon name="right" className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </section>
-
       <section className="py-16 md:py-28">
         <Container>
           <h2 className="display-2">{pricing.terms.heading}</h2>

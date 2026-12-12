@@ -113,7 +113,6 @@ export function IntakeForm() {
     const query = new URLSearchParams(window.location.search);
     const design = query.get("design");
     const route = query.get("route");
-    const associate = query.get("status") === "associate";
     const prefill: Values = {};
     if (design && templateOptions.some((o) => o.value === design)) {
       prefill.template = design;
@@ -125,14 +124,12 @@ export function IntakeForm() {
       prefill.buildRoute = route;
     }
 
-    if (associate) prefill.licensureStatus = "associate";
-
     const merged = { ...draft.values, ...prefill };
     if (Object.keys(merged).length === 0) return;
     /* eslint-disable react-hooks/set-state-in-effect */
     setValues(merged);
     // Only a prefill: nothing was restored, so the banner must not say so.
-    if (!Object.keys(draft.values).some((k) => !["template", "buildRoute", "licensureStatus"].includes(k))) return;
+    if (!Object.keys(draft.values).some((k) => k !== "template" && k !== "buildRoute")) return;
     // Clamped: a draft written before a step was removed must not land out of range.
     setStepIndex(Math.min(Math.max(draft.step, 0), intakeSteps.length - 1));
     setCaptured(draft.captured === true);
