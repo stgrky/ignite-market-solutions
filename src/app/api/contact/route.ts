@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
 
   const delivery = await deliverToHubSpot(intake, hutk);
   if (!delivery.ok) {
-    console.error(`[intake] delivery failed via ${delivery.via}: ${delivery.status} ${delivery.reason}`);
+    console.error(`[intake] delivery failed: ${delivery.status} ${delivery.reason}`);
     return NextResponse.json(
       { error: "Something went wrong sending your answers. Please email grant@ignitecreativeco.world." },
       { status: 502 },

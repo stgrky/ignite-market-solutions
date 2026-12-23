@@ -111,24 +111,3 @@ export function composeIntakeSummary(intake: Intake): string {
 
   return lines.join("\n");
 }
-
-/**
- * The five routing properties that exist in HubSpot today.
- *
- * Deliberately not one property per question: the account is on the free tier,
- * which allows ten custom properties across the whole portal. Everything else
- * rides in the note, which is free and unlimited. See
- * ims-ops/INTAKE_FORM_HUBSPOT_MAPPING.md.
- */
-export function routingProperties(intake: Intake): Record<string, string> {
-  const props: Record<string, string> = {};
-  const track =
-    intake.hasExistingSite === "yes" ? "productized_existing" : "productized_new";
-  props.icc_track = track;
-  if (intake.template) props.icc_template_choice = String(intake.template);
-  if (intake.currentSiteUrl) props.icc_existing_site_url = String(intake.currentSiteUrl);
-  if (Array.isArray(intake.goals) && intake.goals.length > 0) {
-    props.icc_goals = intake.goals.join(";");
-  }
-  return props;
-}
