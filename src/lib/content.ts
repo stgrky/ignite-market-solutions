@@ -388,6 +388,33 @@ const availableWebsites: Design[] = [
     swatch: "#b08d4a",
     href: "https://icc-atrium-demo.vercel.app",
   },
+  {
+    // The quiet, expensive one: few words, one portrait, and every fee shown.
+    name: "Mercer",
+    slug: "mercer",
+    bestFor: "Private-pay practices with a small caseload",
+    detail: {
+      heading: "An elegant, unhurried website for private practice",
+      metaTitle: "Mercer: a private-pay therapist website design",
+      metaDescription:
+        "Mercer is a high-end website design for private-pay therapists with a small caseload, with open hours and fees up front. See the live demo, then make it yours.",
+      summary:
+        "Mercer is for a practice that sees a few people and charges accordingly. It says little, shows your fees plainly, and lets one good portrait do most of the work.",
+      suits: ["Private-pay psychologists and therapists", "Psychoanalysts and couples therapists", "Practices offering intensives"],
+      features: [
+        { title: "Your open hours", body: "Visitors see which weekly hours are free. When they pick one, the light on the wall changes to that time of day." },
+        { title: "A contact form that reads like a letter", body: "People fill in a short note to you, and the hour they picked is already in it." },
+        { title: "Fees in plain sight", body: "Each service is listed with its price and session length." },
+        { title: "Room for your writing", body: "Your essays get their own page, set for comfortable reading." },
+      ],
+      look: "Deep red and warm plaster, with a fine serif and window light that moves.",
+    },
+    shot: "/shop/mercer.jpg",
+    full: full("mercer"),
+    vibe: "Quiet & high-end",
+    swatch: "#74291f",
+    href: "https://icc-mercer-demo.vercel.app",
+  },
 ];
 
 // Spelled-out numbers read better in a headline than digits do.

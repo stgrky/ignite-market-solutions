@@ -161,7 +161,7 @@ export function SiteStage({ designs }: { designs: Design[] }) {
                 aria-pressed={selected}
                 aria-label={`${design.name}: ${design.vibe}`}
                 onClick={() => show(i)}
-                className={`relative flex min-h-12 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl transition-colors duration-300 sm:px-1 sm:flex-row sm:gap-2 lg:flex-col lg:gap-1 xl:flex-row xl:gap-2 ${
+                className={`relative flex min-h-12 min-w-0 flex-auto flex-col items-center justify-center gap-1 rounded-xl transition-colors duration-300 sm:px-1 sm:flex-row sm:gap-2 lg:flex-col lg:gap-1 xl:flex-row xl:gap-2 ${
                   selected
                     ? "text-[var(--color-foreground)]"
                     : "text-[var(--color-ink-soft)] hover:bg-[var(--color-foreground)]/5"

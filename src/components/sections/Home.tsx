@@ -114,9 +114,16 @@ export function Facts() {
   );
 }
 
+/** Column counts that fill every row, for however many designs are on the shelf. */
+const rowColumns: Record<number, string> = {
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+  6: "lg:grid-cols-3 xl:grid-cols-6",
+};
+
 /**
- * The shelf, small. A row that scrolls sideways on a phone, so five designs
- * never leave a gap in a two-column grid.
+ * The shelf, small. A row that scrolls sideways on a phone, so an odd number
+ * of designs never leaves a gap in a two-column grid.
  */
 export function DesignRow() {
   return (
@@ -126,7 +133,9 @@ export function DesignRow() {
           <h2 className="display-2">{home.examples.heading}</h2>
           <MoreLink href={home.examples.link.href}>{home.examples.link.label}</MoreLink>
         </div>
-        <ul className="design-row -mx-6 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0">
+        <ul
+          className={`design-row -mx-6 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-2 sm:-mx-8 sm:px-8 lg:mx-0 lg:grid lg:gap-5 lg:gap-y-10 lg:overflow-visible lg:px-0 ${rowColumns[styleDirections.designs.length] ?? "lg:grid-cols-5"}`}
+        >
           {styleDirections.designs.map((design) => (
             <li key={design.slug} className="w-[68vw] max-w-[17rem] shrink-0 snap-center lg:w-auto lg:max-w-none">
               <Link href={`/examples/${design.slug}`} className="specimen group block">
@@ -137,14 +146,14 @@ export function DesignRow() {
                       alt={`${design.name}, a website design for ${design.bestFor.toLowerCase()}`}
                       width={640}
                       height={5580}
-                      sizes="(max-width: 1024px) 68vw, 230px"
+                      sizes="(max-width: 1024px) 68vw, (max-width: 1280px) 320px, 230px"
                     />
                   ) : (
                     <Image
                       src={design.shot ?? ""}
                       alt={`${design.name}, a website design for ${design.bestFor.toLowerCase()}`}
                       fill
-                      sizes="(max-width: 1024px) 68vw, 230px"
+                      sizes="(max-width: 1024px) 68vw, (max-width: 1280px) 320px, 230px"
                       className="object-cover object-top"
                     />
                   )}
