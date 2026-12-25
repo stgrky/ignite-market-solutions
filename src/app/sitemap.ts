@@ -4,11 +4,13 @@ import { site, styleDirections } from "@/lib/content";
 import { sanityClient } from "@/sanity/client";
 import { postSlugsQuery } from "@/sanity/queries";
 
+export const revalidate = 3600;
+
 /**
  * Next generates /sitemap.xml from this.
  *
- * Blog posts are pulled from Sanity at build time, so publishing a post gets it
- * into the sitemap automatically — no code change, no manual submission.
+ * Blog posts are pulled from Sanity and the file is rebuilt at most once an hour,
+ * so a published post gets into the sitemap without a deploy.
  *
  * Only posts carry a last-modified date. The other pages have no real one, and
  * stamping them with the build time teaches Google to ignore the field.
