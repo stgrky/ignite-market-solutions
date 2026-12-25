@@ -185,7 +185,7 @@ export function CaseStudy() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Visit the ${work.name} website`}
-            className="relative block rounded-xl pb-6 pr-[5%]"
+            className="relative block rounded-xl sm:pb-6 sm:pr-[14%]"
           >
             <BrowserFrame>
               <div className="relative aspect-[3/2] overflow-hidden">
@@ -198,12 +198,14 @@ export function CaseStudy() {
                 />
               </div>
             </BrowserFrame>
-            <PhoneFrame className="absolute bottom-0 right-0 w-[22%] max-w-[150px]">
+            {/* Set to the side so it never covers either host. Left off on
+                phones, where it would be too small to read. */}
+            <PhoneFrame className="absolute bottom-0 right-0 hidden w-[20%] sm:block">
               <Image
                 src={work.shots.phone}
                 alt=""
                 fill
-                sizes="(max-width: 1024px) 22vw, 150px"
+                sizes="(max-width: 1024px) 18vw, 140px"
                 className="object-cover object-top"
               />
             </PhoneFrame>
