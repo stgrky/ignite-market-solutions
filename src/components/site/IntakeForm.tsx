@@ -4,6 +4,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { useBotTrap } from "@/components/site/useBotTrap";
 import { announcement, site } from "@/lib/content";
 import { buildRouteOptions, Field, intakeSteps, templateOptions } from "@/lib/intake-steps";
 
@@ -97,6 +98,7 @@ export function IntakeForm() {
    * Nothing anyone typed is sent — only which step was reached.
    */
   const started = useRef(false);
+  const { trap, readTrap } = useBotTrap();
   const furthestStep = useRef(0);
 
   // Reading the visitor's own storage can only happen after mount: it doesn't
@@ -208,7 +210,7 @@ export function IntakeForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, completedStep, followUp: captured }),
+        body: JSON.stringify({ ...values, completedStep, followUp: captured, ...readTrap() }),
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -317,6 +319,7 @@ export function IntakeForm() {
         }}
         className="space-y-6"
       >
+        {trap}
         {visibleFields.map((field) => (
           <FieldInput key={field.name} field={field} value={values[field.name]} onChange={set} />
         ))}

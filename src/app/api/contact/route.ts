@@ -1,7 +1,11 @@
+import { createHash } from "node:crypto";
+
+import { checkBotId } from "botid/server";
 import { NextRequest, NextResponse } from "next/server";
 
 import { deliverToHubSpot } from "@/lib/hubspot";
 import { composeIntakeSummary, parseIntake } from "@/lib/intake-submission";
+import { canonicalEmail, greetingName, spamReasons } from "@/lib/spam";
 
 /**
  * The intake endpoint. Serves both the short homepage form and the full
@@ -26,7 +30,8 @@ async function sendConfirmationEmail(to: string, firstName: string) {
   const from = process.env.CONTACT_FROM_EMAIL;
   if (!apiKey || !from) return;
 
-  const greeting = firstName ? `Hi ${firstName},` : "Hi there,";
+  const name = greetingName(firstName);
+  const greeting = name ? `Hi ${name},` : "Hi there,";
   const lines = [
     greeting,
     "Thanks for reaching out to Ignite Creative Co. This is just a quick confirmation that your message came through.",
@@ -37,7 +42,14 @@ async function sendConfirmationEmail(to: string, firstName: string) {
   try {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        // The address is whatever was typed, so this can reach someone who
+        // never asked for it. Resend refuses a repeated key for 24 hours,
+        // which caps it at one email per inbox per day.
+        "Idempotency-Key": `intake-confirm-${createHash("sha256").update(canonicalEmail(to)).digest("hex")}`,
+      },
       body: JSON.stringify({
         from,
         to,
@@ -62,37 +74,70 @@ async function sendConfirmationEmail(to: string, firstName: string) {
   }
 }
 
-/** Grant's own copy of the intake, so a lead doesn't depend on opening HubSpot. */
-async function notifyGrant(summary: string, email: string, followUp: boolean) {
+/**
+ * Grant's own copy of the intake, so a lead doesn't depend on opening HubSpot.
+ * Resolves to whether it was accepted, because a held submission exists only here.
+ */
+async function notifyGrant(summary: string, email: string, subject: string): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;
   const to = process.env.CONTACT_NOTIFY_EMAIL ?? "grant@ignitecreativeco.world";
-  if (!apiKey || !from) return;
+  if (!apiKey || !from) return false;
 
   try {
-    await fetch("https://api.resend.com/emails", {
+    const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from,
         to,
         reply_to: email,
-        subject: followUp ? `More detail — ${email}` : `New intake — ${email}`,
+        subject: `${subject} — ${email}`,
         text: summary,
       }),
     });
+    return response.ok;
   } catch {
-    console.error("[intake] notification email failed; lead is still in HubSpot");
+    console.error("[intake] notification email failed");
+    return false;
+  }
+}
+
+/** An outage at BotID must not close the form, so an error counts as a person. */
+async function isBot(): Promise<boolean> {
+  try {
+    return (await checkBotId()).isBot;
+  } catch {
+    console.error("[intake] BotID check failed; letting the submission through");
+    return false;
   }
 }
 
 export async function POST(request: NextRequest) {
-  const parsed = parseIntake(await request.json().catch(() => null));
+  if (await isBot()) {
+    console.warn("[intake] blocked by BotID");
+    return NextResponse.json(
+      { error: "I couldn't confirm this came from a person. Please refresh and try again, or email grant@ignitecreativeco.world." },
+      { status: 403 },
+    );
+  }
+
+  const raw: unknown = await request.json().catch(() => null);
+  const parsed = parseIntake(raw);
   if (!parsed.ok) {
     return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
   const { intake } = parsed;
   const followUp = intake.followUp === true;
+
+  const reasons = spamReasons(raw, intake);
+  if (reasons.length > 0) {
+    const held = `Held as possible spam: ${reasons.join("; ")}.\nNot added to HubSpot, and no auto-reply was sent.\n\n${composeIntakeSummary(intake)}`;
+    // If the email can't be sent, fall through to HubSpot rather than lose it.
+    if (await notifyGrant(held, String(intake.email), "Possible spam")) {
+      return NextResponse.json({ ok: true });
+    }
+  }
 
   // Links the submission to the visitor's tracked session, so the CRM record
   // shows which pages they read before reaching out.
@@ -111,8 +156,8 @@ export async function POST(request: NextRequest) {
   // the moment it returns, which would silently drop an unawaited request.
   await Promise.all([
     // Extra detail on a lead we already have does not need a second "thanks".
-    followUp ? undefined : sendConfirmationEmail(String(intake.email), String(intake.firstName ?? "")),
-    notifyGrant(composeIntakeSummary(intake), String(intake.email), followUp),
+    followUp || reasons.length > 0 ? undefined : sendConfirmationEmail(String(intake.email), String(intake.firstName ?? "")),
+    notifyGrant(composeIntakeSummary(intake), String(intake.email), followUp ? "More detail" : "New intake"),
   ]);
 
   return NextResponse.json({ ok: true });

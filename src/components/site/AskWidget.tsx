@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { TrackedLink } from "@/components/site/TrackedLink";
+import { useBotTrap } from "@/components/site/useBotTrap";
 import { askWidget, contact } from "@/lib/content";
 
 /** Pages whose whole job is already a form or a calendar. */
@@ -102,6 +103,7 @@ export function AskWidget() {
   const [draft, setDraft] = useState({ name: "", email: "", message: "" });
   const rootRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const { trap, readTrap } = useBotTrap();
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const hasDraft = Boolean(draft.name || draft.email || draft.message);
@@ -181,6 +183,7 @@ export function AskWidget() {
           email: draft.email,
           anythingElse: draft.message || undefined,
           completedStep: 1,
+          ...readTrap(),
         }),
       });
       if (!response.ok) {
@@ -258,6 +261,7 @@ export function AskWidget() {
                 }}
                 className="mt-3 flex flex-col gap-2"
               >
+                {trap}
                 <label className="sr-only" htmlFor="ask-name">
                   First name
                 </label>
