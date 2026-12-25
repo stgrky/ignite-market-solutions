@@ -407,6 +407,10 @@ body {
   color: var(--color-foreground);
 }
 .prose-icc ul, .prose-icc ol { margin: 0 0 1.35em; padding-left: 1.3em; }
+/* Tailwind's reset removes list markers, so put them back for written content. */
+.prose-icc ul { list-style: disc; }
+.prose-icc ol { list-style: decimal; }
+.prose-icc li::marker { color: var(--color-accent-strong); }
 .prose-icc li { margin-bottom: 0.5em; }
 .prose-icc strong { color: var(--color-foreground); font-weight: 600; }
 .prose-icc img { border-radius: 12px; margin: 1.8em 0; }

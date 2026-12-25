@@ -68,7 +68,7 @@ export default async function PostPage({
       headline: post.title,
       description: post.metaDescription ?? post.excerpt,
       datePublished: post.publishedAt,
-      author: { "@type": "Organization", name: site.name, url: site.url },
+      author: { "@type": "Person", name: "Grant Kyle", url: `${site.url}/about` },
       publisher: { "@type": "Organization", name: site.name, url: site.url },
       mainEntityOfPage: `${site.url}/blog/${post.slug}`,
     },
@@ -112,6 +112,11 @@ export default async function PostPage({
         </h1>
 
         <p className="mt-6 text-base text-[var(--color-ink-soft)]">
+          By{" "}
+          <Link href="/about" className="text-link">
+            Grant Kyle
+          </Link>
+          {" · "}
           {new Date(post.publishedAt).toLocaleDateString("en-US", {
             year: "numeric",
             month: "long",
