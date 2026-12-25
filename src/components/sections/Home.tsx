@@ -3,12 +3,13 @@ import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { WordReveal } from "@/components/motion/WordReveal";
+import { BrowserFrame, PhoneFrame } from "@/components/site/DeviceFrames";
 import { Icon } from "@/components/site/Icon";
 import { MoreLink } from "@/components/site/MoreLink";
 import { PageScroll } from "@/components/site/PageScroll";
 import { SiteStage } from "@/components/site/SiteStage";
 import { TrackedLink } from "@/components/site/TrackedLink";
-import { announcement, facts, hero, home, pricing, problems, styleDirections } from "@/lib/content";
+import { announcement, facts, hero, home, pricing, problems, styleDirections, work } from "@/lib/content";
 import { urlForImage } from "@/sanity/image";
 import type { AboutPage } from "@/sanity/types";
 
@@ -24,11 +25,11 @@ export function Hero() {
       <div className="grid lg:grid-cols-2">
         {/* Left edge lines up with every other section; the stage runs out to
             the edge of the screen. */}
-        <div className="flex items-center px-6 pb-12 pt-10 sm:px-8 md:pt-14 lg:py-10 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10 xl:pr-14">
+        <div className="flex items-center px-6 pb-8 pt-6 sm:px-8 sm:pb-12 sm:pt-10 md:pt-14 lg:py-10 lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pr-10 xl:pr-14">
           <div className="w-full">
             <p className="eyebrow">{hero.eyebrow}</p>
 
-            <h1 className="display-1 mt-5">
+            <h1 className="display-1 mt-3 sm:mt-5">
               <WordReveal text={hero.headlineLead} />{" "}
               <em className="text-[var(--color-accent)]">
                 <WordReveal text={hero.headlineAccent1} from={leadWords} />
@@ -40,9 +41,9 @@ export function Hero() {
               />
             </h1>
 
-            <p className="lede mt-7 max-w-xl">{hero.subhead}</p>
+            <p className="lede mt-4 max-w-xl sm:mt-7">{hero.subhead}</p>
 
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row">
               <TrackedLink
                 href={hero.primaryCta.href}
                 event={hero.primaryCta.event}
@@ -60,11 +61,10 @@ export function Hero() {
               </TrackedLink>
             </div>
 
-            <p className="mt-5 text-base leading-relaxed">
-              <strong className="font-semibold">{announcement.priceNote}</strong> {announcement.payment}
-            </p>
+            {/* From `lg` up the bar above the header carries this. */}
+            <p className="mt-5 text-base font-semibold leading-relaxed lg:hidden">{hero.cost}</p>
 
-            <p className="mt-3 text-base leading-relaxed text-[var(--color-ink-soft)]">
+            <p className="mt-3 lg:mt-5 text-base leading-relaxed text-[var(--color-ink-soft)]">
               {hero.talk.lead}{" "}
               <TrackedLink href={hero.talk.book.href} event={hero.talk.book.event} className={inline}>
                 {hero.talk.book.label}
@@ -146,6 +146,7 @@ export function DesignRow() {
                       alt={`${design.name}, a website design for ${design.bestFor.toLowerCase()}`}
                       width={640}
                       height={5580}
+                      poster={{ src: design.full.phone, height: 1385 }}
                       sizes="(max-width: 1024px) 68vw, (max-width: 1280px) 320px, 230px"
                     />
                   ) : (
@@ -168,6 +169,80 @@ export function DesignRow() {
             </li>
           ))}
         </ul>
+      </Container>
+    </section>
+  );
+}
+
+/** One real client site. The quote appears once there is one. */
+export function CaseStudy() {
+  return (
+    <section className="rule border-t py-16 md:py-28">
+      <Container>
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-20">
+          <a
+            href={work.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visit the ${work.name} website`}
+            className="relative block rounded-xl pb-6 pr-[5%]"
+          >
+            <BrowserFrame>
+              <div className="relative aspect-[3/2] overflow-hidden">
+                <Image
+                  src={work.shots.desktop}
+                  alt={`The ${work.name} website on a desktop screen`}
+                  fill
+                  sizes="(max-width: 1024px) 88vw, 620px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </BrowserFrame>
+            <PhoneFrame className="absolute bottom-0 right-0 w-[22%] max-w-[150px]">
+              <Image
+                src={work.shots.phone}
+                alt=""
+                fill
+                sizes="(max-width: 1024px) 22vw, 150px"
+                className="object-cover object-top"
+              />
+            </PhoneFrame>
+          </a>
+
+          <div>
+            <p className="eyebrow">{work.eyebrow}</p>
+            <h2 className="display-2 mt-4">{work.heading}</h2>
+            <p className="lede mt-5">
+              <strong className="font-semibold text-[var(--color-foreground)]">{work.name}</strong> is{" "}
+              {work.body}
+            </p>
+            <dl className="rule mt-7 border-t">
+              {work.points.map((point) => (
+                <div key={point.title} className="rule border-b py-4">
+                  <dt className="display-4">{point.title}</dt>
+                  <dd className="mt-1 text-base leading-relaxed text-[var(--color-ink-soft)]">{point.body}</dd>
+                </div>
+              ))}
+            </dl>
+            {work.quote ? (
+              <figure className="mt-7">
+                <blockquote className="display-4 leading-snug">“{work.quote.text}”</blockquote>
+                <figcaption className="mt-3 text-[0.9375rem] text-[var(--color-ink-soft)]">
+                  {work.quote.name}, {work.quote.role}
+                </figcaption>
+              </figure>
+            ) : null}
+            <TrackedLink
+              href={work.link.href}
+              event={work.link.event}
+              newTab
+              className="mt-5 inline-flex min-h-11 items-center gap-1.5 font-semibold text-[var(--color-accent-strong)] hover:text-[var(--color-accent)]"
+            >
+              {work.link.label}
+              <Icon name="out" className="h-[1.1rem] w-[1.1rem]" />
+            </TrackedLink>
+          </div>
+        </div>
       </Container>
     </section>
   );

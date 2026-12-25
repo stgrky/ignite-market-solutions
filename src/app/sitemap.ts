@@ -9,36 +9,34 @@ import { postSlugsQuery } from "@/sanity/queries";
  *
  * Blog posts are pulled from Sanity at build time, so publishing a post gets it
  * into the sitemap automatically — no code change, no manual submission.
+ *
+ * Only posts carry a last-modified date. The other pages have no real one, and
+ * stamping them with the build time teaches Google to ignore the field.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: site.url,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     ...["examples", "pricing", "how-it-works"].map((path) => ({
       url: `${site.url}/${path}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
     ...styleDirections.designs.map((design) => ({
       url: `${site.url}/examples/${design.slug}`,
-      lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
     {
       url: `${site.url}/contact`,
-      lastModified: new Date(),
       changeFrequency: "yearly" as const,
       priority: 0.7,
     },
     {
       url: `${site.url}/about`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -46,19 +44,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       // The two pages someone can land on straight from a search like "book a
       // therapist website consultation" and act without reading anything else.
       url: `${site.url}/book`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${site.url}/get-started`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${site.url}/privacy`,
-      lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,
     },
@@ -78,7 +73,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...staticRoutes,
       {
         url: `${site.url}/blog`,
-        lastModified: new Date(),
+        lastModified: new Date(
+          Math.max(...posts.map((post) => new Date(post.publishedAt).getTime())),
+        ),
         changeFrequency: "weekly" as const,
         priority: 0.8,
       },

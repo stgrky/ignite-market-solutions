@@ -1,6 +1,7 @@
 import { Contact } from "@/components/sections/Contact";
 import {
   BeforeAfter,
+  CaseStudy,
   DesignRow,
   Facts,
   Founder,
@@ -26,6 +27,7 @@ export default async function HomePage() {
       <Hero />
       <Facts />
       <DesignRow />
+      <CaseStudy />
       <BeforeAfter />
       <StepsTeaser />
       <PricingTeaser />

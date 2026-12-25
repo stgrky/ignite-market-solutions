@@ -9,7 +9,7 @@ import { BrowserFrame, PhoneFrame } from "./DeviceFrames";
 import { Icon } from "./Icon";
 
 /** Short promises above the websites. Hidden on phones, as they always were. */
-const promises = ["Live in a week or two", "You own it", "Edit it yourself"];
+const promises = ["Ready in 1–2 weeks", "You own it", "Edit it yourself"];
 
 /**
  * The hero showpiece: the websites that are actually for sale.

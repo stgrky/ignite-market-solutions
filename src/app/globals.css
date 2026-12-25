@@ -316,12 +316,16 @@ body {
 .page-scroll {
   transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
+.specimen .page-scroll[data-waiting] {
+  opacity: 0;
+  transform: none;
+}
 .specimen-mat {
   background: color-mix(in oklab, var(--swatch) 20%, var(--color-background));
   transition: background-color 0.7s;
 }
 @media (hover: hover) {
-  .specimen:hover .page-scroll {
+  .specimen:hover .page-scroll:not([data-waiting]) {
     transform: translateY(calc(-100% + 100cqh));
     transition: transform 9s cubic-bezier(0.4, 0, 0.4, 1) 0.15s;
   }
@@ -330,12 +334,12 @@ body {
   }
 }
 @media (hover: none) {
-  .page-scroll[data-in-view] {
+  .page-scroll[data-in-view]:not([data-waiting]) {
     transform: translateY(calc(-100% + 100cqh));
     transition: transform 12s cubic-bezier(0.4, 0, 0.4, 1) 0.8s;
   }
 }
-.specimen:focus-visible .page-scroll {
+.specimen:focus-visible .page-scroll:not([data-waiting]) {
   transform: translateY(calc(-100% + 100cqh));
   transition: transform 9s cubic-bezier(0.4, 0, 0.4, 1) 0.15s;
 }
@@ -350,9 +354,9 @@ body {
     animation: none;
   }
   .page-scroll,
-  .page-scroll[data-in-view],
-  .specimen:focus-visible .page-scroll,
-  .specimen:hover .page-scroll {
+  .page-scroll[data-in-view]:not([data-waiting]),
+  .specimen:focus-visible .page-scroll:not([data-waiting]),
+  .specimen:hover .page-scroll:not([data-waiting]) {
     transform: none;
     transition: none;
   }
