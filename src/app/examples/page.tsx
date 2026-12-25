@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/page-meta";
 export const metadata = pageMeta({
   title: "Therapist website examples and templates",
   description:
-    "Real therapist website examples you can click through. Pick a finished design for your practice and have it tailored to you.",
+    "Therapist website examples you can click through. Pick a finished design for your practice and have it tailored to you.",
   path: "/examples",
 });
 

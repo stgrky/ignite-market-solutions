@@ -1,16 +1,13 @@
-import type { Metadata } from "next";
-
 import { Container } from "@/components/Container";
 import { privacy } from "@/lib/content";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Privacy Policy",
   description:
     "How Ignite Creative Co collects, uses, and protects information from visitors to this website.",
-  // Without its own, this page inherits the root canonical ("/") and tells
-  // Google it is a copy of the homepage.
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

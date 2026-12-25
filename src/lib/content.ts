@@ -140,13 +140,15 @@ export const askWidget = {
 };
 
 export const hero = {
-  eyebrow: "Websites for therapists, counselors & private practices",
+  eyebrow: "Websites for therapists & private practices",
   headlineLead: "Therapist websites that give",
   headlineAccent1: "personality",
   headlineMid: "to your",
   headlineAccent2: "practice.",
   subhead:
-    "Pick a finished design and I tailor it to your practice, or have one designed from scratch. You own the site, and you can edit every word yourself.",
+    "Pick a finished design and I tailor it to your practice. You own the site, and you can edit every word yourself.",
+  /** What free still costs, next to the button that says free. */
+  cost: "You pay hosting only: $120 a year.",
   /**
    * One filled button, one quiet one, then a line of text for people who would
    * rather talk. The event names are the ones GA has been collecting since
@@ -233,17 +235,19 @@ export type Design = {
   href?: string;
   /**
    * Larger captures for the hero stage and the gallery, in public/shop/full:
-   * desktop 1920x1280, the top of the home page 1200 wide (and tall), and
+   * desktop 1920x1280, the home page 1200x4333, `pageTop` (the first 1200x860
+   * of that same picture, shown until the tall one is needed), and
    * phone 640x1385. `phoneLong` (640x5580) and `desktopLong` (1440x5200) are
    * the same pages carried on down, for the pictures that scroll. Optional: a
    * site added with only `shot` still appears everywhere, with its thumbnail.
    */
-  full?: { desktop: string; page: string; phone: string; phoneLong: string; desktopLong: string };
+  full?: { desktop: string; page: string; pageTop: string; phone: string; phoneLong: string; desktopLong: string };
 };
 
 const full = (slug: string): Design["full"] => ({
   desktop: `/shop/full/${slug}-desktop.webp`,
   page: `/shop/full/${slug}-page.webp`,
+  pageTop: `/shop/full/${slug}-page-top.webp`,
   phone: `/shop/full/${slug}-phone.webp`,
   phoneLong: `/shop/full/${slug}-phone-long.webp`,
   desktopLong: `/shop/full/${slug}-desktop-long.webp`,
@@ -754,28 +758,26 @@ export const pricing = {
 };
 
 /**
- * Parked, not deleted.
+ * The case study on the home page: one client site, told as one. The heading is
+ * about this project rather than "Recent work", which would promise a portfolio.
  *
- * A section headed "Recent work" that holds a single project reads as "one
- * client" — worse than showing nothing. The proof itself still appears, as an
- * answer to "Can I see something you've built?" in the FAQ, which is where a
- * skeptic looks anyway and which doesn't promise a portfolio.
- *
- * Restore the section on the homepage once there are enough projects that the
- * heading is telling the truth (Steven's bar: ~10 clients).
+ * Every claim here can be checked on the live site or comes from the build. The
+ * quote stays null until the client has written one and agreed to it being used.
  */
 export const work = {
-  heading: "Recent work",
-  intro: "Real sites, built to be owned and run by the people who use them.",
-  projects: [
-    {
-      name: "dateable()af",
-      tag: "Brand site · CMS · Podcast hub",
-      body: "A relationships-podcast brand with a bold editorial design, a custom content editor the founders run themselves, and a built-in Spotify podcast hub.",
-      href: "https://dateableaf.com",
-      linkLabel: "View site",
-    },
+  eyebrow: "Client work",
+  heading: "A site with a client running it",
+  name: "dateable()af",
+  /** Follows the name: "dateable()af is …" */
+  body: "a weekly relationships podcast hosted by a therapist and a researcher. I gave it a design of its own and an editor the hosts use themselves.",
+  points: [
+    { title: "A custom design", body: "Bold and editorial, made for this show." },
+    { title: "A home for every episode", body: "The full archive, with links to Spotify and Apple Podcasts." },
+    { title: "Theirs to run", body: "The hosts update the site without touching code." },
   ],
+  link: { label: "Visit dateableaf.com", href: "https://dateableaf.com", event: "case_study_open" },
+  shots: { desktop: "/work/dateable-desktop.webp", phone: "/work/dateable-phone.webp" },
+  quote: null as { text: string; name: string; role: string } | null,
 };
 
 /** Split by the page that answers them, so nobody reads nine to find one. */
