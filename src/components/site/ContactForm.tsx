@@ -4,6 +4,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 import { useRef, useState } from "react";
 
 import { TrackedLink } from "@/components/site/TrackedLink";
+import { useBotTrap } from "@/components/site/useBotTrap";
 import { contact } from "@/lib/content";
 
 /**
@@ -28,6 +29,7 @@ const labelClass = "field-label";
 
 export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
+  const { trap, readTrap } = useBotTrap();
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
@@ -50,6 +52,7 @@ export function ContactForm() {
           email: data.get("email"),
           anythingElse: data.get("message"),
           completedStep: 1,
+          ...readTrap(),
         }),
       });
       const body = await response.json().catch(() => ({}));
@@ -98,6 +101,7 @@ export function ContactForm() {
       }}
       className="w-full rounded-[1.35rem] bg-[var(--color-background)] p-6 text-left sm:p-9"
     >
+      {trap}
       <p className="display-3">{contact.formHeading}</p>
       <p className="mt-1.5 text-base leading-relaxed text-[var(--color-ink-soft)]">
         {contact.formNote}
