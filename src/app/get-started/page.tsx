@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
@@ -6,13 +5,14 @@ import { Icon } from "@/components/site/Icon";
 import { IntakeForm } from "@/components/site/IntakeForm";
 import { WaysToStart } from "@/components/site/WaysToStart";
 import { announcement, site } from "@/lib/content";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Get started",
   description:
     "Claim a free website build for your therapy practice. Leave your name, your email and the design you like, and Grant replies the same day.",
-  alternates: { canonical: "/get-started" },
-};
+  path: "/get-started",
+});
 
 export default function GetStartedPage() {
   return (

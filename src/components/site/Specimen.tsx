@@ -41,6 +41,7 @@ export function Specimen({
                   alt={`${design.name}, a website design for ${design.bestFor.toLowerCase()}`}
                   width={1200}
                   height={4333}
+                  poster={{ src: design.full.pageTop, height: 860 }}
                   sizes={sizes}
                   priority={priority}
                 />

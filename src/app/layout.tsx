@@ -10,6 +10,7 @@ import { AskWidget } from "@/components/site/AskWidget";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { site } from "@/lib/content";
+import { businessId, founderId } from "@/lib/schema";
 
 import "./globals.css";
 
@@ -78,6 +79,7 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": businessId,
   name: site.name,
   legalName: "Ignite Creative Co LLC",
   description: site.description,
@@ -94,7 +96,12 @@ const structuredData = {
   },
   areaServed: { "@type": "Country", name: "United States" },
   serviceType: "Website design and digital services for wellness practitioners",
-  founder: { "@type": "Person", name: "Steven Grant Kyle" },
+  founder: {
+    "@type": "Person",
+    "@id": founderId,
+    name: "Steven Grant Kyle",
+    url: `${site.url}/about`,
+  },
 };
 
 export default function RootLayout({

@@ -6,6 +6,8 @@ import { Container } from "@/components/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { TrackedLink } from "@/components/site/TrackedLink";
 import { site } from "@/lib/content";
+import { pageMeta } from "@/lib/page-meta";
+import { businessId, founderId } from "@/lib/schema";
 import { safeFetch } from "@/sanity/client";
 import { urlForImage } from "@/sanity/image";
 import { aboutPageQuery } from "@/sanity/queries";
@@ -15,11 +17,11 @@ export const revalidate = 60;
 
 export async function generateMetadata(): Promise<Metadata> {
   const about = await safeFetch<AboutPage | null>(aboutPageQuery, {}, null);
-  return {
-    title: "About",
-    description: about?.metaDescription ?? about?.intro ?? undefined,
-    alternates: { canonical: "/about" },
-  };
+  return pageMeta({
+    title: "About Grant Kyle",
+    description: about?.metaDescription ?? about?.intro ?? site.description,
+    path: "/about",
+  });
 }
 
 export default async function AboutPageRoute() {
@@ -39,6 +41,7 @@ export default async function AboutPageRoute() {
     ? {
         "@context": "https://schema.org",
         "@type": "Person",
+        "@id": founderId,
         name: "Steven Grant Kyle",
         alternateName: "Grant Kyle",
         jobTitle: "Founder & Web Designer",
@@ -49,7 +52,8 @@ export default async function AboutPageRoute() {
           : undefined,
         email: site.email,
         worksFor: {
-          "@type": "Organization",
+          "@type": "ProfessionalService",
+          "@id": businessId,
           name: site.name,
           url: site.url,
         },

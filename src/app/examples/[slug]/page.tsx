@@ -197,6 +197,7 @@ export default async function DesignPage({ params }: Props) {
                         alt=""
                         width={1200}
                         height={4333}
+                        poster={{ src: other.full.pageTop, height: 860 }}
                         sizes="(max-width: 1024px) 45vw, 290px"
                       />
                     ) : (

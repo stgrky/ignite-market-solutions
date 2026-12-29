@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { TrackedLink } from "@/components/site/TrackedLink";
 import { site } from "@/lib/content";
+import { pageMeta } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Book a call",
   description:
     "Pick a time for a free fifteen-minute call about your practice website. No pressure and no pitch.",
-  alternates: { canonical: "/book" },
-};
+  path: "/book",
+});
 
 /**
  * The calendar, embedded rather than linked.

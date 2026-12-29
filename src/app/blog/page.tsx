@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { Reveal } from "@/components/motion/Reveal";
+import { pageMeta } from "@/lib/page-meta";
 import { safeFetch } from "@/sanity/client";
 import { urlForImage } from "@/sanity/image";
 import { allPostsQuery } from "@/sanity/queries";
 import { CATEGORY_LABELS, type Post } from "@/sanity/types";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Blog",
   description:
     "Plain-English writing on websites, getting found online, and running a private practice — from Ignite Creative Co.",
-  alternates: { canonical: "/blog" },
-};
+  path: "/blog",
+});
 
 // Content is fetched fresh so a published post appears without a redeploy.
 export const revalidate = 60;
