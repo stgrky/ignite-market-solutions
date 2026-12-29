@@ -4,7 +4,7 @@ import { TrackedLink } from "@/components/site/TrackedLink";
 
 import { Container } from "@/components/Container";
 import { Logo } from "@/components/site/Logo";
-import { footerNav, nav, site, styleDirections } from "@/lib/content";
+import { audiences, footerNav, nav, site, styleDirections } from "@/lib/content";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -32,6 +32,20 @@ export function Footer() {
                   className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
                 >
                   {design.name}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label="Who it’s for" className="flex flex-col gap-2.5">
+              <p className="mb-1.5 font-serif text-lg font-semibold text-[var(--color-foreground)]">
+                Who it&rsquo;s for
+              </p>
+              {audiences.map((audience) => (
+                <Link
+                  key={audience.slug}
+                  href={`/for/${audience.slug}`}
+                  className="py-0.5 text-[0.9375rem] text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent-strong)]"
+                >
+                  {audience.label}
                 </Link>
               ))}
             </nav>

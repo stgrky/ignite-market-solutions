@@ -5,13 +5,14 @@ import { Faq } from "@/components/sections/Faq";
 import { NextStep } from "@/components/sections/NextStep";
 import { CheckList, Icon } from "@/components/site/Icon";
 import { PageIntro } from "@/components/site/PageIntro";
+import { MoreLink } from "@/components/site/MoreLink";
 import { announcement, faqs, nextSteps, pricing } from "@/lib/content";
 import { pageMeta } from "@/lib/page-meta";
 
 export const metadata = pageMeta({
-  title: "Therapist website cost and pricing",
+  title: "Therapist website pricing",
   description:
-    "What a therapist website costs: $330 for a finished design tailored to you, $650 designed from scratch, and $120 a year for hosting.",
+    "Therapist website pricing, published in full: $330 for a finished design tailored to you, $650 designed from scratch, and $120 a year for hosting.",
   path: "/pricing",
 });
 
@@ -20,7 +21,11 @@ export default function PricingPage() {
 
   return (
     <>
-      <PageIntro heading={pricing.heading} intro={pricing.intro} />
+      <PageIntro heading={pricing.heading} intro={pricing.intro}>
+        <MoreLink href="/blog/therapist-website-cost" className="mt-3">
+          How this compares with other options
+        </MoreLink>
+      </PageIntro>
 
       {/* Prices first. The three share one panel so none reads as the upsell. */}
       <section className="pb-16 md:pb-28">

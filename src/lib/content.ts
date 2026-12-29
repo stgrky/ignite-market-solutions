@@ -141,7 +141,7 @@ export const askWidget = {
 };
 
 export const hero = {
-  eyebrow: "Websites for therapists & private practices",
+  eyebrow: "Website design for therapists",
   headlineLead: "Therapist websites that give",
   headlineAccent1: "personality",
   headlineMid: "to your",
@@ -261,7 +261,7 @@ const availableWebsites: Design[] = [
     bestFor: "Psychologists and assessment practices",
     detail: {
       heading: "A clean, clinical website for psychologists",
-      metaTitle: "Meridian: a psychologist website design",
+      metaTitle: "Meridian, a clean and clinical website design",
       metaDescription:
         "Meridian is a clean, clinical website design for psychologists and assessment practices. See the live demo, then have it tailored to your practice.",
       summary:
@@ -287,7 +287,7 @@ const availableWebsites: Design[] = [
     bestFor: "Dietitians, coaches and warm, personal practices",
     detail: {
       heading: "A warm, editorial website for personal practices",
-      metaTitle: "Bloom: a website design for dietitians and coaches",
+      metaTitle: "Website design for coaches and dietitians: Bloom",
       metaDescription:
         "Bloom is a warm, editorial website design for dietitians, coaches and therapists with a personal voice. See the live demo, then have it tailored to you.",
       summary:
@@ -374,7 +374,7 @@ const availableWebsites: Design[] = [
     bestFor: "Established private practices",
     detail: {
       heading: "An ornate, literary website for private practice",
-      metaTitle: "Atrium: a private practice website design",
+      metaTitle: "Atrium, an ornate website design for established practices",
       metaDescription:
         "Atrium is an ornate website design for established private practices, with a fee estimator and a page per service. See the live demo, then make it yours.",
       summary:
@@ -440,7 +440,7 @@ export const styleDirections = {
 /** The gallery page, and the parts every design page shares. */
 export const examples = {
   heading: "Therapist website examples",
-  intro: `${countWord} finished website${s}, all live and all available. Pick the one closest to your practice and I tailor it to you.`,
+  intro: `${countWord} therapist website template${s}, all live and all available. Click through any of them, pick the one closest to your practice and I tailor it to you.`,
   tailored: {
     heading: "What changes when it becomes yours",
     items: ["Your color palette", "Your fonts", "Your photos and words", "The size and order of every section"],
@@ -578,7 +578,7 @@ export const process = {
 };
 
 export const pricing = {
-  heading: "What a therapist website costs",
+  heading: "Therapist website pricing",
   intro:
     "A finished design tailored to your practice is normally $330, and free for founding clients right now. One designed from scratch is $650. Hosting is $120 a year either way.",
   /**
@@ -995,3 +995,206 @@ export const privacy = {
     },
   ],
 };
+
+/**
+ * One page per kind of client, at /for/<slug>.
+ *
+ * These exist because a design page can't hold a search ranking: each design is
+ * sold once and its page then redirects to the gallery. These pages stay put,
+ * and show whichever of their designs are still on the shelf.
+ *
+ * `keyword` is the one search each page is written for. No two pages on the site
+ * should share one. Volumes and difficulty are in the December 2026 keyword map.
+ */
+export type Audience = {
+  slug: string;
+  keyword: string;
+  /** Footer link text. */
+  label: string;
+  metaTitle: string;
+  metaDescription: string;
+  heading: string;
+  intro: string;
+  /** Slugs from `availableWebsites`. Claimed ones drop out by themselves. */
+  designs: string[];
+  designsHeading: string;
+  needs: { heading: string; intro: string; items: { title: string; body: string }[] };
+  cost: { heading: string; body: string };
+  faqs: { q: string; a: string }[];
+  next: { heading: string; body: string };
+};
+
+export const audiences: Audience[] = [
+  {
+    slug: "psychologists",
+    keyword: "psychologist website design",
+    label: "Psychologists",
+    metaTitle: "Psychologist website design",
+    metaDescription:
+      "Psychologist website design for testing, assessment and therapy practices. Start from a finished design, see the price up front, and edit the site yourself.",
+    heading: "Psychologist website design",
+    intro:
+      "People often reach a psychologist with a referral or a specific question. Your site should show what you’re qualified to do, what an assessment involves and what it costs.",
+    designs: ["meridian", "mercer"],
+    designsHeading: "Designs that suit a psychology practice",
+    needs: {
+      heading: "What a psychologist’s website has to explain",
+      intro: "Answer these on the site and the people who call will already know you’re the right fit.",
+      items: [
+        { title: "Your license and training", body: "Degree, license, state and specialties beside your photo, so nobody has to hunt for them." },
+        { title: "Testing or therapy", body: "Many visitors don’t know the difference. Separate pages let each group find the right one." },
+        { title: "How an assessment runs", body: "Intake, testing sessions, scoring, report and feedback, in order, with a rough timeline." },
+        { title: "Who can refer", body: "A short section for physicians, schools and attorneys on what to send you and how." },
+        { title: "Fees and insurance", body: "Your rates, whether you give superbills, and which plans you take, if any." },
+      ],
+    },
+    cost: {
+      heading: "What it costs",
+      body: "A finished design tailored to your practice is normally $330. One designed from scratch is $650. Hosting is $120 a year either way. Extra pages, such as a separate page for testing, are $50 each.",
+    },
+    faqs: [
+      {
+        q: "Can the site have separate pages for testing and therapy?",
+        a: "Yes. Every build comes with five pages: Home, About, Services, Blog and Contact. Separate pages for testing, therapy or consultation are $50 each.",
+      },
+      {
+        q: "Can clients send clinical information through the site?",
+        a: "The contact form is for first inquiries only, and I’d label it that way. Intake forms and records belong in your practice software, and the site can link straight to your client portal.",
+      },
+      {
+        q: "Can I change my fees or availability myself?",
+        a: "Yes. You get your own login and can change any word, photo or page. I show you how at launch.",
+      },
+    ],
+    next: { heading: "Tell me about your practice", body: "Fifteen minutes is enough to work out which design fits and what the site needs to say." },
+  },
+  {
+    slug: "private-practice",
+    keyword: "private practice website design",
+    label: "Private practices",
+    metaTitle: "Private practice website design",
+    metaDescription:
+      "Private practice website design for solo and small group practices. Published prices, a finished site in one to two weeks, and you own it at the end.",
+    heading: "Private practice website design",
+    intro:
+      "When it’s your name on the door, the website is often the first thing a new client sees. It should sound like you, show your fees and make it easy to get in touch.",
+    designs: ["atrium", "mercer", "commons"],
+    designsHeading: "Designs for solo and group practices",
+    needs: {
+      heading: "What a private practice site needs",
+      intro: "Whether you work alone or with a few colleagues, the same questions come up.",
+      items: [
+        { title: "Who you help", body: "The people and problems you work with, named plainly near the top of the home page." },
+        { title: "What you charge", body: "Your session fee, sliding scale if you have one, and how out-of-network benefits work." },
+        { title: "Whether you have openings", body: "A line you can change yourself in a minute when your caseload fills up or opens up." },
+        { title: "Where you practice", body: "Your office area, the states you’re licensed in, and whether you see people online." },
+        { title: "Room to add a colleague", body: "If you hire, each clinician gets a photo, a bio and a list of specialties." },
+      ],
+    },
+    cost: {
+      heading: "What it costs, and what you keep",
+      body: "A finished design tailored to your practice is normally $330, and one designed from scratch is $650. Hosting is $120 a year. You own the files, the domain and the content, so if you leave, the site goes with you.",
+    },
+    faqs: [
+      {
+        q: "I’m just starting out. Do I need all five pages?",
+        a: "They come with every build, but they can be short. A clear home page, a bio, one page on services and fees, and a way to contact you are enough to open with.",
+      },
+      {
+        q: "What happens to the site I have now?",
+        a: "I move your existing words across, up to six pages, and connect your domain when you’re ready to switch. Your email keeps running.",
+      },
+      {
+        q: "Can the site grow into a group practice?",
+        a: "Yes. A page for each new clinician is $50. If you expect to hire soon, tell me on the call and I’ll plan the menu around it.",
+      },
+    ],
+    next: { heading: "Start with a short call", body: "Tell me where the practice is now and where it’s going. You’ll have the scope and the price in writing before you pay anything." },
+  },
+  {
+    slug: "nonprofits",
+    keyword: "website design for nonprofits",
+    label: "Nonprofits",
+    metaTitle: "Website design for small nonprofits",
+    metaDescription:
+      "Website design for nonprofits with small budgets. Published prices, one person to call, and an editor your staff or volunteers can use themselves.",
+    heading: "Website design for nonprofits",
+    intro:
+      "For small organizations without a web team. You get a clear site at a published price, and your staff or volunteers can keep it up to date.",
+    designs: [],
+    designsHeading: "",
+    needs: {
+      heading: "What a nonprofit site has to do",
+      intro: "Donors, volunteers and the people you serve all land on the same home page. Each needs an obvious way in.",
+      items: [
+        { title: "Say what you do in one line", body: "Who you help, where, and how, before anyone scrolls." },
+        { title: "Take donations", body: "A donate button on every page, linked to the giving platform you already use." },
+        { title: "Sign up volunteers", body: "What the work is, when it happens and how to put your name down." },
+        { title: "Show where the money goes", body: "Programs, results, your board and your annual report, in one place a funder can check." },
+        { title: "Survive a handover", body: "When the person who runs the site moves on, the next one can log in and carry on." },
+      ],
+    },
+    cost: {
+      heading: "What it costs",
+      body: "The finished designs on this site were drawn for health practices, so most nonprofits start with a design of their own. That’s $650 for five pages, with hosting at $120 a year. Anything beyond that is one fixed quote, agreed in writing before I start.",
+    },
+    faqs: [
+      {
+        q: "Can we keep our donation platform?",
+        a: "Yes. The site links to whatever you already use, so your donor records and receipts stay where they are.",
+      },
+      {
+        q: "Who can edit the site?",
+        a: "Anyone you give a login. Changing an event, a photo or a staff bio takes a few minutes and no code.",
+      },
+      {
+        q: "Who owns it?",
+        a: "Your organization does: the files, the domain and the content. If you leave, it all goes with you.",
+      },
+    ],
+    next: { heading: "Tell me what your organization does", body: "A 15-minute call covers what the site needs to do, who will look after it and what it will cost." },
+  },
+  {
+    slug: "neighborhood-associations",
+    keyword: "neighborhood association websites",
+    label: "Neighborhood associations",
+    metaTitle: "Neighborhood association websites",
+    metaDescription:
+      "Neighborhood association websites with meeting dates, documents, dues and board contacts in one place, and an editor your volunteers can use.",
+    heading: "Neighborhood association websites",
+    intro:
+      "One place for meeting dates, documents and who to call, run by whichever volunteer has the job this year.",
+    designs: [],
+    designsHeading: "",
+    needs: {
+      heading: "What neighbors come looking for",
+      intro: "Most visits are someone trying to find one thing quickly, often on a phone.",
+      items: [
+        { title: "The next meeting", body: "Date, place and agenda at the top of the home page." },
+        { title: "Documents", body: "Bylaws, minutes and forms, listed by year so nobody has to email the secretary." },
+        { title: "Dues", body: "What they are, what they pay for and a link to pay online if you use a payment service." },
+        { title: "Who’s on the board", body: "Names, roles and one contact address that doesn’t change when the board does." },
+        { title: "News", body: "Street closures, events and city notices, posted by a volunteer in a few minutes." },
+      ],
+    },
+    cost: {
+      heading: "What it costs",
+      body: "A five-page site designed for your neighborhood is $650, and hosting is $120 a year. If you need more pages, they’re $50 each. The board sees the full price in writing before voting on it.",
+    },
+    faqs: [
+      {
+        q: "What happens when the board changes?",
+        a: "The association owns the site and the domain. The new volunteer gets a login and the old one is removed.",
+      },
+      {
+        q: "Do you have a template we can start from?",
+        a: "Not one drawn for neighborhoods yet. Yours would be designed around your brief, with a concept to review before the build starts.",
+      },
+      {
+        q: "Can we move documents from our old site?",
+        a: "Yes. I carry over up to six pages of existing content. A large archive of minutes gets a fixed quote first.",
+      },
+    ],
+    next: { heading: "Bring it to your next board meeting", body: "Book a call and I’ll send a written scope and price you can put in front of the board." },
+  },
+];
