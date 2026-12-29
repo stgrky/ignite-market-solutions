@@ -56,6 +56,7 @@ export const footerNav = [
   // from a card on the homepage was deliberate; making it findable only
   // after the decision it is supposed to inform was not.
   { label: "Claim a free build", href: "/get-started" },
+  { label: "Blog", href: "/blog" },
 ];
 
 /**
